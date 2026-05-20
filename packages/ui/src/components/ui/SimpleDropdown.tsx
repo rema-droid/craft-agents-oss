@@ -184,9 +184,16 @@ export function SimpleDropdown({
     setPosition({ top, left })
   }, [align])
 
-  const handleToggle = useCallback((e: React.MouseEvent) => {
-    e.stopPropagation()
+  const handleToggle = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
     if (disabled) return
+
+    if (e.type === 'keydown') {
+      const ke = e as React.KeyboardEvent
+      if (ke.key !== 'Enter' && ke.key !== ' ') return
+      e.preventDefault()
+    }
+
+    e.stopPropagation()
 
     if (!isOpen) {
       // Calculate position before opening to prevent animation from wrong position
@@ -307,7 +314,10 @@ export function SimpleDropdown({
       <div
         ref={triggerRef}
         onClick={handleToggle}
+        onKeyDown={handleToggle}
         className={cn('inline-flex', disabled && 'opacity-50 pointer-events-none')}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
       >
         {trigger}
       </div>
