@@ -5427,30 +5427,30 @@ export class SessionManager implements ISessionManager {
     const command = managed.backgroundShellCommands.get(shellId)
     if (command) {
       try {
-        // Use pkill to find and kill processes matching the command
-        // The -f flag matches against the full command line
-        const { exec } = await import('child_process')
+        // Use pgrep to find and kill processes matching the command
+        // This avoids shell injection by using execFile and native process.kill
+        const { execFile } = await import('child_process')
         const { promisify } = await import('util')
-        const execAsync = promisify(exec)
-
-        // Escape the command for use in pkill pattern
-        // We search for the unique command string in process args
-        const escapedCommand = command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        const execFileAsync = promisify(execFile)
 
         sessionLog.info(`Attempting to kill process with command: ${command.slice(0, 100)}...`)
 
         // Use pgrep first to find the PID, then kill it
         // This is safer than pkill -f which can match too broadly
         try {
-          const { stdout } = await execAsync(`pgrep -f "${escapedCommand}"`)
+          // execFile is safer than exec as it doesn't spawn a shell
+          const { stdout } = await execFileAsync('pgrep', ['-f', command])
           const pids = stdout.trim().split('\n').filter(Boolean)
 
           if (pids.length > 0) {
             sessionLog.info(`Found ${pids.length} process(es) to kill: ${pids.join(', ')}`)
             // Kill each process
-            for (const pid of pids) {
+            for (const pidStr of pids) {
+              const pid = parseInt(pidStr, 10)
+              if (isNaN(pid)) continue
+
               try {
-                await execAsync(`kill -TERM ${pid}`)
+                process.kill(pid, 'SIGTERM')
                 sessionLog.info(`Sent SIGTERM to process ${pid}`)
               } catch (killErr) {
                 // Process may have already exited
