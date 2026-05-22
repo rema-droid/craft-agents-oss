@@ -73,10 +73,37 @@ export interface MarkdownProps {
   hideFirstMermaidExpand?: boolean
 }
 
-/** Context for collapsible sections */
-interface CollapsibleContext {
-  collapsedSections: Set<string>
-  toggleSection: (id: string) => void
+/**
+ * Internal component for collapsible sections to isolate context consumption.
+ * This prevents the entire Markdown component from re-rendering when a section
+ * is toggled, as only this component will re-render when the context changes.
+ */
+function MarkdownSection({
+  sectionId,
+  headingLevel,
+  children,
+  ...props
+}: {
+  sectionId: string
+  headingLevel: number
+  children: React.ReactNode
+} & React.HTMLAttributes<HTMLDivElement>) {
+  const context = useCollapsibleMarkdown()
+
+  if (context) {
+    return (
+      <CollapsibleSection
+        sectionId={sectionId}
+        headingLevel={headingLevel}
+        isCollapsed={context.collapsedSections.has(sectionId)}
+        onToggle={context.toggleSection}
+      >
+        {children}
+      </CollapsibleSection>
+    )
+  }
+
+  return <div {...props}>{children}</div>
 }
 
 /**
@@ -104,7 +131,7 @@ function createComponents(
   mode: RenderMode,
   onUrlClick?: (url: string) => void,
   onFileClick?: (path: string) => void,
-  collapsibleContext?: CollapsibleContext | null,
+  collapsible: boolean = false,
   firstMermaidCodeRef?: React.RefObject<string | null>,
   hideFirstMermaidExpand: boolean = true
 ): Partial<Components> {
@@ -141,16 +168,15 @@ function createComponents(
       const headingLevel = (props as Record<string, unknown>)['data-heading-level'] as number | undefined
 
       // If this is a collapsible section div and we have context
-      if (sectionId && headingLevel && collapsibleContext) {
+      if (sectionId && headingLevel && collapsible) {
         return (
-          <CollapsibleSection
+          <MarkdownSection
             sectionId={sectionId}
             headingLevel={headingLevel}
-            isCollapsed={collapsibleContext.collapsedSections.has(sectionId)}
-            onToggle={collapsibleContext.toggleSection}
+            {...(props as React.HTMLAttributes<HTMLDivElement>)}
           >
             {children}
-          </CollapsibleSection>
+          </MarkdownSection>
         )
       }
 
@@ -511,9 +537,6 @@ export function Markdown({
   collapsible = false,
   hideFirstMermaidExpand = true,
 }: MarkdownProps) {
-  // Get collapsible context if enabled
-  const collapsibleContext = useCollapsibleMarkdown()
-
   // Extract the first mermaid code block's content when the message starts
   // with a mermaid fence. Stored in a ref so createComponents can read it
   // without adding `children` to the memo deps (which would remount all
@@ -528,8 +551,8 @@ export function Markdown({
   }
 
   const components = React.useMemo(
-    () => wrapWithSafeProxy(createComponents(mode, onUrlClick, onFileClick, collapsible ? collapsibleContext : null, firstMermaidCodeRef, hideFirstMermaidExpand)),
-    [mode, onUrlClick, onFileClick, collapsible, collapsibleContext, hideFirstMermaidExpand]
+    () => wrapWithSafeProxy(createComponents(mode, onUrlClick, onFileClick, collapsible, firstMermaidCodeRef, hideFirstMermaidExpand)),
+    [mode, onUrlClick, onFileClick, collapsible, hideFirstMermaidExpand]
   )
 
   // Preprocess to convert raw URLs and file paths to markdown links
