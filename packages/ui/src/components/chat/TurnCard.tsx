@@ -857,7 +857,7 @@ export function ActivityStatusIcon({
 interface ActivityRowProps {
   activity: ActivityItem
   /** Callback to open activity details in Monaco */
-  onOpenDetails?: () => void
+  onOpenDetails?: (activity: ActivityItem) => void
   /** Whether this is the last child at its depth level (for └ corner in tree view) */
   isLastChild?: boolean
   /** Session folder path for stripping from file paths in tool display */
@@ -885,7 +885,7 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -902,7 +902,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             "group/row flex items-center gap-2 py-0.5 text-foreground/75 flex-1 min-w-0",
             SIZE_CONFIG.fontSize
           )}
-          onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+          onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
         >
           {isThinking ? (
             <div className={cn(SIZE_CONFIG.iconSize, "flex items-center justify-center shrink-0")}>
@@ -919,12 +919,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
               tabIndex={0}
               onClick={(e) => {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.stopPropagation()
-                  onOpenDetails()
+                  onOpenDetails(activity)
                 }
               }}
               className={cn(
@@ -1016,7 +1016,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           "group/row flex items-center gap-2 py-0.5 text-muted-foreground flex-1 min-w-0",
           SIZE_CONFIG.fontSize
         )}
-        onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+        onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
       >
         <ActivityStatusIcon status={activity.status} toolName={activity.toolName} customIcon={toolDisplay.icon} />
         {/* MCP/API tools: Source name (shrink-0) then error badge (if any) then compound label (flex-1) */}
@@ -1170,12 +1170,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             tabIndex={0}
             onClick={(e) => {
               e.stopPropagation()
-              onOpenDetails()
+              onOpenDetails(activity)
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }
             }}
             className={cn(
@@ -1189,7 +1189,28 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.activity.id === next.activity.id &&
+    prev.activity.type === next.activity.type &&
+    prev.activity.status === next.activity.status &&
+    prev.activity.depth === next.activity.depth &&
+    prev.activity.content === next.activity.content &&
+    prev.activity.elapsedSeconds === next.activity.elapsedSeconds &&
+    prev.activity.intent === next.activity.intent &&
+    prev.activity.error === next.activity.error &&
+    prev.activity.toolName === next.activity.toolName &&
+    prev.activity.displayName === next.activity.displayName &&
+    prev.activity.toolInput === next.activity.toolInput &&
+    prev.activity.toolDisplayMeta === next.activity.toolDisplayMeta &&
+    prev.activity.taskId === next.activity.taskId &&
+    prev.activity.shellId === next.activity.shellId &&
+    prev.isLastChild === next.isLastChild &&
+    prev.displayMode === next.displayMode &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.onOpenDetails === next.onOpenDetails
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1236,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1351,7 +1372,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
                 >
                   <ActivityRow
                     activity={child}
-                    onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(child) : undefined}
+                    onOpenDetails={onOpenActivityDetails}
                     isLastChild={idx === group.children.length - 1}
                     sessionFolderPath={sessionFolderPath}
                     displayMode={displayMode}
@@ -1364,7 +1385,17 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.group === next.group &&
+    prev.animationIndex === next.animationIndex &&
+    prev.displayMode === next.displayMode &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.onOpenActivityDetails === next.onOpenActivityDetails &&
+    prev.onExpandedGroupsChange === next.onExpandedGroupsChange &&
+    (prev.expandedGroups?.has(prev.group.parent.id) ?? false) === (next.expandedGroups?.has(next.group.parent.id) ?? false)
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -3000,7 +3031,7 @@ export const TurnCard = React.memo(function TurnCard({
                         >
                           <ActivityRow
                             activity={item}
-                            onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(item) : undefined}
+                            onOpenDetails={onOpenActivityDetails}
                             sessionFolderPath={sessionFolderPath}
                             displayMode={displayMode}
                           />
@@ -3023,7 +3054,7 @@ export const TurnCard = React.memo(function TurnCard({
                       >
                         <ActivityRow
                           activity={activity}
-                          onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(activity) : undefined}
+                          onOpenDetails={onOpenActivityDetails}
                           isLastChild={lastChildSet.has(activity.id)}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
