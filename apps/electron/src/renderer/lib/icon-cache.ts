@@ -21,6 +21,7 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { isEmoji } from '@craft-agent/shared/utils/icon-constants'
+import { sanitizeSvgForInline } from '@craft-agent/shared/utils'
 import type { ResolvedEntityIcon } from '@craft-agent/shared/icons'
 
 // ============================================================================
@@ -686,7 +687,7 @@ async function loadIconFile(
 
       if (colorable) {
         // Sanitize SVG for inline rendering (XSS prevention)
-        const rawSvg = sanitizeSvgForInline(content)
+        const rawSvg = sanitizeSvgForInline(content, { stripDimensions: true })
         return { dataUrl, colorable, rawSvg }
       }
 
@@ -701,20 +702,6 @@ async function loadIconFile(
   }
 }
 
-/**
- * Sanitize SVG content for safe inline rendering via dangerouslySetInnerHTML.
- * Removes script tags, event handlers, and JavaScript URLs.
- * Also strips width/height attributes so SVG fills its container.
- */
-function sanitizeSvgForInline(svg: string): string {
-  return svg
-    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-    .replace(/on\w+="[^"]*"/gi, '')
-    .replace(/on\w+='[^']*'/gi, '')
-    .replace(/javascript:/gi, '')
-    .replace(/\s+width="[^"]*"/gi, '')
-    .replace(/\s+height="[^"]*"/gi, '')
-}
 
 /**
  * Auto-discover an icon file in a workspace directory.
