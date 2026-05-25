@@ -51,11 +51,6 @@ export function TurnCardActionsMenu({
             isOpen && "opacity-100 text-foreground",
             className
           )}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault()
-            }
-          }}
         >
           <MoreHorizontal className="w-3 h-3" />
         </div>
