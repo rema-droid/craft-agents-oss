@@ -857,7 +857,7 @@ export function ActivityStatusIcon({
 interface ActivityRowProps {
   activity: ActivityItem
   /** Callback to open activity details in Monaco */
-  onOpenDetails?: () => void
+  onOpenDetails?: (activity: ActivityItem) => void
   /** Whether this is the last child at its depth level (for └ corner in tree view) */
   isLastChild?: boolean
   /** Session folder path for stripping from file paths in tool display */
@@ -885,8 +885,21 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
+
+  const handleOpenDetails = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
+    if (!onOpenDetails) return
+    const isComplete = activity.status === 'completed' || activity.status === 'error'
+    if (!isComplete) return
+
+    if ('key' in e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+    }
+
+    e.stopPropagation()
+    onOpenDetails(activity)
+  }, [onOpenDetails, activity])
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
   // Show "Thinking" while streaming, stripped markdown content when complete
@@ -902,7 +915,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             "group/row flex items-center gap-2 py-0.5 text-foreground/75 flex-1 min-w-0",
             SIZE_CONFIG.fontSize
           )}
-          onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+          onClick={handleOpenDetails}
         >
           {isThinking ? (
             <div className={cn(SIZE_CONFIG.iconSize, "flex items-center justify-center shrink-0")}>
@@ -917,16 +930,8 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             <div
               role="button"
               tabIndex={0}
-              onClick={(e) => {
-                e.stopPropagation()
-                onOpenDetails()
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation()
-                  onOpenDetails()
-                }
-              }}
+              onClick={handleOpenDetails}
+              onKeyDown={handleOpenDetails}
               className={cn(
                 "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
                 "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -1016,7 +1021,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           "group/row flex items-center gap-2 py-0.5 text-muted-foreground flex-1 min-w-0",
           SIZE_CONFIG.fontSize
         )}
-        onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+        onClick={handleOpenDetails}
       >
         <ActivityStatusIcon status={activity.status} toolName={activity.toolName} customIcon={toolDisplay.icon} />
         {/* MCP/API tools: Source name (shrink-0) then error badge (if any) then compound label (flex-1) */}
@@ -1168,16 +1173,8 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           <div
             role="button"
             tabIndex={0}
-            onClick={(e) => {
-              e.stopPropagation()
-              onOpenDetails()
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenDetails()
-              }
-            }}
+            onClick={handleOpenDetails}
+            onKeyDown={handleOpenDetails}
             className={cn(
               "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
               "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -1189,7 +1186,22 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.activity.id === next.activity.id &&
+    prev.activity.status === next.activity.status &&
+    prev.activity.type === next.activity.type &&
+    prev.activity.content === next.activity.content &&
+    prev.activity.error === next.activity.error &&
+    prev.activity.elapsedSeconds === next.activity.elapsedSeconds &&
+    prev.activity.toolDisplayMeta === next.activity.toolDisplayMeta &&
+    prev.activity.depth === next.activity.depth &&
+    prev.onOpenDetails === next.onOpenDetails &&
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1227,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1233,6 +1245,19 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
     }
     setExpandedGroups(next)
   }, [groupId, expandedGroups, setExpandedGroups])
+
+  const handleOpenActivityDetails = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
+    if (!onOpenActivityDetails) return
+    const isComplete = group.parent.status === 'completed' || group.parent.status === 'error'
+    if (!isComplete) return
+
+    if ('key' in e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+    }
+
+    e.stopPropagation()
+    onOpenActivityDetails(group.parent)
+  }, [onOpenActivityDetails, group.parent])
 
   const description = group.parent.toolInput?.description as string | undefined
   const subagentType = group.parent.toolInput?.subagent_type as string | undefined
@@ -1307,16 +1332,8 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
           <div
             role="button"
             tabIndex={0}
-            onClick={(e) => {
-              e.stopPropagation()
-              onOpenActivityDetails(group.parent)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenActivityDetails(group.parent)
-              }
-            }}
+            onClick={handleOpenActivityDetails}
+            onKeyDown={handleOpenActivityDetails}
             className={cn(
               "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
               "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -1351,7 +1368,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
                 >
                   <ActivityRow
                     activity={child}
-                    onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(child) : undefined}
+                    onOpenDetails={onOpenActivityDetails}
                     isLastChild={idx === group.children.length - 1}
                     sessionFolderPath={sessionFolderPath}
                     displayMode={displayMode}
@@ -1364,7 +1381,38 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  if (prev.group.parent.id !== next.group.parent.id) return false
+  if (prev.group.parent.status !== next.group.parent.status) return false
+  if (prev.group.parent.content !== next.group.parent.content) return false
+  if (prev.group.parent.toolDisplayMeta !== next.group.parent.toolDisplayMeta) return false
+
+  if (prev.group.children.length !== next.group.children.length) return false
+  for (let i = 0; i < prev.group.children.length; i++) {
+    const a = prev.group.children[i]
+    const b = next.group.children[i]
+    if (
+      a.id !== b.id ||
+      a.status !== b.status ||
+      a.content !== b.content ||
+      a.error !== b.error ||
+      a.elapsedSeconds !== b.elapsedSeconds ||
+      a.toolDisplayMeta !== b.toolDisplayMeta
+    ) {
+      return false
+    }
+  }
+
+  return (
+    prev.group.taskOutputData === next.group.taskOutputData &&
+    prev.expandedGroups === next.expandedGroups &&
+    prev.onExpandedGroupsChange === next.onExpandedGroupsChange &&
+    prev.onOpenActivityDetails === next.onOpenActivityDetails &&
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -1382,7 +1430,7 @@ export interface ResponseCardProps {
   /** Callback to open URL */
   onOpenUrl?: (url: string) => void
   /** Callback to open response in Monaco editor */
-  onPopOut?: () => void
+  onPopOut?: (text: string) => void
   /** Card variant - 'response' for AI messages, 'plan' for plan messages */
   variant?: 'response' | 'plan'
   /** Parent session ID (used to reset local annotation/island UI state on session switches) */
@@ -1402,7 +1450,7 @@ export interface ResponseCardProps {
   /** Hide footer for compact embedding (EditPopover) */
   compactMode?: boolean
   /** Callback to branch the session from this response */
-  onBranch?: (options?: { newPanel?: boolean }) => void
+  onBranch?: (messageId: string, options?: { newPanel?: boolean }) => void
   /** Callback to add annotation from selected text */
   onAddAnnotation?: (messageId: string, annotation: AnnotationV1) => void
   /** Callback to remove persisted annotation */
@@ -1425,10 +1473,7 @@ interface BranchDropdownProps {
   onBranch: (options?: { newPanel?: boolean }) => void
 }
 
-function BranchDropdown({ onBranch }: BranchDropdownProps) {
-  const handleBranchClick = () => {
-    onBranch({ newPanel: true })
-  }
+function BranchDropdown({ onBranch }: { onBranch: () => void }) {
 
   return (
     <DropdownMenu>
@@ -1449,7 +1494,7 @@ function BranchDropdown({ onBranch }: BranchDropdownProps) {
       </DropdownMenuTrigger>
 
       <StyledDropdownMenuContent align="end" minWidth="min-w-64" sideOffset={6}>
-        <StyledDropdownMenuItem onClick={handleBranchClick} className="items-start py-2">
+        <StyledDropdownMenuItem onClick={onBranch} className="items-start py-2">
           <div className="flex flex-col gap-0.5">
             <span className="text-[13px] leading-tight">Branch From This message</span>
             <span className="max-w-[220px] whitespace-normal text-xs leading-tight text-muted-foreground">
@@ -1633,7 +1678,7 @@ function applyTextHighlightRange(
  * on every character. Content updates every 300ms during streaming, avoiding
  * expensive markdown parsing on every delta.
  */
-export function ResponseCard({
+export const ResponseCard = React.memo(function ResponseCard({
   text,
   isStreaming,
   streamStartTime,
@@ -1766,6 +1811,16 @@ export function ResponseCard({
       console.error('Failed to copy:', err)
     }
   }, [text])
+
+  const handlePopOut = useCallback(() => {
+    onPopOut?.(text)
+  }, [onPopOut, text])
+
+  const handleBranch = useCallback(() => {
+    if (onBranch && messageId) {
+      onBranch(messageId, { newPanel: true })
+    }
+  }, [onBranch, messageId])
 
   const renderedAnnotations = useMemo(() => {
     const persisted = annotations ?? []
@@ -2495,7 +2550,7 @@ export function ResponseCard({
                 </button>
                 {onPopOut && (
                   <button
-                    onClick={onPopOut}
+                    onClick={handlePopOut}
                     className={cn(
                       "turn-action-btn flex items-center gap-1.5 transition-colors select-none",
                       "text-muted-foreground hover:text-foreground",
@@ -2528,7 +2583,7 @@ export function ResponseCard({
                     />
                   </div>
                 )}
-                {onBranch && <BranchDropdown onBranch={onBranch} />}
+                {onBranch && <BranchDropdown onBranch={handleBranch} />}
               </div>
             </div>
           )}
@@ -2602,7 +2657,34 @@ export function ResponseCard({
       {selectionMenu}
     </>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.streamStartTime === next.streamStartTime &&
+    prev.onOpenFile === next.onOpenFile &&
+    prev.onOpenUrl === next.onOpenUrl &&
+    prev.onPopOut === next.onPopOut &&
+    prev.variant === next.variant &&
+    prev.sessionId === next.sessionId &&
+    prev.messageId === next.messageId &&
+    prev.annotations === next.annotations &&
+    prev.onAccept === next.onAccept &&
+    prev.onAcceptWithCompact === next.onAcceptWithCompact &&
+    prev.isLastResponse === next.isLastResponse &&
+    prev.showAcceptPlan === next.showAcceptPlan &&
+    prev.compactMode === next.compactMode &&
+    prev.onBranch === next.onBranch &&
+    prev.onAddAnnotation === next.onAddAnnotation &&
+    prev.onRemoveAnnotation === next.onRemoveAnnotation &&
+    prev.onUpdateAnnotation === next.onUpdateAnnotation &&
+    prev.sendMessageKey === next.sendMessageKey &&
+    prev.onSaveAndSendFollowUp === next.onSaveAndSendFollowUp &&
+    prev.hasActiveFollowUpAnnotations === next.hasActiveFollowUpAnnotations &&
+    prev.openAnnotationRequest === next.openAnnotationRequest &&
+    prev.annotationInteractionMode === next.annotationInteractionMode
+  )
+})
 
 // ============================================================================
 // TodoList Component (for TodoWrite tool visualization)
@@ -2761,6 +2843,20 @@ export const TurnCard = React.memo(function TurnCard({
   useEffect(() => {
     hasMounted.current = true
   }, [])
+
+  const handleOpenActivityDetails = useCallback((activity: ActivityItem) => {
+    if (onOpenActivityDetails) {
+      onOpenActivityDetails(activity)
+    }
+  }, [onOpenActivityDetails])
+
+  const handlePopOut = useCallback((text: string) => {
+    onPopOut?.(text)
+  }, [onPopOut])
+
+  const handleBranch = useCallback((messageId: string, options?: { newPanel?: boolean }) => {
+    onBranch?.(messageId, options)
+  }, [onBranch])
 
   const toggleExpanded = useCallback(() => {
     hasUserToggled.current = true
@@ -2982,7 +3078,7 @@ export const TurnCard = React.memo(function TurnCard({
                           group={item}
                           expandedGroups={expandedActivityGroups}
                           onExpandedGroupsChange={handleExpandedActivityGroupsChange}
-                          onOpenActivityDetails={onOpenActivityDetails}
+                          onOpenActivityDetails={handleOpenActivityDetails}
                           animationIndex={index}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
@@ -3000,7 +3096,7 @@ export const TurnCard = React.memo(function TurnCard({
                         >
                           <ActivityRow
                             activity={item}
-                            onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(item) : undefined}
+                            onOpenDetails={handleOpenActivityDetails}
                             sessionFolderPath={sessionFolderPath}
                             displayMode={displayMode}
                           />
@@ -3023,7 +3119,7 @@ export const TurnCard = React.memo(function TurnCard({
                       >
                         <ActivityRow
                           activity={activity}
-                          onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(activity) : undefined}
+                          onOpenDetails={handleOpenActivityDetails}
                           isLastChild={lastChildSet.has(activity.id)}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
@@ -3077,7 +3173,7 @@ export const TurnCard = React.memo(function TurnCard({
             sessionId={sessionId}
             onOpenFile={onOpenFile}
             onOpenUrl={onOpenUrl}
-            onPopOut={onPopOut ? () => onPopOut(planActivity.content || '') : undefined}
+            onPopOut={handlePopOut}
             variant="plan"
             messageId={planActivity.messageId}
             annotations={planActivity.annotations}
@@ -3089,7 +3185,7 @@ export const TurnCard = React.memo(function TurnCard({
             onAcceptWithCompact={onAcceptPlanWithCompact}
             isLastResponse={isLastResponse && index === planActivities.length - 1}
             compactMode={compactMode}
-            onBranch={onBranch ? (options?: { newPanel?: boolean }) => onBranch(planActivity.messageId ?? planActivity.id, options) : undefined}
+            onBranch={handleBranch}
             sendMessageKey={sendMessageKey}
             hasActiveFollowUpAnnotations={hasActiveFollowUpAnnotations}
             openAnnotationRequest={openAnnotationRequest}
@@ -3116,7 +3212,7 @@ export const TurnCard = React.memo(function TurnCard({
                 sessionId={sessionId}
                 onOpenFile={onOpenFile}
                 onOpenUrl={onOpenUrl}
-                onPopOut={onPopOut ? () => onPopOut(response.text) : undefined}
+                onPopOut={handlePopOut}
                 variant={response.isPlan ? 'plan' : 'response'}
                 messageId={response.messageId}
                 annotations={response.annotations}
@@ -3128,7 +3224,7 @@ export const TurnCard = React.memo(function TurnCard({
                 onAcceptWithCompact={onAcceptPlanWithCompact}
                 isLastResponse={isLastResponse}
                 compactMode={compactMode}
-                onBranch={onBranch && response.messageId ? (options?: { newPanel?: boolean }) => onBranch(response.messageId!, options) : undefined}
+                onBranch={handleBranch}
                 sendMessageKey={sendMessageKey}
                 hasActiveFollowUpAnnotations={hasActiveFollowUpAnnotations}
                 openAnnotationRequest={openAnnotationRequest}
@@ -3148,7 +3244,7 @@ export const TurnCard = React.memo(function TurnCard({
             sessionId={sessionId}
             onOpenFile={onOpenFile}
             onOpenUrl={onOpenUrl}
-            onPopOut={onPopOut ? () => onPopOut(response.text) : undefined}
+            onPopOut={handlePopOut}
             variant={response.isPlan ? 'plan' : 'response'}
             messageId={response.messageId}
             annotations={response.annotations}
@@ -3160,7 +3256,7 @@ export const TurnCard = React.memo(function TurnCard({
             onAcceptWithCompact={onAcceptPlanWithCompact}
             isLastResponse={isLastResponse}
             compactMode={compactMode}
-            onBranch={onBranch && response.messageId ? (options?: { newPanel?: boolean }) => onBranch(response.messageId!, options) : undefined}
+            onBranch={handleBranch}
             sendMessageKey={sendMessageKey}
             hasActiveFollowUpAnnotations={hasActiveFollowUpAnnotations}
             openAnnotationRequest={openAnnotationRequest}
@@ -3194,10 +3290,35 @@ export const TurnCard = React.memo(function TurnCard({
   if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
 
   // Re-render if activities changed (important for playground/testing scenarios)
-  if (prev.activities !== next.activities) return false
+  if (prev.activities !== next.activities) {
+    if (prev.activities.length !== next.activities.length) return false
+    for (let i = 0; i < prev.activities.length; i++) {
+      const a = prev.activities[i]
+      const b = next.activities[i]
+      if (
+        a.id !== b.id ||
+        a.status !== b.status ||
+        a.content !== b.content ||
+        a.error !== b.error ||
+        a.elapsedSeconds !== b.elapsedSeconds ||
+        a.toolDisplayMeta !== b.toolDisplayMeta
+      ) {
+        return false
+      }
+    }
+  }
 
   // Re-render when response object changes (e.g., annotation updates)
-  if (prev.response !== next.response) return false
+  if (prev.response !== next.response) {
+    if (!prev.response || !next.response) return false
+    if (
+      prev.response.text !== next.response.text ||
+      prev.response.isStreaming !== next.response.isStreaming ||
+      prev.response.annotations !== next.response.annotations
+    ) {
+      return false
+    }
+  }
 
   // Re-render when external annotation-open requests change
   if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false
