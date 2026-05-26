@@ -22,7 +22,7 @@ import {
   GitBranch,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
-import { Markdown } from '../markdown'
+import { Markdown, MemoizedMarkdown } from '../markdown'
 import { Spinner } from '../ui/LoadingIndicator'
 import { type IslandTransitionConfig } from '../ui'
 import { AnnotationIslandMenu } from '../annotations/AnnotationIslandMenu'
@@ -773,7 +773,7 @@ function getPreviewText(
  * Supports custom icons from skill/source metadata when completed.
  * Edit/Write tools show tool-specific icons; others show checkmark or custom icon.
  */
-export function ActivityStatusIcon({
+export const ActivityStatusIcon = React.memo(function ActivityStatusIcon({
   status,
   toolName,
   customIcon
@@ -852,12 +852,12 @@ export function ActivityStatusIcon({
       </motion.div>
     </AnimatePresence>
   )
-}
+})
 
 interface ActivityRowProps {
   activity: ActivityItem
   /** Callback to open activity details in Monaco */
-  onOpenDetails?: () => void
+  onOpenDetails?: (activity: ActivityItem) => void
   /** Whether this is the last child at its depth level (for └ corner in tree view) */
   isLastChild?: boolean
   /** Session folder path for stripping from file paths in tool display */
@@ -885,7 +885,7 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -902,7 +902,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             "group/row flex items-center gap-2 py-0.5 text-foreground/75 flex-1 min-w-0",
             SIZE_CONFIG.fontSize
           )}
-          onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+          onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
         >
           {isThinking ? (
             <div className={cn(SIZE_CONFIG.iconSize, "flex items-center justify-center shrink-0")}>
@@ -919,12 +919,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
               tabIndex={0}
               onClick={(e) => {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.stopPropagation()
-                  onOpenDetails()
+                  onOpenDetails(activity)
                 }
               }}
               className={cn(
@@ -1016,7 +1016,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           "group/row flex items-center gap-2 py-0.5 text-muted-foreground flex-1 min-w-0",
           SIZE_CONFIG.fontSize
         )}
-        onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+        onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
       >
         <ActivityStatusIcon status={activity.status} toolName={activity.toolName} customIcon={toolDisplay.icon} />
         {/* MCP/API tools: Source name (shrink-0) then error badge (if any) then compound label (flex-1) */}
@@ -1170,12 +1170,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             tabIndex={0}
             onClick={(e) => {
               e.stopPropagation()
-              onOpenDetails()
+              onOpenDetails(activity)
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }
             }}
             className={cn(
@@ -1189,7 +1189,18 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.activity.id === next.activity.id &&
+    prev.activity.status === next.activity.status &&
+    prev.activity.content === next.activity.content &&
+    prev.activity.depth === next.activity.depth &&
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode &&
+    prev.onOpenDetails === next.onOpenDetails
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1226,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1351,7 +1362,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
                 >
                   <ActivityRow
                     activity={child}
-                    onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(child) : undefined}
+                    onOpenDetails={onOpenActivityDetails}
                     isLastChild={idx === group.children.length - 1}
                     sessionFolderPath={sessionFolderPath}
                     displayMode={displayMode}
@@ -1364,7 +1375,19 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.group.parent.id === next.group.parent.id &&
+    prev.group.parent.status === next.group.parent.status &&
+    prev.group.children.length === next.group.children.length &&
+    prev.expandedGroups === next.expandedGroups &&
+    prev.onExpandedGroupsChange === next.onExpandedGroupsChange &&
+    prev.onOpenActivityDetails === next.onOpenActivityDetails &&
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -1633,7 +1656,7 @@ function applyTextHighlightRange(
  * on every character. Content updates every 300ms during streaming, avoiding
  * expensive markdown parsing on every delta.
  */
-export function ResponseCard({
+export const ResponseCard = React.memo(function ResponseCard({
   text,
   isStreaming,
   streamStartTime,
@@ -2454,13 +2477,14 @@ export function ResponseCard({
             }}
           >
             <div ref={contentLayerRef} className="relative">
-              <Markdown
+            <MemoizedMarkdown
+              id={messageId}
                 mode="minimal"
                 onUrlClick={onOpenUrl}
                 onFileClick={onOpenFile}
               >
                 {text}
-              </Markdown>
+            </MemoizedMarkdown>
               {annotationOverlayLayer}
             </div>
           </div>
@@ -2578,13 +2602,14 @@ export function ResponseCard({
           }}
         >
           <div ref={contentLayerRef} className="relative">
-            <Markdown
+            <MemoizedMarkdown
+              id={messageId}
               mode="minimal"
               onUrlClick={onOpenUrl}
               onFileClick={onOpenFile}
             >
               {displayedText}
-            </Markdown>
+            </MemoizedMarkdown>
             {annotationOverlayLayer}
           </div>
         </div>
@@ -2602,7 +2627,35 @@ export function ResponseCard({
       {selectionMenu}
     </>
   )
-}
+}, (prev, next) => {
+  // If streaming, re-render to show updates
+  if (prev.isStreaming || next.isStreaming) return false
+
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.variant === next.variant &&
+    prev.sessionId === next.sessionId &&
+    prev.messageId === next.messageId &&
+    prev.annotations === next.annotations &&
+    prev.isLastResponse === next.isLastResponse &&
+    prev.showAcceptPlan === next.showAcceptPlan &&
+    prev.compactMode === next.compactMode &&
+    prev.hasActiveFollowUpAnnotations === next.hasActiveFollowUpAnnotations &&
+    prev.openAnnotationRequest === next.openAnnotationRequest &&
+    prev.annotationInteractionMode === next.annotationInteractionMode &&
+    prev.onOpenFile === next.onOpenFile &&
+    prev.onOpenUrl === next.onOpenUrl &&
+    prev.onPopOut === next.onPopOut &&
+    prev.onAccept === next.onAccept &&
+    prev.onAcceptWithCompact === next.onAcceptWithCompact &&
+    prev.onBranch === next.onBranch &&
+    prev.onAddAnnotation === next.onAddAnnotation &&
+    prev.onRemoveAnnotation === next.onRemoveAnnotation &&
+    prev.onUpdateAnnotation === next.onUpdateAnnotation &&
+    prev.onSaveAndSendFollowUp === next.onSaveAndSendFollowUp
+  )
+})
 
 // ============================================================================
 // TodoList Component (for TodoWrite tool visualization)
@@ -2627,7 +2680,7 @@ function TodoStatusIcon({ status }: { status: TodoStatus }) {
 }
 
 /** Single todo row - styled like ActivityRow */
-function TodoRow({ todo }: { todo: TodoItem }) {
+const TodoRow = React.memo(function TodoRow({ todo }: { todo: TodoItem }) {
   const displayText = todo.status === 'in_progress' && todo.activeForm
     ? todo.activeForm
     : todo.content
@@ -2647,7 +2700,7 @@ function TodoRow({ todo }: { todo: TodoItem }) {
       </span>
     </div>
   )
-}
+})
 
 interface TodoListProps {
   todos: TodoItem[]
@@ -2657,7 +2710,7 @@ interface TodoListProps {
  * TodoList - Displays the current state of TodoWrite tool
  * Styled to blend with TurnCard activities
  */
-function TodoList({ todos }: TodoListProps) {
+const TodoList = React.memo(function TodoList({ todos }: TodoListProps) {
   if (todos.length === 0) return null
 
   return (
@@ -2679,7 +2732,7 @@ function TodoList({ todos }: TodoListProps) {
       ))}
     </div>
   )
-}
+})
 
 // ============================================================================
 // Main Component
@@ -2761,6 +2814,15 @@ export const TurnCard = React.memo(function TurnCard({
   useEffect(() => {
     hasMounted.current = true
   }, [])
+
+  // Identity-stable callbacks for memoized child components
+  const handleOpenActivityDetails = useCallback((activity: ActivityItem) => {
+    onOpenActivityDetails?.(activity)
+  }, [onOpenActivityDetails])
+
+  const handleOpenDetailsDirect = useCallback((activity: ActivityItem) => {
+    onOpenDetails?.()
+  }, [onOpenDetails])
 
   const toggleExpanded = useCallback(() => {
     hasUserToggled.current = true
@@ -2982,7 +3044,7 @@ export const TurnCard = React.memo(function TurnCard({
                           group={item}
                           expandedGroups={expandedActivityGroups}
                           onExpandedGroupsChange={handleExpandedActivityGroupsChange}
-                          onOpenActivityDetails={onOpenActivityDetails}
+                          onOpenActivityDetails={handleOpenActivityDetails}
                           animationIndex={index}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
@@ -3000,7 +3062,7 @@ export const TurnCard = React.memo(function TurnCard({
                         >
                           <ActivityRow
                             activity={item}
-                            onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(item) : undefined}
+                            onOpenDetails={handleOpenActivityDetails}
                             sessionFolderPath={sessionFolderPath}
                             displayMode={displayMode}
                           />
@@ -3023,7 +3085,7 @@ export const TurnCard = React.memo(function TurnCard({
                       >
                         <ActivityRow
                           activity={activity}
-                          onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(activity) : undefined}
+                          onOpenDetails={handleOpenDetailsDirect}
                           isLastChild={lastChildSet.has(activity.id)}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
@@ -3193,17 +3255,27 @@ export const TurnCard = React.memo(function TurnCard({
   // Re-render if annotation interaction mode changed (interactive vs tooltip-only)
   if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
 
-  // Re-render if activities changed (important for playground/testing scenarios)
-  if (prev.activities !== next.activities) return false
-
-  // Re-render when response object changes (e.g., annotation updates)
-  if (prev.response !== next.response) return false
+  // Re-render if activities or response changed identities
+  // We'll perform deep content check below if identity changed
 
   // Re-render when external annotation-open requests change
   if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false
 
   // Re-render when active follow-up annotation state changes (plan CTA label)
   if (prev.hasActiveFollowUpAnnotations !== next.hasActiveFollowUpAnnotations) return false
+
+  // For activities and response, check if their meaningful content changed
+  // since groupMessagesByTurn creates new object identities.
+  if (prev.activities.length !== next.activities.length) return false
+  for (let i = 0; i < next.activities.length; i++) {
+    const p = prev.activities[i]
+    const n = next.activities[i]
+    if (p.id !== n.id || p.status !== n.status || p.content !== n.content) return false
+  }
+
+  if (prev.response?.text !== next.response?.text) return false
+  if (prev.response?.isStreaming !== next.response?.isStreaming) return false
+  if ((prev.response?.annotations?.length ?? 0) !== (next.response?.annotations?.length ?? 0)) return false
 
   // For complete, non-streaming turns: skip re-render only when both
   // session and turn identities match. Prevents stale local UI state from
