@@ -1,4 +1,4 @@
-import { normalize, isAbsolute, sep } from 'path'
+import { normalize, isAbsolute, sep, join } from 'path'
 import { homedir, tmpdir } from 'os'
 import { realpath } from 'fs/promises'
 import { getWorkspaceByNameOrId, type Workspace } from '@craft-agent/shared/config'
@@ -51,13 +51,13 @@ export function sanitizeFilename(name: string): string {
  * Allowed directories: user's home directory and /tmp
  */
 export async function validateFilePath(filePath: string): Promise<string> {
-  // Normalize the path to resolve . and .. components
-  let normalizedPath = normalize(filePath)
-
   // Expand ~ to home directory
-  if (normalizedPath.startsWith('~')) {
-    normalizedPath = normalizedPath.replace(/^~/, homedir())
+  if (filePath === '~' || filePath.startsWith('~/')) {
+    filePath = filePath === '~' ? homedir() : join(homedir(), filePath.slice(2))
   }
+
+  // Normalize the path to resolve . and .. components
+  const normalizedPath = normalize(filePath)
 
   // Must be an absolute path
   if (!isAbsolute(normalizedPath)) {
@@ -92,13 +92,13 @@ export async function validateFilePath(filePath: string): Promise<string> {
 
   // Block sensitive files even within home directory
   const sensitivePatterns = [
-    /\.ssh\//,
-    /\.gnupg\//,
-    /\.aws\/credentials/,
+    /\.ssh([\\/]|$)/,
+    /\.gnupg([\\/]|$)/,
+    /\.aws([\\/]|$)/,
     /\.env$/,
     /\.env\./,
     /credentials\.json$/,
-    /secrets?\./i,
+    /secrets?([\\/.]|$)/i,
     /\.pem$/,
     /\.key$/,
   ]

@@ -9,7 +9,7 @@ import { readFileAttachment, validateImageForClaudeAPI, IMAGE_LIMITS } from '@cr
 import { getSessionAttachmentsPath, validateSessionId } from '@craft-agent/shared/sessions'
 import { getWorkspaceByNameOrId } from '@craft-agent/shared/config'
 import { resizeImageForAPI, inspectImageBuffer } from '@craft-agent/server-core/services'
-import { sanitizeFilename, validateFilePath } from '@craft-agent/server-core/handlers'
+import { sanitizeFilename, validateFilePath } from '../utils'
 import { MarkItDown } from 'markitdown-js'
 import type { RpcServer } from '@craft-agent/server-core/transport'
 import type { HandlerDeps } from '../handler-deps'
@@ -405,6 +405,8 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
   // avoiding reading node_modules/etc. contents entirely. Uses withFileTypes
   // to get entry types without separate stat calls.
   server.handle(RPC_CHANNELS.fs.SEARCH, async (_ctx, basePath: string, query: string) => {
+    // Validate basePath to prevent path traversal
+    basePath = await validateFilePath(basePath)
     deps.platform.logger.info('[FS_SEARCH] called:', basePath, query)
     const MAX_RESULTS = 50
 
@@ -490,19 +492,8 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
   // List directories in a given path (for remote directory browsing).
   // Returns only directories (not files) — this is a folder picker.
   server.handle(RPC_CHANNELS.fs.LIST_DIRECTORY, async (_ctx, dirPath: string) => {
-    // Resolve ~ to server's home directory (thin clients don't know the server's home)
-    if (dirPath === '~' || dirPath.startsWith('~/')) {
-      dirPath = dirPath === '~' ? homedir() : join(homedir(), dirPath.slice(2))
-    }
-
-    // Reject cross-platform and relative paths before resolve() can concatenate with cwd
-    const pathCheck = validatePathFormat(dirPath)
-    if (!pathCheck.valid) {
-      throw new Error(pathCheck.reason!)
-    }
-
-    // Normalize (collapses .. segments, trailing slashes, etc.)
-    const resolved = resolve(dirPath)
+    // Validate path to prevent path traversal and access to sensitive areas
+    const resolved = await validateFilePath(dirPath)
 
     // Read entries, filter to directories
     const raw = await readdir(resolved, { withFileTypes: true })

@@ -1,0 +1,4 @@
+## 2025-05-14 - Incomplete Path Validation in RPC Handlers
+**Vulnerability:** Multiple RPC handlers (`fs.LIST_DIRECTORY`, `fs.SEARCH`, and `git.GET_BRANCH`) were missing path validation, allowing arbitrary directory listing and information disclosure outside of allowed workspace/home directories. Additionally, the core `validateFilePath` utility failed to block sensitive directories (like `.ssh`) if they were targeted directly without a trailing slash.
+**Learning:** Security utilities like `validateFilePath` must be consistently applied to all handlers accepting file or directory paths. Regex-based path blocking must account for both file-within-directory and the directory-itself targeting (e.g., matching both `.ssh/` and `.ssh$`).
+**Prevention:** Audit all `server.handle` entry points for path parameters and ensure they pass through `validateFilePath`. Use robust regex patterns `([\\/]|$)` in path blocklists to ensure full path segment matching.
