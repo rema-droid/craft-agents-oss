@@ -1,0 +1,3 @@
+## 2025-05-15 - Chat Turn Memoization Failure
+**Learning:** The `groupMessagesByTurn` utility in the SessionViewer/ChatDisplay pipeline recreates new array and object instances for activities and responses on every state update. This causes standard React.memo (shallow comparison) to fail for every turn in the session whenever any new message arrives, leading to O(n) re-renders of the entire history.
+**Action:** Implement and use deep equality comparators (e.g., `areActivitiesEqual`, `isResponseEqual`) in `TurnCard` and its sub-components to ensure memoization persists across upstream data recreation.

@@ -1177,3 +1177,59 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Deep equality check for ResponseContent.
+ * Used by TurnCard.memo to prevent re-renders when parent creates new object instances
+ * with identical data.
+ */
+export function isResponseEqual(prev?: ResponseContent, next?: ResponseContent): boolean {
+  if (prev === next) return true
+  if (!prev || !next) return false
+
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.isPlan === next.isPlan &&
+    prev.messageId === next.messageId &&
+    prev.annotations?.length === next.annotations?.length &&
+    (prev.annotations ?? []).every(
+      (a, i) => a.id === next.annotations?.[i]?.id && a.updatedAt === next.annotations?.[i]?.updatedAt
+    )
+  )
+}
+
+/**
+ * Deep equality check for ActivityItem arrays.
+ * Used by TurnCard.memo to prevent re-renders when parent creates new array instances
+ * with identical data.
+ */
+export function areActivitiesEqual(prev: ActivityItem[], next: ActivityItem[]): boolean {
+  if (prev === next) return true
+  if (prev.length !== next.length) return false
+
+  for (let i = 0; i < prev.length; i++) {
+    const a = prev[i]
+    const b = next[i]
+
+    if (
+      a.id !== b.id ||
+      a.status !== b.status ||
+      a.type !== b.type ||
+      a.content !== b.content ||
+      a.depth !== b.depth ||
+      a.elapsedSeconds !== b.elapsedSeconds ||
+      a.error !== b.error ||
+      a.messageId !== b.messageId ||
+      a.annotations?.length !== b.annotations?.length
+    ) {
+      return false
+    }
+
+    // Check complex objects via JSON stringify - safe for small tool inputs/meta
+    if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+    if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+  }
+
+  return true
+}
