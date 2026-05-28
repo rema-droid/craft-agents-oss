@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect, forwardRef, type ReactNode } 
 import { ChevronLeft, ChevronRight, RotateCw, X, Globe } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '../../lib/utils'
+import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { Spinner } from './LoadingIndicator'
 
 /* ------------------------------------------------------------------ */
@@ -20,7 +21,7 @@ const NavButton = forwardRef<HTMLButtonElement, NavButtonProps>(
       disabled={disabled}
       className={cn(
         'h-7 w-7 flex items-center justify-center rounded-[6px]',
-        'hover:bg-foreground/5 focus:outline-none focus-visible:ring-0',
+        'hover:bg-foreground/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring',
         'disabled:opacity-30 disabled:pointer-events-none',
         'transition-colors duration-100',
         className,
@@ -222,17 +223,23 @@ export function BrowserControls({
   const useWindowCenter = leftClearance != null
 
   /* Shared: reload / stop button */
+  const reloadLabel = loading ? 'Stop loading' : 'Reload'
   const reloadButton = (
-    <NavButton
-      aria-label={loading ? 'Stop loading' : 'Reload'}
-      onClick={loading ? onStop : onReload}
-    >
-      {loading ? (
-        <X className="h-[16px] w-[16px] text-foreground/70" style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined} strokeWidth={1.8} />
-      ) : (
-        <RotateCw className="h-[15px] w-[15px] text-foreground/70" style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined} strokeWidth={1.8} />
-      )}
-    </NavButton>
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <NavButton
+          aria-label={reloadLabel}
+          onClick={loading ? onStop : onReload}
+        >
+          {loading ? (
+            <X className="h-[16px] w-[16px] text-foreground/70" style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined} strokeWidth={1.8} />
+          ) : (
+            <RotateCw className="h-[15px] w-[15px] text-foreground/70" style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined} strokeWidth={1.8} />
+          )}
+        </NavButton>
+      </TooltipTrigger>
+      <TooltipContent side="bottom">{reloadLabel}</TooltipContent>
+    </Tooltip>
   )
 
   /* Shared: URL input form */
@@ -331,12 +338,23 @@ export function BrowserControls({
       )}
       {leadingContent}
 
-      <NavButton aria-label="Back" disabled={!canGoBack} onClick={onGoBack} style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined}>
-        <ChevronLeft className="h-[18px] w-[18px] text-foreground/70" style={safeThemeColor ? { color: 'inherit' } : undefined} strokeWidth={1.5} />
-      </NavButton>
-      <NavButton aria-label="Forward" disabled={!canGoForward} onClick={onGoForward} style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined}>
-        <ChevronRight className="h-[18px] w-[18px] text-foreground/70" style={safeThemeColor ? { color: 'inherit' } : undefined} strokeWidth={1.5} />
-      </NavButton>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <NavButton aria-label="Back" disabled={!canGoBack} onClick={onGoBack} style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined}>
+            <ChevronLeft className="h-[18px] w-[18px] text-foreground/70" style={safeThemeColor ? { color: 'inherit' } : undefined} strokeWidth={1.5} />
+          </NavButton>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">Back</TooltipContent>
+      </Tooltip>
+
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <NavButton aria-label="Forward" disabled={!canGoForward} onClick={onGoForward} style={safeThemeColor ? { color: 'var(--tb-fg)' } : undefined}>
+            <ChevronRight className="h-[18px] w-[18px] text-foreground/70" style={safeThemeColor ? { color: 'inherit' } : undefined} strokeWidth={1.5} />
+          </NavButton>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">Forward</TooltipContent>
+      </Tooltip>
 
       <div className="flex-1 flex items-center min-w-0">
         <div className={cn('mx-auto flex items-center gap-1 w-full', urlBarClassName)}>
