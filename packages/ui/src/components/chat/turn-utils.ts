@@ -12,6 +12,59 @@ import { storedToMessage } from '@craft-agent/core'
 export { storedToMessage }
 import type { ActivityItem, ActivityStatus, ActivityType, ResponseContent, TodoItem } from './TurnCard'
 
+/**
+ * Check if two activity items are equal by value.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a.id !== b.id) return false
+  if (a.status !== b.status) return false
+  if (a.content !== b.content) return false
+  if (a.error !== b.error) return false
+  if (a.elapsedSeconds !== b.elapsedSeconds) return false
+  if (a.isBackground !== b.isBackground) return false
+
+  // If identity matches, skip deep checks
+  if (a.toolInput !== b.toolInput) {
+    if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  }
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
+
+/**
+ * Check if two activity arrays are equal by value.
+ */
+export function areActivitiesEqual(a: ActivityItem[], b: ActivityItem[]): boolean {
+  if (a.length !== b.length) return false
+  for (let i = 0; i < a.length; i++) {
+    const itemA = a[i]
+    const itemB = b[i]
+    if (!itemA || !itemB || !isActivityEqual(itemA, itemB)) return false
+  }
+  return true
+}
+
+/**
+ * Check if two response objects are equal by value.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.text !== b.text) return false
+  if (a.isStreaming !== b.isStreaming) return false
+  if (a.messageId !== b.messageId) return false
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
+
 // Re-export ActivityItem for consumers
 export type { ActivityItem }
 
