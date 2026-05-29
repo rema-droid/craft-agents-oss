@@ -475,7 +475,7 @@ function SessionInfoPopoverContent({ sessionId, sessionFolderPath }: { sessionId
             value={name}
             onChange={handleNameChange}
             placeholder="Untitled"
-            className="h-9 py-2 text-sm border-0 shadow-none bg-transparent focus-visible:ring-0"
+            className="h-9 py-2 text-sm border-0 shadow-none bg-transparent focus-visible:ring-1 focus-visible:ring-ring"
           />
         </div>
       </div>
