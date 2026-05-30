@@ -1,0 +1,3 @@
+## 2025-05-15 - Deep comparison for chat memoization
+**Learning:** The 'groupMessagesByTurn' utility (used in ChatDisplay and SessionViewer) recreates all activity and response objects on every state update (e.g., streaming deltas). Standard 'React.memo' shallow comparison is insufficient for 'TurnCard' and its sub-components, as they will re-render even if the content hasn't changed.
+**Action:** Implement centralized deep comparison utilities ('isActivityEqual', 'areActivitiesEqual', 'isResponseEqual') in 'turn-utils.ts' and use them in exhaustive custom comparators for 'TurnCard', 'ActivityRow', and 'ResponseCard'. Ensure callback props (like 'onOpenDetails') accept full objects to allow identity-stable parent references.
