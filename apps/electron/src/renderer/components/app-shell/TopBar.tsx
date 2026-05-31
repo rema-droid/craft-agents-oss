@@ -8,7 +8,6 @@
  */
 
 import * as Icons from "lucide-react"
-import { Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui"
 import { CraftAgentsSymbol } from "../icons/CraftAgentsSymbol"
 import { PanelLeftRounded } from "../icons/PanelLeftRounded"
 import { TopBarButton } from "../ui/TopBarButton"
@@ -24,6 +23,9 @@ import {
   StyledDropdownMenuSeparator,
   StyledDropdownMenuSubTrigger,
   StyledDropdownMenuSubContent,
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
 } from "@/components/ui/styled-dropdown"
 import {
   EDIT_MENU,
@@ -261,11 +263,18 @@ export function TopBar({
 
         {/* Craft Menu */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TopBarButton aria-label="Craft menu">
-              <CraftAgentsSymbol className="h-4 text-accent" />
-            </TopBarButton>
-          </DropdownMenuTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex">
+                <DropdownMenuTrigger asChild>
+                  <TopBarButton aria-label="Craft menu">
+                    <CraftAgentsSymbol className="h-4 text-accent" />
+                  </TopBarButton>
+                </DropdownMenuTrigger>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Craft Menu</TooltipContent>
+          </Tooltip>
           <StyledDropdownMenuContent align="start" minWidth="min-w-48">
             <StyledDropdownMenuItem onClick={onNewChat}>
               <SquarePenRounded className="h-3.5 w-3.5" />
@@ -412,11 +421,18 @@ export function TopBar({
           <BrowserTabStrip activeSessionId={activeSessionId} maxVisibleBadges={maxVisibleBrowserBadges} />
         </div>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TopBarButton aria-label="Add panel menu" className="ml-1 h-[26px] w-[26px] rounded-lg">
-              <Icons.Plus className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
-            </TopBarButton>
-          </DropdownMenuTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex">
+                <DropdownMenuTrigger asChild>
+                  <TopBarButton aria-label="Add panel menu" className="ml-1 h-[26px] w-[26px] rounded-lg">
+                    <Icons.Plus className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
+                  </TopBarButton>
+                </DropdownMenuTrigger>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Add Panel</TooltipContent>
+          </Tooltip>
           <StyledDropdownMenuContent align="end" minWidth="min-w-56">
             <StyledDropdownMenuItem onClick={onAddSessionPanel}>
               <SquarePenRounded className="h-3.5 w-3.5" />
@@ -431,11 +447,18 @@ export function TopBar({
 
         {/* Help button */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TopBarButton aria-label="Help & Documentation" className="h-[26px] w-[26px] rounded-lg">
-              <Icons.HelpCircle className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
-            </TopBarButton>
-          </DropdownMenuTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex">
+                <DropdownMenuTrigger asChild>
+                  <TopBarButton aria-label="Help & Documentation" className="h-[26px] w-[26px] rounded-lg">
+                    <Icons.HelpCircle className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
+                  </TopBarButton>
+                </DropdownMenuTrigger>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Help & Documentation</TooltipContent>
+          </Tooltip>
           <StyledDropdownMenuContent align="end" minWidth="min-w-48">
             <StyledDropdownMenuItem onClick={() => window.electronAPI.openUrl(getDocUrl('sources'))}>
               <Icons.DatabaseZap className="h-3.5 w-3.5" />
