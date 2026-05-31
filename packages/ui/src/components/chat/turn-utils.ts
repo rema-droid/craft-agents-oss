@@ -1177,3 +1177,98 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Comparison Utilities for React.memo
+// ============================================================================
+
+/**
+ * Simple deep equality helper for performance-sensitive comparison.
+ * Optimized for plain data objects found in messages and activities.
+ */
+function isDeepEqual(a: any, b: any): boolean {
+  if (a === b) return true
+  if (a && b && typeof a === 'object' && typeof b === 'object') {
+    if (Array.isArray(a)) {
+      if (!Array.isArray(b) || a.length !== b.length) return false
+      for (let i = 0; i < a.length; i++) {
+        if (!isDeepEqual(a[i], b[i])) return false
+      }
+      return true
+    }
+    const keysA = Object.keys(a)
+    const keysB = Object.keys(b)
+    if (keysA.length !== keysB.length) return false
+    for (const key of keysA) {
+      if (!Object.prototype.hasOwnProperty.call(b, key) || !isDeepEqual(a[key], b[key])) {
+        return false
+      }
+    }
+    return true
+  }
+  return false
+}
+
+/**
+ * Deeply compares two ActivityItems to determine if they are identical.
+ * Performs exhaustive property checks, including taskId, statusType, etc.
+ * Uses a manual deep-equal helper for performance over JSON.stringify.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  return (
+    a.id === b.id &&
+    a.type === b.type &&
+    a.status === b.status &&
+    a.toolName === b.toolName &&
+    a.toolUseId === b.toolUseId &&
+    a.content === b.content &&
+    a.intent === b.intent &&
+    a.messageId === b.messageId &&
+    a.displayName === b.displayName &&
+    a.timestamp === b.timestamp &&
+    a.error === b.error &&
+    a.parentId === b.parentId &&
+    a.depth === b.depth &&
+    a.statusType === b.statusType &&
+    a.taskId === b.taskId &&
+    a.shellId === b.shellId &&
+    a.elapsedSeconds === b.elapsedSeconds &&
+    a.isBackground === b.isBackground &&
+    isDeepEqual(a.toolInput, b.toolInput) &&
+    isDeepEqual(a.annotations, b.annotations) &&
+    isDeepEqual(a.toolDisplayMeta, b.toolDisplayMeta)
+  )
+}
+
+/**
+ * Deeply compares two arrays of ActivityItems.
+ */
+export function areActivitiesEqual(a: ActivityItem[], b: ActivityItem[]): boolean {
+  if (a === b) return true
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i]!, b[i]!)) return false
+  }
+
+  return true
+}
+
+/**
+ * Deeply compares two ResponseContent objects.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  return (
+    a.text === b.text &&
+    a.isStreaming === b.isStreaming &&
+    a.streamStartTime === b.streamStartTime &&
+    a.isPlan === b.isPlan &&
+    a.messageId === b.messageId &&
+    isDeepEqual(a.annotations, b.annotations)
+  )
+}

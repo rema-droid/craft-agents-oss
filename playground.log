@@ -1,0 +1,10 @@
+ WARN  The "workspaces" field in package.json is not supported by pnpm. Create a "pnpm-workspace.yaml" file instead.
+
+> craft-agent@0.8.1 playground:dev /app
+> lsof -ti:5173 | xargs kill -9 2>/dev/null; vite dev --config apps/electron/vite.config.ts --open /playground.html
+
+
+  VITE v6.4.1  ready in 498 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
