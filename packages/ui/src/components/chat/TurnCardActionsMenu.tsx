@@ -2,6 +2,7 @@ import * as React from 'react'
 import { MoreHorizontal, FileDiff, ArrowUpRight } from 'lucide-react'
 import { SimpleDropdown, SimpleDropdownItem } from '../ui/SimpleDropdown'
 import { cn } from '../../lib/utils'
+import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 
 export interface TurnCardActionsMenuProps {
   /** Callback to open turn details in a new window */
@@ -42,6 +43,7 @@ export function TurnCardActionsMenu({
         <div
           role="button"
           tabIndex={0}
+          aria-label="More actions"
           className={cn(
             "p-1 rounded-[6px] transition-opacity shrink-0",
             "opacity-0 group-hover:opacity-100",
@@ -57,7 +59,12 @@ export function TurnCardActionsMenu({
             }
           }}
         >
-          <MoreHorizontal className="w-3 h-3" />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <MoreHorizontal className="w-3 h-3" />
+            </TooltipTrigger>
+            <TooltipContent side="top">More actions</TooltipContent>
+          </Tooltip>
         </div>
       }
     >
