@@ -1177,3 +1177,61 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Deep equality check for ActivityItem to prevent redundant re-renders.
+ * Uses JSON.stringify for complex fields (toolInput, annotations, toolDisplayMeta).
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  return (
+    a.id === b.id &&
+    a.type === b.type &&
+    a.status === b.status &&
+    a.toolName === b.toolName &&
+    a.toolUseId === b.toolUseId &&
+    a.content === b.content &&
+    a.intent === b.intent &&
+    a.messageId === b.messageId &&
+    a.displayName === b.displayName &&
+    a.timestamp === b.timestamp &&
+    a.error === b.error &&
+    a.parentId === b.parentId &&
+    a.depth === b.depth &&
+    a.statusType === b.statusType &&
+    a.taskId === b.taskId &&
+    a.shellId === b.shellId &&
+    a.elapsedSeconds === b.elapsedSeconds &&
+    a.isBackground === b.isBackground &&
+    JSON.stringify(a.toolInput) === JSON.stringify(b.toolInput) &&
+    JSON.stringify(a.annotations) === JSON.stringify(b.annotations) &&
+    JSON.stringify(a.toolDisplayMeta) === JSON.stringify(b.toolDisplayMeta)
+  )
+}
+
+/**
+ * Check if two arrays of activities are equal.
+ */
+export function areActivitiesEqual(a: ActivityItem[], b: ActivityItem[]): boolean {
+  if (a === b) return true
+  if (a.length !== b.length) return false
+  return a.every((act, i) => isActivityEqual(act, b[i]))
+}
+
+/**
+ * Deep equality check for ResponseContent to prevent redundant re-renders.
+ */
+export function isResponseEqual(a?: ResponseContent, b?: ResponseContent): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  return (
+    a.text === b.text &&
+    a.isStreaming === b.isStreaming &&
+    a.streamStartTime === b.streamStartTime &&
+    a.isPlan === b.isPlan &&
+    a.messageId === b.messageId &&
+    JSON.stringify(a.annotations) === JSON.stringify(b.annotations)
+  )
+}
