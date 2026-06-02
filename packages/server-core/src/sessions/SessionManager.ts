@@ -5427,42 +5427,47 @@ export class SessionManager implements ISessionManager {
     const command = managed.backgroundShellCommands.get(shellId)
     if (command) {
       try {
-        // Use pkill to find and kill processes matching the command
-        // The -f flag matches against the full command line
-        const { exec } = await import('child_process')
-        const { promisify } = await import('util')
-        const execAsync = promisify(exec)
+        // Use spawn to safely find processes matching the command without shell injection
+        const { spawn } = await import('child_process')
 
-        // Escape the command for use in pkill pattern
+        // Escape the command for use in pgrep pattern (which is a regex)
         // We search for the unique command string in process args
         const escapedCommand = command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
         sessionLog.info(`Attempting to kill process with command: ${command.slice(0, 100)}...`)
 
-        // Use pgrep first to find the PID, then kill it
+        // Use pgrep first to find the PID, then kill it via native process.kill()
         // This is safer than pkill -f which can match too broadly
-        try {
-          const { stdout } = await execAsync(`pgrep -f "${escapedCommand}"`)
-          const pids = stdout.trim().split('\n').filter(Boolean)
+        const pids: string[] = await new Promise((resolve) => {
+          const pgrep = spawn('pgrep', ['-f', escapedCommand])
+          let output = ''
+          pgrep.stdout.on('data', (data) => { output += data })
+          pgrep.on('close', () => {
+            resolve(output.trim().split('\n').filter(Boolean))
+          })
+          pgrep.on('error', (err) => {
+            sessionLog.error(`pgrep failed: ${err}`)
+            resolve([])
+          })
+        })
 
-          if (pids.length > 0) {
-            sessionLog.info(`Found ${pids.length} process(es) to kill: ${pids.join(', ')}`)
-            // Kill each process
-            for (const pid of pids) {
-              try {
-                await execAsync(`kill -TERM ${pid}`)
+        if (pids.length > 0) {
+          sessionLog.info(`Found ${pids.length} process(es) to kill: ${pids.join(', ')}`)
+          // Kill each process using native Node.js API
+          for (const pidStr of pids) {
+            try {
+              const pid = parseInt(pidStr, 10)
+              if (!isNaN(pid) && pid > 0) {
+                process.kill(pid, 'SIGTERM')
                 sessionLog.info(`Sent SIGTERM to process ${pid}`)
-              } catch (killErr) {
-                // Process may have already exited
-                sessionLog.warn(`Failed to kill process ${pid}: ${killErr}`)
               }
+            } catch (killErr) {
+              // Process may have already exited or lack permissions
+              sessionLog.warn(`Failed to kill process ${pidStr}: ${killErr}`)
             }
-          } else {
-            sessionLog.info(`No processes found matching command`)
           }
-        } catch (pgrepErr) {
-          // pgrep returns exit code 1 when no processes found, which is fine
-          sessionLog.info(`No matching processes found (pgrep returned no results)`)
+        } else {
+          sessionLog.info(`No processes found matching command`)
         }
 
         // Clean up the stored command
