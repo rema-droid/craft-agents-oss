@@ -1,0 +1,4 @@
+## 2025-05-14 - [Secure Process Killing and Path Sanitization]
+**Vulnerability:** Command injection in `killShell` via shell metacharacters in command strings, and potential path traversal/directory probing in `git.GET_BRANCH`.
+**Learning:** Using `child_process.exec` with user-controlled or even system-captured strings can lead to shell injection if metacharacters like double quotes are not perfectly escaped. `spawn` with an argument array is a more robust defense. Path-based RPC handlers must always be guarded with `assertLocalWorkspace` and `validateFilePath` to prevent remote server probing and traversal.
+**Prevention:** Always prefer `spawn` over `exec`. Use native `process.kill` for process termination when PIDs are known. Routinely apply path sanitization and local workspace assertions to all handlers accepting file paths.
