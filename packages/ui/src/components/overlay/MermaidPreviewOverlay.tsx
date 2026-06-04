@@ -2,8 +2,10 @@
  * MermaidPreviewOverlay — fullscreen diagram preview with zoom and pan.
  */
 
+import * as React from 'react'
 import { useRef } from 'react'
 import { GitGraph } from 'lucide-react'
+import { sanitizeSvgForInline } from '@craft-agent/shared/utils'
 import { PreviewOverlay } from './PreviewOverlay'
 import { CopyButton } from './CopyButton'
 import { ZoomControls } from './ZoomControls'
@@ -71,6 +73,8 @@ export function MermaidPreviewOverlay({
     </div>
   )
 
+  const sanitizedSvg = React.useMemo(() => sanitizeSvgForInline(svg), [svg])
+
   return (
     <PreviewOverlay
       isOpen={isOpen}
@@ -97,7 +101,7 @@ export function MermaidPreviewOverlay({
         }}
       >
         <div
-          dangerouslySetInnerHTML={{ __html: svg }}
+          dangerouslySetInnerHTML={{ __html: sanitizedSvg }}
           onTransitionEnd={() => setIsAnimating(false)}
           style={{
             transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
