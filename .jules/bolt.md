@@ -1,0 +1,3 @@
+## 2026-06-04 - [TurnCard re-render suppression]
+**Learning:** The `TurnCard` component, despite being wrapped in `React.memo`, was re-rendering on every session state update (e.g., during streaming). This occurred because its parent, `SessionViewer`, uses a `groupMessagesByTurn` utility that returns fresh array and object instances for every turn's `activities` and `response` props, breaking shallow equality checks.
+**Action:** Implement deep comparison utilities (`areActivitiesEqual`, `isResponseEqual`) that perform exhaustive property checks and use `JSON.stringify` for complex nested data (like `toolInput` and `annotations`). Use these in a custom `React.memo` comparator to ensure completed turns only re-render when their actual content changes.
