@@ -1432,21 +1432,25 @@ function BranchDropdown({ onBranch }: BranchDropdownProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label="Branch options"
-          title="Branch"
-          className={cn(
-            "p-1 rounded-[4px] transition-colors select-none",
-            "text-muted-foreground hover:text-foreground hover:bg-foreground/5",
-            "data-[state=open]:text-foreground data-[state=open]:bg-foreground/5",
-            "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          )}
-        >
-          <GitBranch className={SIZE_CONFIG.iconSize} />
-        </button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Branch"
+              className={cn(
+                "p-1 rounded-[4px] transition-colors select-none",
+                "text-muted-foreground hover:text-foreground hover:bg-foreground/5",
+                "data-[state=open]:text-foreground data-[state=open]:bg-foreground/5",
+                "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              )}
+            >
+              <GitBranch className={SIZE_CONFIG.iconSize} />
+            </button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="bottom">Branch</TooltipContent>
+      </Tooltip>
 
       <StyledDropdownMenuContent align="end" minWidth="min-w-64" sideOffset={6}>
         <StyledDropdownMenuItem onClick={handleBranchClick} className="items-start py-2">
@@ -2411,19 +2415,24 @@ export function ResponseCard({
       <>
         <div className="bg-background shadow-minimal rounded-[8px] overflow-hidden relative group">
           {/* Fullscreen button - top right corner, visible on hover */}
-          <button
-            onClick={() => setIsFullscreen(true)}
-            className={cn(
-              "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
-              "opacity-0 group-hover:opacity-100",
-              "bg-background shadow-minimal",
-              "text-muted-foreground/50 hover:text-foreground",
-              "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
-            )}
-            title="View Fullscreen"
-          >
-            <Maximize2 className="w-3.5 h-3.5" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={() => setIsFullscreen(true)}
+                aria-label="View fullscreen"
+                className={cn(
+                  "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
+                  "opacity-0 group-hover:opacity-100",
+                  "bg-background shadow-minimal",
+                  "text-muted-foreground/50 hover:text-foreground",
+                  "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
+                )}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">View fullscreen</TooltipContent>
+          </Tooltip>
 
           {/* Plan header - only shown for plan variant */}
           {isPlan && (
