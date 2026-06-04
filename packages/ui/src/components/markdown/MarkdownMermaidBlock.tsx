@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { renderMermaidSVG } from 'beautiful-mermaid'
 import { Maximize2 } from 'lucide-react'
+import { sanitizeSvgForInline } from '@craft-agent/shared/utils'
 import { cn } from '../../lib/utils'
 import { CodeBlock } from './CodeBlock'
 import { MermaidPreviewOverlay } from '../overlay/MermaidPreviewOverlay'
@@ -62,18 +63,20 @@ export function MarkdownMermaidBlock({ code, className, showExpandButton = true,
   // via CSS cascade. Theme switches apply automatically without re-rendering.
   const { svg, error } = React.useMemo(() => {
     try {
+      const rawSvg = renderMermaidSVG(code, {
+        bg: 'var(--background)',
+        fg: 'var(--foreground)',
+        accent: 'var(--accent)',
+        line: 'var(--foreground-30)',
+        muted: 'var(--muted-foreground)',
+        surface: 'var(--foreground-3)',
+        border: 'var(--foreground-20)',
+        transparent: true,
+        interactive: true,
+      })
+
       return {
-        svg: renderMermaidSVG(code, {
-          bg: 'var(--background)',
-          fg: 'var(--foreground)',
-          accent: 'var(--accent)',
-          line: 'var(--foreground-30)',
-          muted: 'var(--muted-foreground)',
-          surface: 'var(--foreground-3)',
-          border: 'var(--foreground-20)',
-          transparent: true,
-          interactive: true,
-        }),
+        svg: sanitizeSvgForInline(rawSvg),
         error: null,
       }
     } catch (err) {
