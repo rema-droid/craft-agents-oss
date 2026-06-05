@@ -1,0 +1,3 @@
+## 2026-06-05 - Memoization in Chat Streaming
+**Learning:** In the chat UI, grouping functions like 'groupMessagesByTurn' recreate the entire turn/activity object tree on every state update (e.g., during streaming). This breaks React.memo's default shallow comparison, causing the entire transcript to re-render whenever a single character is appended to the latest message.
+**Action:** Implement deep equality helpers (isActivityEqual, isResponseEqual) and use them in custom React.memo comparators for TurnCard and its sub-components. Ensure callback props accept the item object/ID to allow identity-stable references from the parent, eliminating inline arrow functions.
