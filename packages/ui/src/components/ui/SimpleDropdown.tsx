@@ -111,6 +111,8 @@ export interface SimpleDropdownProps {
   onOpenChange?: (open: boolean) => void
   /** Enable built-in ArrowUp/ArrowDown/Enter keyboard navigation (default: true) */
   keyboardNavigation?: boolean
+  /** Optional accessible label for the trigger */
+  label?: string
 }
 
 export function SimpleDropdown({
@@ -121,6 +123,7 @@ export function SimpleDropdown({
   disabled = false,
   onOpenChange,
   keyboardNavigation = true,
+  label,
 }: SimpleDropdownProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [highlightedId, setHighlightedId] = useState<string | null>(null)
@@ -184,7 +187,7 @@ export function SimpleDropdown({
     setPosition({ top, left })
   }, [align])
 
-  const handleToggle = useCallback((e: React.MouseEvent) => {
+  const handleToggle = useCallback((e: React.MouseEvent | React.KeyboardEvent) => {
     e.stopPropagation()
     if (disabled) return
 
@@ -208,6 +211,13 @@ export function SimpleDropdown({
   const handleClose = useCallback(() => {
     setIsOpenWithCallback(false)
   }, [setIsOpenWithCallback])
+
+  const handleTriggerKeyDown = useCallback((e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleToggle(e)
+    }
+  }, [handleToggle])
 
   // Update position when opening (for edge cases like window resize)
   useEffect(() => {
@@ -306,8 +316,17 @@ export function SimpleDropdown({
     <>
       <div
         ref={triggerRef}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-label={label}
         onClick={handleToggle}
-        className={cn('inline-flex', disabled && 'opacity-50 pointer-events-none')}
+        onKeyDown={handleTriggerKeyDown}
+        className={cn(
+          'inline-flex focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-[6px] group',
+          disabled && 'opacity-50'
+        )}
       >
         {trigger}
       </div>

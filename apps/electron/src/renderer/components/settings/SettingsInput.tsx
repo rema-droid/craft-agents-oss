@@ -106,7 +106,7 @@ export function SettingsInput({
             onBlur={onBlur}
             onKeyDown={onKeyDown}
             className={cn(
-              'bg-muted/50 border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none focus-visible:bg-transparent',
+              'bg-muted/50 border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none focus-visible:bg-transparent',
               isPassword && 'pr-10'
             )}
           />
@@ -114,8 +114,8 @@ export function SettingsInput({
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-              tabIndex={-1}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
+              aria-label={showPassword ? "Hide value" : "Show value"}
             >
               {showPassword ? (
                 <EyeOff className="size-4" />
@@ -203,7 +203,7 @@ export function SettingsInputRow({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           disabled={disabled}
-          className="w-[200px] bg-muted/50 border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none focus-visible:bg-transparent"
+          className="w-[200px] bg-muted/50 border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none focus-visible:bg-transparent"
         />
       </div>
     </div>
@@ -283,13 +283,13 @@ export function SettingsSecretInput({
           placeholder={placeholder}
           disabled={disabled}
           onBlur={onBlur}
-          className="pr-10 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none"
+          className="pr-10 bg-transparent border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         />
         <button
           type="button"
           onClick={() => setShowValue(!showValue)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-          tabIndex={-1}
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-sm"
+          aria-label={showValue ? "Hide value" : "Show value"}
         >
           {showValue ? (
             <EyeOff className="size-4" />

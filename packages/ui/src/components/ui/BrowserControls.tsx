@@ -20,8 +20,8 @@ const NavButton = forwardRef<HTMLButtonElement, NavButtonProps>(
       disabled={disabled}
       className={cn(
         'h-7 w-7 flex items-center justify-center rounded-[6px]',
-        'hover:bg-foreground/5 focus:outline-none focus-visible:ring-0',
-        'disabled:opacity-30 disabled:pointer-events-none',
+        'enabled:hover:bg-foreground/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+        'disabled:opacity-30',
         'transition-colors duration-100',
         className,
       )}
