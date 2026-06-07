@@ -106,7 +106,7 @@ export function SettingsInput({
             onBlur={onBlur}
             onKeyDown={onKeyDown}
             className={cn(
-              'bg-muted/50 border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none focus-visible:bg-transparent',
+              'bg-muted/50 border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none focus-visible:bg-transparent',
               isPassword && 'pr-10'
             )}
           />
@@ -203,7 +203,7 @@ export function SettingsInputRow({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           disabled={disabled}
-          className="w-[200px] bg-muted/50 border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none focus-visible:bg-transparent"
+          className="w-[200px] bg-muted/50 border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none focus-visible:bg-transparent"
         />
       </div>
     </div>
@@ -283,7 +283,7 @@ export function SettingsSecretInput({
           placeholder={placeholder}
           disabled={disabled}
           onBlur={onBlur}
-          className="pr-10 bg-transparent border-0 shadow-none focus-visible:ring-0 focus-visible:outline-none"
+          className="pr-10 bg-transparent border-0 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         />
         <button
           type="button"
