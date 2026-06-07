@@ -1177,3 +1177,94 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Utilities
+// ============================================================================
+
+/**
+ * Check if two activity items are deeply equal.
+ * Optimized for performance by checking scalar properties first.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Basic scalar properties
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.timestamp !== b.timestamp ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.intent !== b.intent ||
+    a.displayName !== b.displayName ||
+    a.parentId !== b.parentId ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.taskId !== b.taskId ||
+    a.shellId !== b.shellId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.isBackground !== b.isBackground ||
+    a.error !== b.error ||
+    a.content !== b.content
+  ) {
+    return false
+  }
+
+  // Complex objects: Use reference check then JSON stringify fallback
+  // Note: toolInput and toolDisplayMeta are typically stale unless updated by backend
+  if (a.toolInput !== b.toolInput) {
+    if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  }
+
+  if (a.toolDisplayMeta !== b.toolDisplayMeta) {
+    if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+  }
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
+
+/**
+ * Check if two arrays of activities are deeply equal.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i], b[i])) return false
+  }
+
+  return true
+}
+
+/**
+ * Check if two response contents are deeply equal.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  if (
+    a.text !== b.text ||
+    a.isStreaming !== b.isStreaming ||
+    a.streamStartTime !== b.streamStartTime ||
+    a.isPlan !== b.isPlan ||
+    a.messageId !== b.messageId
+  ) {
+    return false
+  }
+
+  // Complex objects: annotations
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
