@@ -96,7 +96,7 @@ export function SettingsTextarea({
           rows={rows}
           disabled={disabled}
           className={cn(
-            'bg-muted/50 border-0 shadow-none resize-y min-h-[120px] focus-visible:ring-0 focus-visible:outline-none focus-visible:bg-transparent',
+            'bg-muted/50 border-0 shadow-none resize-y min-h-[120px] focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none focus-visible:bg-transparent',
             maxLength && 'pb-6'
           )}
         />

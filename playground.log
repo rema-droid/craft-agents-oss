@@ -1,0 +1,2209 @@
+ WARN  The "workspaces" field in package.json is not supported by pnpm. Create a "pnpm-workspace.yaml" file instead.
+
+> craft-agent@0.8.1 playground:dev /app
+> lsof -ti:5173 | xargs kill -9 2>/dev/null; vite dev --config apps/electron/vite.config.ts --open /playground.html
+
+
+  VITE v6.4.3  ready in 648 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+[DEPRECATED] jotai/babel/plugin-debug-label is deprecated and will be removed in v3.
+Please use the `jotai-babel` package instead: https://github.com/jotaijs/jotai-babel
+[DEPRECATED] jotai/babel/plugin-react-refresh is deprecated and will be removed in v3.
+Please use the `jotai-babel` package instead: https://github.com/jotaijs/jotai-babel
+8:20:13 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/ui/sonner.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/sonner.tsx:1:53
+  8  |    return inst;
+  9  |  } };
+  10 |  import { Toaster as Sonner } from "sonner";
+     |                                     ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  const NoIcon = () => /* @__PURE__ */ jsxDEV(Fragment, {}, void 0, false, {
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/ComponentPreview.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/ComponentPreview.tsx:4:32
+  10 |  import * as React from "react";
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { TooltipProvider } from "@craft-agent/ui";
+     |                                   ^
+  13 |  const MIN_WIDTH = 100;
+  14 |  const MIN_HEIGHT = 100;
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/playground/registry/container-transitions.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/container-transitions.tsx:2:23
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion } from "motion/react";
+     |                          ^
+  12 |  import { Check, CornerDownRight, GripHorizontal, MessageCircleMore, RefreshCcw, Trash2, X } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/playground/registry/chat.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/chat.tsx:13:23
+  17 |  import { EmptyStateHint, getHintCount, getHintTemplate } from "@/components/chat/EmptyStateHint";
+  18 |  import { Button } from "@/components/ui/button";
+  19 |  import { motion } from "motion/react";
+     |                          ^
+  20 |  import { ArrowUp, Paperclip, ChevronDown, Circle, Sparkles } from "lucide-react";
+  21 |  import { cn } from "@/lib/utils";
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/playground/registry/toasts.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/toasts.tsx:4:22
+  10 |  import * as React from "react";
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { toast } from "sonner";
+     |                         ^
+  13 |  const TOAST_TYPES = [
+  14 |    { id: "default", label: "Default", color: "bg-foreground" },
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/registry/planner.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/planner.tsx:30:37
+  36 |    StyledDropdownMenuItem
+  37 |  } from "@/components/ui/styled-dropdown";
+  38 |  import { TiptapMarkdownEditor } from "@craft-agent/ui";
+     |                                        ^
+  39 |  import { cn } from "@/lib/utils";
+  40 |  import { getResizeGradientStyle } from "@/hooks/useResizeGradient";
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/registry/markdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/markdown.tsx:3:181
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Markdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode, MarkdownDatatableBlock, MarkdownSpreadsheetBlock, MarkdownImageBlock, ImageCardStack, PlatformProvider } from "@craft-agent/ui";
+     |                                                                                                                                                                                        ^
+  12 |  const sampleMarkdown = `# Welcome to Markdown
+  13 |
+8:20:14 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/auth/callback-page" from "apps/electron/src/renderer/playground/registry/oauth.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/oauth.tsx:3:51
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { generateCallbackPage } from "@craft-agent/shared/auth/callback-page";
+     |                                        ^
+  12 |  function OAuthCallbackPreview({
+  13 |    isSuccess,
+8:20:15 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/playground/registry/messages.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/messages.tsx:14:40
+  18 |  } from "@craft-agent/ui";
+  19 |  import { ExternalLink } from "lucide-react";
+  20 |  import { AnimatePresence, motion } from "motion/react";
+     |                                           ^
+  21 |  import { cn } from "@/lib/utils";
+  22 |  import { AuthRequestCard } from "@/components/chat/AuthRequestCard";
+8:20:15 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/playground/registry/browser-ui.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/browser-ui.tsx:11:40
+  15 |    TurnCard
+  16 |  } from "@craft-agent/ui";
+  17 |  import { AnimatePresence, motion } from "motion/react";
+     |                                           ^
+  18 |  import { BrowserTabStrip } from "@/components/browser/BrowserTabStrip";
+  19 |  import { EMPTY_STATE_PROMPT_SAMPLES } from "@/components/browser/empty-state-prompts";
+8:20:15 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/registry/turn-card-modes.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/turn-card-modes.tsx:9:7
+  13 |    TurnCard,
+  14 |    UserMessageBubble
+  15 |  } from "@craft-agent/ui";
+     |          ^
+  16 |  import {
+  17 |    incidentResponseActivities,
+8:20:15 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/registry/entity-lists.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/entity-lists.tsx:11:65
+  11 |  import { useState } from "react";
+  12 |  import { Circle, Flag, Globe, HardDrive, Zap, DatabaseZap, Plug, Search } from "lucide-react";
+  13 |  import { Spinner, Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui";
+     |                                                                    ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  import { EntityRow } from "@/components/ui/entity-row";
+8:20:15 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/playground/registry/turn-card.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/playground/registry/turn-card.tsx:16:7
+  18 |    GenericOverlay,
+  19 |    DataTableOverlay
+  20 |  } from "@craft-agent/ui";
+     |          ^
+  21 |  function PaddedWrapper({ children }) {
+  22 |    return /* @__PURE__ */ jsxDEV("div", { className: "p-8", children }, void 0, false, {
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/CompletionStep.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/CompletionStep.tsx:2:24
+  8  |  } };
+  9  |  import { Button } from "@/components/ui/button";
+  10 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  11 |  import { CraftAgentsSymbol } from "@/components/icons/CraftAgentsSymbol";
+  12 |  import { StepFormLayout } from "./primitives";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/CompletionStep.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/CompletionStep.tsx:2:24
+  8  |  } };
+  9  |  import { Button } from "@/components/ui/button";
+  10 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  11 |  import { CraftAgentsSymbol } from "@/components/icons/CraftAgentsSymbol";
+  12 |  import { StepFormLayout } from "./primitives";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { toast } from "sonner";
+  13 |  import { AnimatePresence, motion } from "motion/react";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { X, Image as ImageIcon } from "lucide-react";
+  11 |  import { Spinner, FileTypeIcon, getFileTypeLabel } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export { FileTypeIcon, getFileTypeLabel };
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { toast } from "sonner";
+  13 |  import { AnimatePresence, motion } from "motion/react";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { X, Image as ImageIcon } from "lucide-react";
+  11 |  import { Spinner, FileTypeIcon, getFileTypeLabel } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export { FileTypeIcon, getFileTypeLabel };
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/agent/modes" from "apps/electron/src/renderer/components/app-shell/ActiveOptionBadges.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ActiveOptionBadges.tsx:6:60
+  13 |  import { SlashCommandMenu, DEFAULT_SLASH_COMMAND_GROUPS } from "@/components/ui/slash-command-menu";
+  14 |  import { ChevronDown, Info } from "lucide-react";
+  15 |  import { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+     |                                          ^
+  16 |  import { LabelIcon, LabelValueTypeIcon } from "@/components/ui/label-icon";
+  17 |  import { LabelValuePopover } from "@/components/ui/label-value-popover";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/chat/AuthRequestCard.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/chat/AuthRequestCard.tsx:4:24
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Key, User, Lock, Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { Input } from "@/components/ui/input";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/apisetup/ApiKeyInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/apisetup/ApiKeyInput.tsx:14:44
+  9  |  } };
+  10 |  import { useState, useEffect, useCallback, useRef } from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Label } from "@/components/ui/label";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/SessionSearchHeader.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionSearchHeader.tsx:3:24
+  9  |  import * as React from "react";
+  10 |  import { Search, X } from "lucide-react";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  export function SessionSearchHeader({
+  13 |    searchQuery,
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/browser/BrowserTabStrip.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/browser/BrowserTabStrip.tsx:11:24
+  11 |  import { useAtom, useAtomValue, useSetAtom } from "jotai";
+  12 |  import * as Icons from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import {
+  15 |    DropdownMenu,
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx:14:40
+  21 |    X
+  22 |  } from "lucide-react";
+  23 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  24 |  import { toast } from "sonner";
+  25 |  import { ScrollArea } from "@/components/ui/scroll-area";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx:14:40
+  21 |    X
+  22 |  } from "lucide-react";
+  23 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  24 |  import { toast } from "sonner";
+  25 |  import { ScrollArea } from "@/components/ui/scroll-area";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/CompletionStep.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/CompletionStep.tsx:2:24
+  8  |  } };
+  9  |  import { Button } from "@/components/ui/button";
+  10 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  11 |  import { CraftAgentsSymbol } from "@/components/icons/CraftAgentsSymbol";
+  12 |  import { StepFormLayout } from "./primitives";
+8:20:16 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/app-shell/SessionItem.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionItem.tsx:18:31
+  23 |  import { useAppShellContext } from "@/context/AppShellContext";
+  24 |  import { navigate, routes } from "@/lib/navigate";
+  25 |  import { extractLabelId } from "@craft-agent/shared/labels";
+     |                                  ^
+  26 |  export function SessionItem({
+  27 |    item,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/automations/AutomationsListPanel.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/AutomationsListPanel.tsx:15:56
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Webhook } from "lucide-react";
+  13 |  import { Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui";
+     |                                                           ^
+  14 |  import { ScrollArea } from "@/components/ui/scroll-area";
+  15 |  import { EntityListEmptyScreen } from "@/components/ui/entity-list-empty";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/renderer/hooks/useDirectoryPicker.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/hooks/useDirectoryPicker.ts:2:29
+  10 |  };
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { RPC_CHANNELS } from "@craft-agent/shared/protocol";
+     |                                ^
+  13 |  import { useTransportConnectionState } from "./useTransportConnectionState";
+  14 |  import { toast } from "sonner";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/lib/mentions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/mentions.ts:14:35
+  9  |    }
+  10 |  };
+  11 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  12 |  import { getSourceIconSync, getSkillIconSync } from "./icon-cache";
+  13 |  import { parseMentions, stripAllMentions, resolveSkillMentions, resolveSourceMentions } from "@craft-agent/shared/mentions";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/onboarding/primitives.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/onboarding/primitives.tsx:3:24
+  9  |  import { cn } from "@/lib/utils";
+  10 |  import { Button } from "@/components/ui/button";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  const iconVariantStyles = {
+  13 |    primary: {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx:16:40
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  12 |  import { Globe } from "lucide-react";
+  13 |  import { useAtomValue } from "jotai";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/input/InputContainer.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/InputContainer.tsx:2:86
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion, AnimatePresence, useMotionValue, useMotionValueEvent, animate } from "motion/react";
+     |                                                                                         ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  import { FreeFormInput } from "./FreeFormInput";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { ChevronDown } from "lucide-react";
+  11 |  import { Tooltip, TooltipContent, TooltipTrigger } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { FadingText } from "@/components/ui/fading-text";
+  13 |  import { cn } from "@/lib/utils";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx:14:24
+  20 |  import { useRegisterModal } from "@/context/ModalContext";
+  21 |  import { FolderIcon, FolderSymlinkIcon, ChevronRightIcon } from "lucide-react";
+  22 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  23 |  function isWrongPlatformPath(path, serverHomePath) {
+  24 |    if (!serverHomePath) return false;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/components/ui/mention-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/mention-menu.tsx:7:35
+  13 |  import { SkillAvatar } from "@/components/ui/skill-avatar";
+  14 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+  15 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  16 |  const MENU_CONTAINER_STYLE = "overflow-hidden rounded-[8px] bg-background text-foreground shadow-modal-small";
+  17 |  const MENU_LIST_STYLE = "max-h-[240px] overflow-y-auto py-1";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/app-shell/input/ChatInputZone.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/ChatInputZone.tsx:4:48
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { CHAT_LAYOUT } from "@/config/layout";
+  13 |  import { flattenLabels } from "@craft-agent/shared/labels";
+     |                                 ^
+  14 |  import { ActiveOptionBadges } from "../ActiveOptionBadges";
+  15 |  import { InputContainer } from "./InputContainer";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/agent/thinking-levels" from "apps/electron/src/renderer/hooks/useSessionOptions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/hooks/useSessionOptions.ts:15:39
+  9  |    }
+  10 |  };
+  11 |  import { DEFAULT_THINKING_LEVEL } from "@craft-agent/shared/agent/thinking-levels";
+     |                                          ^
+  12 |  export const defaultSessionOptions = {
+  13 |    permissionMode: "ask",
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/icons/ConnectionIcon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/icons/ConnectionIcon.tsx:17:56
+  10 |  import { getProviderIcon } from "@/lib/provider-icons";
+  11 |  import { getModelDisplayName } from "@config/models";
+  12 |  import { Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui";
+     |                                                           ^
+  13 |  export function ConnectionIcon({ connection, size = 16, className = "", showTooltip = false }) {
+  14 |    const providerIcon = getProviderIcon(
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx:3:40
+  9  |  import * as React from "react";
+  10 |  import { Check, DatabaseZap } from "lucide-react";
+  11 |  import { FilterableSelectPopover } from "@craft-agent/ui";
+     |                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "chrono-node" from "apps/electron/src/renderer/components/ui/label-value-popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-value-popover.tsx:17:26
+  13 |  import { Calendar } from "./calendar";
+  14 |  import { cn } from "@/lib/utils";
+  15 |  import { parseDate } from "chrono-node";
+     |                             ^
+  16 |  import { format, parse } from "date-fns";
+  17 |  export function LabelValuePopover({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/right-sidebar/SessionFilesSection.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/right-sidebar/SessionFilesSection.tsx:19:55
+  10 |  import * as React from "react";
+  11 |  import { useState, useEffect, useCallback, useRef, memo } from "react";
+  12 |  import { AnimatePresence, motion } from "motion/react";
+     |                                           ^
+  13 |  import { File, Folder, FolderOpen, FileText, Image, FileCode, ChevronRight, ExternalLink } from "lucide-react";
+  14 |  import {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/session-status-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/session-status-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Archive, ArchiveRestore } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/browser/BrowserTabBadge.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/browser/BrowserTabBadge.tsx:10:24
+  10 |  import { forwardRef, useEffect, useState } from "react";
+  11 |  import * as Icons from "lucide-react";
+  12 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  13 |  import { getHostname, getThemeLuminance } from "./utils";
+  14 |  export const BrowserTabBadge = _s(forwardRef(_c = _s(function BrowserTabBadge2({ instance, isActive: _isActive, className, style, ...buttonProps }, ref) {
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/apisetup/ApiKeyInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/apisetup/ApiKeyInput.tsx:14:44
+  9  |  } };
+  10 |  import { useState, useEffect, useCallback, useRef } from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Label } from "@/components/ui/label";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/styled-context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-context-menu.tsx:2:38
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  11 |  import {
+  12 |    ContextMenu,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/styled-context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-context-menu.tsx:2:38
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  11 |  import {
+  12 |    ContextMenu,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/styled-context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-context-menu.tsx:2:38
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  11 |  import {
+  12 |    ContextMenu,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/collapsible.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/collapsible.tsx:2:40
+  8  |  } };
+  9  |  import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+  10 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  11 |  import * as React from "react";
+  12 |  const Collapsible = CollapsiblePrimitive.Root;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/styled-context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-context-menu.tsx:2:38
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  11 |  import {
+  12 |    ContextMenu,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/chat/AuthRequestCard.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/chat/AuthRequestCard.tsx:4:24
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Key, User, Lock, Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { Input } from "@/components/ui/input";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/index.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/index.ts:2:132
+  9  |    }
+  10 |  };
+  11 |  export { Markdown, MemoizedMarkdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode } from "@craft-agent/ui";
+     |                                                                                                  ^
+  12 |  export { StreamingMarkdown } from "./StreamingMarkdown";
+  13 |
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/contexts/NavigationContext.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/contexts/NavigationContext.tsx:39:22
+  17 |    useMemo
+  18 |  } from "react";
+  19 |  import { toast } from "sonner";
+     |                         ^
+  20 |  import { useAtomValue, useSetAtom, useStore } from "jotai";
+  21 |  import { useSession } from "@/hooks/useSession";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "croner" from "apps/electron/src/renderer/components/automations/utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/utils.ts:8:21
+  9  |    }
+  10 |  };
+  11 |  import { Cron } from "croner";
+     |                        ^
+  12 |  export function formatShortRelativeTime(timestamp) {
+  13 |    const diff = Date.now() - timestamp;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "croner" from "apps/electron/src/renderer/components/automations/utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/utils.ts:8:21
+  9  |    }
+  10 |  };
+  11 |  import { Cron } from "croner";
+     |                        ^
+  12 |  export function formatShortRelativeTime(timestamp) {
+  13 |    const diff = Date.now() - timestamp;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "croner" from "apps/electron/src/renderer/components/automations/utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/utils.ts:8:21
+  9  |    }
+  10 |  };
+  11 |  import { Cron } from "croner";
+     |                        ^
+  12 |  export function formatShortRelativeTime(timestamp) {
+  13 |    const diff = Date.now() - timestamp;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "croner" from "apps/electron/src/renderer/components/automations/utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/utils.ts:8:21
+  9  |    }
+  10 |  };
+  11 |  import { Cron } from "croner";
+     |                        ^
+  12 |  export function formatShortRelativeTime(timestamp) {
+  13 |    const diff = Date.now() - timestamp;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/contexts/NavigationContext.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/contexts/NavigationContext.tsx:39:22
+  17 |    useMemo
+  18 |  } from "react";
+  19 |  import { toast } from "sonner";
+     |                         ^
+  20 |  import { useAtomValue, useSetAtom, useStore } from "jotai";
+  21 |  import { useSession } from "@/hooks/useSession";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "croner" from "apps/electron/src/renderer/components/automations/utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/utils.ts:8:21
+  9  |    }
+  10 |  };
+  11 |  import { Cron } from "croner";
+     |                        ^
+  12 |  export function formatShortRelativeTime(timestamp) {
+  13 |    const diff = Date.now() - timestamp;
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/app-shell/SessionBadges.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionBadges.tsx:2:32
+  9  |  } };
+  10 |  import { useMemo } from "react";
+  11 |  import { parseLabelEntry } from "@craft-agent/shared/labels";
+     |                                   ^
+  12 |  import { EntityListLabelBadge } from "@/components/ui/entity-list-label-badge";
+  13 |  import { useSessionListContext } from "@/context/SessionListContext";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "electron-log/renderer" from "apps/electron/src/renderer/lib/perf.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/perf.ts:18:16
+  9  |    }
+  10 |  };
+  11 |  import log from "electron-log/renderer";
+     |                   ^
+  12 |  const perfLog = log.scope("perf");
+  13 |  const pendingSwitches = /* @__PURE__ */ new Map();
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/app-shell/BatchSessionMenu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/BatchSessionMenu.tsx:16:22
+  12 |  import { useAtomValue, useSetAtom } from "jotai";
+  13 |  import { Archive, Flag, FlagOff, Trash2, Tag, Send } from "lucide-react";
+  14 |  import { toast } from "sonner";
+     |                         ^
+  15 |  import { useMenuComponents } from "@/components/ui/menu-context";
+  16 |  import { useSelectedIds } from "@/hooks/useSession";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/app-shell/SessionMenu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionMenu.tsx:40:22
+  26 |    Send
+  27 |  } from "lucide-react";
+  28 |  import { toast } from "sonner";
+     |                         ^
+  29 |  import { navigate, routes } from "@/lib/navigate";
+  30 |  import { useMenuComponents } from "@/components/ui/menu-context";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/docs/doc-links" from "apps/electron/src/renderer/components/ui/entity-list-empty.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/entity-list-empty.tsx:10:43
+  9  |  import * as React from "react";
+  10 |  import { Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "./empty";
+  11 |  import { getDocUrl } from "@craft-agent/shared/docs/doc-links";
+     |                             ^
+  12 |  export function EntityListEmptyScreen({
+  13 |    icon,
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-switch" from "apps/electron/src/renderer/components/ui/switch.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/switch.tsx:4:33
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import * as SwitchPrimitive from "@radix-ui/react-switch";
+     |                                    ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  function Switch({
+8:20:17 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/SessionSearchHeader.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionSearchHeader.tsx:3:24
+  9  |  import * as React from "react";
+  10 |  import { Search, X } from "lucide-react";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  export function SessionSearchHeader({
+  13 |    searchQuery,
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/automations/BatchAutomationMenu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/automations/BatchAutomationMenu.tsx:15:22
+  11 |  import { useAtomValue } from "jotai";
+  12 |  import { Power, PowerOff, Trash2 } from "lucide-react";
+  13 |  import { toast } from "sonner";
+     |                         ^
+  14 |  import { useMenuComponents } from "@/components/ui/menu-context";
+  15 |  import { automationSelection } from "@/hooks/useEntitySelection";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { toast } from "sonner";
+  13 |  import { AnimatePresence, motion } from "motion/react";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/lib/mentions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/mentions.ts:14:35
+  9  |    }
+  10 |  };
+  11 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  12 |  import { getSourceIconSync, getSkillIconSync } from "./icon-cache";
+  13 |  import { parseMentions, stripAllMentions, resolveSkillMentions, resolveSourceMentions } from "@craft-agent/shared/mentions";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/ui/label-menu-utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-menu-utils.ts:2:44
+  9  |    }
+  10 |  };
+  11 |  import { flattenLabelsWithParentPath } from "@craft-agent/shared/labels";
+     |                                               ^
+  12 |  const labelMenuCollator = new Intl.Collator(void 0, {
+  13 |    sensitivity: "base"
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/lib/mentions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/mentions.ts:14:35
+  9  |    }
+  10 |  };
+  11 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  12 |  import { getSourceIconSync, getSkillIconSync } from "./icon-cache";
+  13 |  import { parseMentions, stripAllMentions, resolveSkillMentions, resolveSourceMentions } from "@craft-agent/shared/mentions";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/ui/label-menu-utils.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-menu-utils.ts:2:44
+  9  |    }
+  10 |  };
+  11 |  import { flattenLabelsWithParentPath } from "@craft-agent/shared/labels";
+     |                                               ^
+  12 |  const labelMenuCollator = new Intl.Collator(void 0, {
+  13 |    sensitivity: "base"
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/input/InputContainer.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/InputContainer.tsx:2:86
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion, AnimatePresence, useMotionValue, useMotionValueEvent, animate } from "motion/react";
+     |                                                                                         ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  import { FreeFormInput } from "./FreeFormInput";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/agent/modes" from "apps/electron/src/renderer/components/app-shell/ActiveOptionBadges.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ActiveOptionBadges.tsx:6:60
+  13 |  import { SlashCommandMenu, DEFAULT_SLASH_COMMAND_GROUPS } from "@/components/ui/slash-command-menu";
+  14 |  import { ChevronDown, Info } from "lucide-react";
+  15 |  import { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+     |                                          ^
+  16 |  import { LabelIcon, LabelValueTypeIcon } from "@/components/ui/label-icon";
+  17 |  import { LabelValuePopover } from "@/components/ui/label-value-popover";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-dialog" from "apps/electron/src/renderer/components/ui/dialog.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/dialog.tsx:2:33
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as DialogPrimitive from "@radix-ui/react-dialog";
+     |                                    ^
+  11 |  import { XIcon } from "lucide-react";
+  12 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "react-day-picker" from "apps/electron/src/renderer/components/ui/calendar.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/calendar.tsx:10:59
+  10 |  import * as React from "react";
+  11 |  import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+  12 |  import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
+     |                                                              ^
+  13 |  import { cn } from "@/lib/utils";
+  14 |  import { buttonVariants } from "@/components/ui/button";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/icons" from "apps/electron/src/renderer/components/ui/entity-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/entity-icon.tsx:20:52
+  10 |  import { CrossfadeAvatar } from "@/components/ui/avatar";
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { ICON_SIZE_CLASSES, ICON_EMOJI_SIZES } from "@craft-agent/shared/icons";
+     |                                                       ^
+  13 |  function EntityIconComponent({
+  14 |    icon,
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/icons" from "apps/electron/src/renderer/components/ui/entity-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/entity-icon.tsx:20:52
+  10 |  import { CrossfadeAvatar } from "@/components/ui/avatar";
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { ICON_SIZE_CLASSES, ICON_EMOJI_SIZES } from "@craft-agent/shared/icons";
+     |                                                       ^
+  13 |  function EntityIconComponent({
+  14 |    icon,
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/source-status-indicator.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/source-status-indicator.tsx:19:7
+  13 |    TooltipContent,
+  14 |    TooltipTrigger
+  15 |  } from "@craft-agent/ui";
+     |          ^
+  16 |  const STATUS_CONFIG = {
+  17 |    connected: {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx:2:42
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Markdown } from "@craft-agent/ui";
+     |                            ^
+  12 |  function simpleHash(str) {
+  13 |    let hash = 5381;
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/context-menu.tsx:2:38
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  12 |  import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/session-status-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/session-status-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Archive, ArchiveRestore } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/session-status-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/session-status-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Archive, ArchiveRestore } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/shared/types.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/shared/types.ts:4:14
+  9  |    }
+  10 |  };
+  11 |  export * from "@craft-agent/shared/protocol";
+     |                 ^
+  12 |  export { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+  13 |  export { THINKING_LEVELS, DEFAULT_THINKING_LEVEL } from "@craft-agent/shared/agent/thinking-levels";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/labels" from "apps/electron/src/renderer/components/ui/entity-list-label-badge.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/entity-list-label-badge.tsx:2:70
+  9  |  } };
+  10 |  import { useState } from "react";
+  11 |  import { parseLabelEntry, formatLabelEntry, formatDisplayValue } from "@craft-agent/shared/labels";
+     |                                                                         ^
+  12 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+  13 |  import { useTheme } from "@/context/ThemeContext";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_DataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_DataTable.tsx:12:24
+  11 |  import { DataTable, SortableHeader } from "@/components/ui/data-table";
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  export function Info_DataTable({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_GroupedList.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_GroupedList.tsx:10:24
+  9  |  import * as React from "react";
+  10 |  import { cva } from "class-variance-authority";
+  11 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  const groupHeaderVariants = cva(
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_Page.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_Page.tsx:12:24
+  11 |  import { PanelHeader } from "@/components/app-shell/PanelHeader";
+  12 |  import { ScrollArea } from "@/components/ui/scroll-area";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  import { CHAT_LAYOUT } from "@/config/layout";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_Markdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_Markdown.tsx:13:49
+  12 |  import { Maximize2 } from "lucide-react";
+  13 |  import { Markdown } from "@/components/markdown";
+  14 |  import { DocumentFormattedMarkdownOverlay } from "@craft-agent/ui";
+     |                                                    ^
+  15 |  import { cn } from "@/lib/utils";
+  16 |  export function Info_Markdown({
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/app-shell/SessionMenuParts.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionMenuParts.tsx:3:22
+  10 |  import * as React from "react";
+  11 |  import { Check, Globe, Copy, RefreshCw, Link2Off } from "lucide-react";
+  12 |  import { toast } from "sonner";
+     |                         ^
+  13 |  import { getStatusIconStyle } from "@/config/session-status-config";
+  14 |  import { sortLabelsForDisplay } from "@craft-agent/shared/labels";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/info/PermissionsDataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/PermissionsDataTable.tsx:19:22
+  18 |  import { cn } from "@/lib/utils";
+  19 |  import { useTheme } from "@/hooks/useTheme";
+  20 |  import { toast } from "sonner";
+     |                         ^
+  21 |  function PatternBadge({ pattern }) {
+  22 |    const handleClick = async () => {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/app-shell/SessionMenuParts.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/SessionMenuParts.tsx:3:22
+  10 |  import * as React from "react";
+  11 |  import { Check, Globe, Copy, RefreshCw, Link2Off } from "lucide-react";
+  12 |  import { toast } from "sonner";
+     |                         ^
+  13 |  import { getStatusIconStyle } from "@/config/session-status-config";
+  14 |  import { sortLabelsForDisplay } from "@craft-agent/shared/labels";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/components/info/AutoRulesDataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/AutoRulesDataTable.tsx:23:22
+  18 |  import { cn } from "@/lib/utils";
+  19 |  import { useTheme } from "@/hooks/useTheme";
+  20 |  import { toast } from "sonner";
+     |                         ^
+  21 |  function PatternBadge({ pattern }) {
+  22 |    const handleClick = async () => {
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/LabelsDataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/LabelsDataTable.tsx:15:33
+  13 |  import { Info_DataTable, SortableHeader } from "./Info_DataTable";
+  14 |  import { Info_Badge } from "./Info_Badge";
+  15 |  import { DataTableOverlay } from "@craft-agent/ui";
+     |                                    ^
+  16 |  import { LabelIcon } from "@/components/ui/label-icon";
+  17 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx:14:40
+  21 |    X
+  22 |  } from "lucide-react";
+  23 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  24 |  import { toast } from "sonner";
+  25 |  import { ScrollArea } from "@/components/ui/scroll-area";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/renderer/hooks/useDirectoryPicker.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/hooks/useDirectoryPicker.ts:2:29
+  10 |  };
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { RPC_CHANNELS } from "@craft-agent/shared/protocol";
+     |                                ^
+  13 |  import { useTransportConnectionState } from "./useTransportConnectionState";
+  14 |  import { toast } from "sonner";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { ChevronDown } from "lucide-react";
+  11 |  import { Tooltip, TooltipContent, TooltipTrigger } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { FadingText } from "@/components/ui/fading-text";
+  13 |  import { cn } from "@/lib/utils";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx:3:40
+  9  |  import * as React from "react";
+  10 |  import { Check, DatabaseZap } from "lucide-react";
+  11 |  import { FilterableSelectPopover } from "@craft-agent/ui";
+     |                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx:16:40
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  12 |  import { Globe } from "lucide-react";
+  13 |  import { useAtomValue } from "jotai";
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx:14:24
+  20 |  import { useRegisterModal } from "@/context/ModalContext";
+  21 |  import { FolderIcon, FolderSymlinkIcon, ChevronRightIcon } from "lucide-react";
+  22 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  23 |  function isWrongPlatformPath(path, serverHomePath) {
+  24 |    if (!serverHomePath) return false;
+8:20:18 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/icons/ConnectionIcon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/icons/ConnectionIcon.tsx:17:56
+  10 |  import { getProviderIcon } from "@/lib/provider-icons";
+  11 |  import { getModelDisplayName } from "@config/models";
+  12 |  import { Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui";
+     |                                                           ^
+  13 |  export function ConnectionIcon({ connection, size = 16, className = "", showTooltip = false }) {
+  14 |    const providerIcon = getProviderIcon(
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/components/ui/mention-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/mention-menu.tsx:7:35
+  13 |  import { SkillAvatar } from "@/components/ui/skill-avatar";
+  14 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+  15 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  16 |  const MENU_CONTAINER_STYLE = "overflow-hidden rounded-[8px] bg-background text-foreground shadow-modal-small";
+  17 |  const MENU_LIST_STYLE = "max-h-[240px] overflow-y-auto py-1";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { X, Image as ImageIcon } from "lucide-react";
+  11 |  import { Spinner, FileTypeIcon, getFileTypeLabel } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export { FileTypeIcon, getFileTypeLabel };
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-switch" from "apps/electron/src/renderer/components/ui/switch.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/switch.tsx:4:33
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import * as SwitchPrimitive from "@radix-ui/react-switch";
+     |                                    ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  function Switch({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/right-sidebar/SessionFilesSection.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/right-sidebar/SessionFilesSection.tsx:19:55
+  10 |  import * as React from "react";
+  11 |  import { useState, useEffect, useCallback, useRef, memo } from "react";
+  12 |  import { AnimatePresence, motion } from "motion/react";
+     |                                           ^
+  13 |  import { File, Folder, FolderOpen, FileText, Image, FileCode, ChevronRight, ExternalLink } from "lucide-react";
+  14 |  import {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "chrono-node" from "apps/electron/src/renderer/components/ui/label-value-popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-value-popover.tsx:17:26
+  13 |  import { Calendar } from "./calendar";
+  14 |  import { cn } from "@/lib/utils";
+  15 |  import { parseDate } from "chrono-node";
+     |                             ^
+  16 |  import { format, parse } from "date-fns";
+  17 |  export function LabelValuePopover({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInput.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { toast } from "sonner";
+  13 |  import { AnimatePresence, motion } from "motion/react";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "chrono-node" from "apps/electron/src/renderer/components/ui/label-value-popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-value-popover.tsx:17:26
+  13 |  import { Calendar } from "./calendar";
+  14 |  import { cn } from "@/lib/utils";
+  15 |  import { parseDate } from "chrono-node";
+     |                             ^
+  16 |  import { format, parse } from "date-fns";
+  17 |  export function LabelValuePopover({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/colors" from "apps/electron/src/renderer/components/ui/label-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label-icon.tsx:10:35
+  8  |    return inst;
+  9  |  } };
+  10 |  import { resolveEntityColor } from "@craft-agent/shared/colors";
+     |                                      ^
+  11 |  import { useTheme } from "@/context/ThemeContext";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/icons" from "apps/electron/src/renderer/components/ui/entity-icon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/entity-icon.tsx:20:52
+  10 |  import { CrossfadeAvatar } from "@/components/ui/avatar";
+  11 |  import { cn } from "@/lib/utils";
+  12 |  import { ICON_SIZE_CLASSES, ICON_EMOJI_SIZES } from "@craft-agent/shared/icons";
+     |                                                       ^
+  13 |  function EntityIconComponent({
+  14 |    icon,
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/config/session-status-config.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/session-status-config.tsx:4:24
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  11 |  import { resolveEntityColor, getDefaultStatusColor } from "@craft-agent/shared/colors";
+  12 |  import { StatusIcon } from "@/components/ui/status-icon";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@tanstack/react-table" from "apps/electron/src/renderer/components/ui/data-table.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/data-table.tsx:21:7
+  17 |    getExpandedRowModel,
+  18 |    useReactTable
+  19 |  } from "@tanstack/react-table";
+     |          ^
+  20 |  import { Button } from "@/components/ui/button";
+  21 |  import {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_DataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_DataTable.tsx:12:24
+  11 |  import { DataTable, SortableHeader } from "@/components/ui/data-table";
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  export function Info_DataTable({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_DataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_DataTable.tsx:12:24
+  11 |  import { DataTable, SortableHeader } from "@/components/ui/data-table";
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  export function Info_DataTable({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_DataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_DataTable.tsx:12:24
+  11 |  import { DataTable, SortableHeader } from "@/components/ui/data-table";
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  export function Info_DataTable({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/index.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/index.ts:2:132
+  9  |    }
+  10 |  };
+  11 |  export { Markdown, MemoizedMarkdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode } from "@craft-agent/ui";
+     |                                                                                                  ^
+  12 |  export { StreamingMarkdown } from "./StreamingMarkdown";
+  13 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@tanstack/react-table" from "apps/electron/src/renderer/components/ui/data-table.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/data-table.tsx:21:7
+  17 |    getExpandedRowModel,
+  18 |    useReactTable
+  19 |  } from "@tanstack/react-table";
+     |          ^
+  20 |  import { Button } from "@/components/ui/button";
+  21 |  import {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/PanelHeader.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/PanelHeader.tsx:32:23
+  10 |  import * as React from "react";
+  11 |  import { useState } from "react";
+  12 |  import { motion } from "motion/react";
+     |                          ^
+  13 |  import { ChevronDown } from "lucide-react";
+  14 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/collapsible.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/collapsible.tsx:2:40
+  8  |  } };
+  9  |  import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+  10 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  11 |  import * as React from "react";
+  12 |  const Collapsible = CollapsiblePrimitive.Root;
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/info/Info_DataTable.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/info/Info_DataTable.tsx:12:24
+  11 |  import { DataTable, SortableHeader } from "@/components/ui/data-table";
+  12 |  import { Input } from "@/components/ui/input";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { cn } from "@/lib/utils";
+  15 |  export function Info_DataTable({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/index.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/index.ts:2:132
+  9  |    }
+  10 |  };
+  11 |  export { Markdown, MemoizedMarkdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode } from "@craft-agent/ui";
+     |                                                                                                  ^
+  12 |  export { StreamingMarkdown } from "./StreamingMarkdown";
+  13 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/chat/AuthRequestCard.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/chat/AuthRequestCard.tsx:4:24
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Key, User, Lock, Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { Input } from "@/components/ui/input";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/contexts/NavigationContext.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/contexts/NavigationContext.tsx:39:22
+  17 |    useMemo
+  18 |  } from "react";
+  19 |  import { toast } from "sonner";
+     |                         ^
+  20 |  import { useAtomValue, useSetAtom, useStore } from "jotai";
+  21 |  import { useSession } from "@/hooks/useSession";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-dialog" from "apps/electron/src/renderer/components/ui/dialog.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/dialog.tsx:2:33
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as DialogPrimitive from "@radix-ui/react-dialog";
+     |                                    ^
+  11 |  import { XIcon } from "lucide-react";
+  12 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/styled-context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-context-menu.tsx:2:38
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  11 |  import {
+  12 |    ContextMenu,
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx:14:40
+  21 |    X
+  22 |  } from "lucide-react";
+  23 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  24 |  import { toast } from "sonner";
+  25 |  import { ScrollArea } from "@/components/ui/scroll-area";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/lib/mentions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/mentions.ts:14:35
+  9  |    }
+  10 |  };
+  11 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  12 |  import { getSourceIconSync, getSkillIconSync } from "./icon-cache";
+  13 |  import { parseMentions, stripAllMentions, resolveSkillMentions, resolveSourceMentions } from "@craft-agent/shared/mentions";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/FreeFormInputContextBadge.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { ChevronDown } from "lucide-react";
+  11 |  import { Tooltip, TooltipContent, TooltipTrigger } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { FadingText } from "@/components/ui/fading-text";
+  13 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/renderer/hooks/useDirectoryPicker.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/hooks/useDirectoryPicker.ts:2:29
+  10 |  };
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { RPC_CHANNELS } from "@craft-agent/shared/protocol";
+     |                                ^
+  13 |  import { useTransportConnectionState } from "./useTransportConnectionState";
+  14 |  import { toast } from "sonner";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/SourceSelectorPopover.tsx:3:40
+  9  |  import * as React from "react";
+  10 |  import { Check, DatabaseZap } from "lucide-react";
+  11 |  import { FilterableSelectPopover } from "@craft-agent/ui";
+     |                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/icons/ConnectionIcon.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/icons/ConnectionIcon.tsx:17:56
+  10 |  import { getProviderIcon } from "@/lib/provider-icons";
+  11 |  import { getModelDisplayName } from "@config/models";
+  12 |  import { Tooltip, TooltipTrigger, TooltipContent } from "@craft-agent/ui";
+     |                                                           ^
+  13 |  export function ConnectionIcon({ connection, size = 16, className = "", showTooltip = false }) {
+  14 |    const providerIcon = getProviderIcon(
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/skills/types" from "apps/electron/src/renderer/components/ui/mention-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/mention-menu.tsx:7:35
+  13 |  import { SkillAvatar } from "@/components/ui/skill-avatar";
+  14 |  import { SourceAvatar } from "@/components/ui/source-avatar";
+  15 |  import { AGENTS_PLUGIN_NAME } from "@craft-agent/shared/skills/types";
+     |                                      ^
+  16 |  const MENU_CONTAINER_STYLE = "overflow-hidden rounded-[8px] bg-background text-foreground shadow-modal-small";
+  17 |  const MENU_LIST_STYLE = "max-h-[240px] overflow-y-auto py-1";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ui/styled-dropdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/styled-dropdown.tsx:17:7
+  16 |    StyledDropdownMenuSubTrigger,
+  17 |    StyledDropdownMenuSubContent
+  18 |  } from "@craft-agent/ui";
+     |          ^
+  19 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/AttachmentPreview.tsx:3:56
+  9  |  import * as React from "react";
+  10 |  import { X, Image as ImageIcon } from "lucide-react";
+  11 |  import { Spinner, FileTypeIcon, getFileTypeLabel } from "@craft-agent/ui";
+     |                                                           ^
+  12 |  import { cn } from "@/lib/utils";
+  13 |  export { FileTypeIcon, getFileTypeLabel };
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/EditPopover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/EditPopover.tsx:13:40
+  11 |  import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+  12 |  import { GripHorizontal } from "lucide-react";
+  13 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  14 |  import { Popover, PopoverTrigger, PopoverContent } from "./popover";
+  15 |  import { Button } from "./button";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/input/ToolbarStatusSlot.tsx:16:40
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  12 |  import { Globe } from "lucide-react";
+  13 |  import { useAtomValue } from "jotai";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "react-day-picker" from "apps/electron/src/renderer/components/ui/calendar.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/calendar.tsx:10:59
+  10 |  import * as React from "react";
+  11 |  import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+  12 |  import { DayButton, DayPicker, getDefaultClassNames } from "react-day-picker";
+     |                                                              ^
+  13 |  import { cn } from "@/lib/utils";
+  14 |  import { buttonVariants } from "@/components/ui/button";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx:2:42
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Markdown } from "@craft-agent/ui";
+     |                            ^
+  12 |  function simpleHash(str) {
+  13 |    let hash = 5381;
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ServerDirectoryBrowser.tsx:14:24
+  20 |  import { useRegisterModal } from "@/context/ModalContext";
+  21 |  import { FolderIcon, FolderSymlinkIcon, ChevronRightIcon } from "lucide-react";
+  22 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  23 |  function isWrongPlatformPath(path, serverHomePath) {
+  24 |    if (!serverHomePath) return false;
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/utils/icon-constants" from "apps/electron/src/renderer/lib/icon-cache.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:23:24
+  10 |  };
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+     |                           ^
+  13 |  export const iconCache = /* @__PURE__ */ new Map();
+  14 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "cmdk" from "apps/electron/src/renderer/components/ui/slash-command-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/slash-command-menu.tsx:2:44
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Command as CommandPrimitive } from "cmdk";
+     |                                               ^
+  12 |  import { Check, Minimize2 } from "lucide-react";
+  13 |  import { Icon_Folder } from "@craft-agent/ui";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@tanstack/react-table" from "apps/electron/src/renderer/components/ui/data-table.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/data-table.tsx:21:7
+  17 |    getExpandedRowModel,
+  18 |    useReactTable
+  19 |  } from "@tanstack/react-table";
+     |          ^
+  20 |  import { Button } from "@/components/ui/button";
+  21 |  import {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@tanstack/react-table" from "apps/electron/src/renderer/components/ui/data-table.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/data-table.tsx:21:7
+  17 |    getExpandedRowModel,
+  18 |    useReactTable
+  19 |  } from "@tanstack/react-table";
+     |          ^
+  20 |  import { Button } from "@/components/ui/button";
+  21 |  import {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/shared/types.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/shared/types.ts:4:14
+  9  |    }
+  10 |  };
+  11 |  export * from "@craft-agent/shared/protocol";
+     |                 ^
+  12 |  export { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+  13 |  export { THINKING_LEVELS, DEFAULT_THINKING_LEVEL } from "@craft-agent/shared/agent/thinking-levels";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-context-menu" from "apps/electron/src/renderer/components/ui/context-menu.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/context-menu.tsx:2:38
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+     |                                         ^
+  12 |  import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
+  13 |  import { cn } from "@/lib/utils";
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/index.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/index.ts:2:132
+  9  |    }
+  10 |  };
+  11 |  export { Markdown, MemoizedMarkdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode } from "@craft-agent/ui";
+     |                                                                                                  ^
+  12 |  export { StreamingMarkdown } from "./StreamingMarkdown";
+  13 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:19 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/collapsible.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/collapsible.tsx:2:40
+  8  |  } };
+  9  |  import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+  10 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  11 |  import * as React from "react";
+  12 |  const Collapsible = CollapsiblePrimitive.Root;
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/chat/AuthRequestCard.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/chat/AuthRequestCard.tsx:4:24
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Key, User, Lock, Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { Input } from "@/components/ui/input";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/contexts/NavigationContext.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/contexts/NavigationContext.tsx:39:22
+  17 |    useMemo
+  18 |  } from "react";
+  19 |  import { toast } from "sonner";
+     |                         ^
+  20 |  import { useAtomValue, useSetAtom, useStore } from "jotai";
+  21 |  import { useSession } from "@/hooks/useSession";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-dialog" from "apps/electron/src/renderer/components/ui/dialog.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/dialog.tsx:2:33
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as DialogPrimitive from "@radix-ui/react-dialog";
+     |                                    ^
+  11 |  import { XIcon } from "lucide-react";
+  12 |  import { cn } from "@/lib/utils";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-popover" from "apps/electron/src/renderer/components/ui/popover.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/popover.tsx:2:34
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as PopoverPrimitive from "@radix-ui/react-popover";
+     |                                     ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Popover({
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/app-shell/ChatDisplay.tsx:14:40
+  21 |    X
+  22 |  } from "lucide-react";
+  23 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  24 |  import { toast } from "sonner";
+  25 |  import { ScrollArea } from "@/components/ui/scroll-area";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx:2:42
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Markdown } from "@craft-agent/ui";
+     |                            ^
+  12 |  function simpleHash(str) {
+  13 |    let hash = 5381;
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/shared/types.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/shared/types.ts:4:14
+  9  |    }
+  10 |  };
+  11 |  export * from "@craft-agent/shared/protocol";
+     |                 ^
+  12 |  export { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+  13 |  export { THINKING_LEVELS, DEFAULT_THINKING_LEVEL } from "@craft-agent/shared/agent/thinking-levels";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "motion/react" from "apps/electron/src/renderer/components/ui/collapsible.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/collapsible.tsx:2:40
+  8  |  } };
+  9  |  import * as CollapsiblePrimitive from "@radix-ui/react-collapsible";
+  10 |  import { motion, AnimatePresence } from "motion/react";
+     |                                           ^
+  11 |  import * as React from "react";
+  12 |  const Collapsible = CollapsiblePrimitive.Root;
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/index.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/index.ts:2:132
+  9  |    }
+  10 |  };
+  11 |  export { Markdown, MemoizedMarkdown, CollapsibleMarkdownProvider, CodeBlock, InlineCode } from "@craft-agent/ui";
+     |                                                                                                  ^
+  12 |  export { StreamingMarkdown } from "./StreamingMarkdown";
+  13 |
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/config/layout.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/config/layout.ts:9:42
+  9  |    }
+  10 |  };
+  11 |  export { CHAT_LAYOUT, CHAT_CLASSES } from "@craft-agent/ui";
+     |                                             ^
+  12 |
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/chat/AuthRequestCard.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/chat/AuthRequestCard.tsx:4:24
+  11 |  import { useState, useCallback } from "react";
+  12 |  import { Key, User, Lock, Eye, EyeOff, CheckCircle2, XCircle } from "lucide-react";
+  13 |  import { Spinner } from "@craft-agent/ui";
+     |                           ^
+  14 |  import { Button } from "@/components/ui/button";
+  15 |  import { Input } from "@/components/ui/input";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "sonner" from "apps/electron/src/renderer/contexts/NavigationContext.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/contexts/NavigationContext.tsx:39:22
+  17 |    useMemo
+  18 |  } from "react";
+  19 |  import { toast } from "sonner";
+     |                         ^
+  20 |  import { useAtomValue, useSetAtom, useStore } from "jotai";
+  21 |  import { useSession } from "@/hooks/useSession";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@radix-ui/react-label" from "apps/electron/src/renderer/components/ui/label.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/ui/label.tsx:2:32
+  8  |  } };
+  9  |  import * as React from "react";
+  10 |  import * as LabelPrimitive from "@radix-ui/react-label";
+     |                                   ^
+  11 |  import { cn } from "@/lib/utils";
+  12 |  function Label({
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/ui" from "apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/components/markdown/StreamingMarkdown.tsx:2:42
+  9  |  } };
+  10 |  import * as React from "react";
+  11 |  import { Markdown } from "@craft-agent/ui";
+     |                            ^
+  12 |  function simpleHash(str) {
+  13 |    let hash = 5381;
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "@craft-agent/shared/protocol" from "apps/electron/src/shared/types.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/shared/types.ts:4:14
+  9  |    }
+  10 |  };
+  11 |  export * from "@craft-agent/shared/protocol";
+     |                 ^
+  12 |  export { PERMISSION_MODE_CONFIG } from "@craft-agent/shared/agent/modes";
+  13 |  export { THINKING_LEVELS, DEFAULT_THINKING_LEVEL } from "@craft-agent/shared/agent/thinking-levels";
+8:20:20 AM [vite] (client) Pre-transform error: Failed to resolve import "jotai-family" from "apps/electron/src/renderer/atoms/sessions.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/atoms/sessions.ts:12:27
+  10 |  };
+  11 |  import { atom } from "jotai";
+  12 |  import { atomFamily } from "jotai-family";
+     |                              ^
+  13 |  function findLastFinalMessageId(messages) {
+  14 |    for (let i = messages.length - 1; i >= 0; i--) {
+8:22:22 AM [vite] (client) page reload /app/packages/ui/src/components/ui/SimpleDropdown.tsx
+8:22:37 AM [vite] (client) page reload components/ui/TopBarButton.tsx
+8:23:05 AM [vite] (client) page reload components/app-shell/ActiveOptionBadges.tsx
+8:23:14 AM [vite] (client) hmr update /playground/registry/session-list.tsx, /index.css
+8:23:18 AM [vite] (client) page reload components/settings/SettingsInput.tsx
+8:23:21 AM [vite] (client) page reload components/settings/SettingsTextarea.tsx
