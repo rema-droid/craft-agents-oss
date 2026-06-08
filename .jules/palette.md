@@ -1,0 +1,3 @@
+## 2025-05-15 - [Tooltip Nesting with Custom Dropdown Triggers]
+**Learning:** Nesting multiple Radix-based or custom triggers (e.g., TooltipTrigger and a div-based dropdown trigger) can cause event handler conflicts or break accessibility if wrapped incorrectly. Specifically, wrapping a `SimpleDropdown` (which uses a `div` trigger) in a `Tooltip` can interfere with the dropdown's click/keyboard events if the `TooltipTrigger` consumes them.
+**Action:** For components like `SimpleDropdown` that don't support `asChild` on their trigger, nest the `Tooltip` *inside* the trigger element rather than wrapping the whole component. This ensures the dropdown's DOM container receives events first while still providing a tooltip for the icon.
