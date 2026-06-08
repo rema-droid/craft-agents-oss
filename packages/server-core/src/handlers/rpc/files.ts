@@ -405,7 +405,10 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
   // avoiding reading node_modules/etc. contents entirely. Uses withFileTypes
   // to get entry types without separate stat calls.
   server.handle(RPC_CHANNELS.fs.SEARCH, async (_ctx, basePath: string, query: string) => {
-    deps.platform.logger.info('[FS_SEARCH] called:', basePath, query)
+    // Validate path first to prevent path traversal
+    const safeBasePath = await validateFilePath(resolve(basePath))
+
+    deps.platform.logger.info('[FS_SEARCH] called:', safeBasePath, query)
     const MAX_RESULTS = 50
 
     // Directories to never recurse into
@@ -428,7 +431,7 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
 
         const dirResults = await Promise.all(
           queue.map(async (relDir) => {
-            const absDir = relDir ? join(basePath, relDir) : basePath
+            const absDir = relDir ? join(safeBasePath, relDir) : safeBasePath
             try {
               return { relDir, entries: await readdir(absDir, { withFileTypes: true }) }
             } catch {
@@ -462,7 +465,7 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
             if (lowerName.includes(lowerQuery) || lowerRelative.includes(lowerQuery)) {
               results.push({
                 name,
-                path: join(basePath, relativePath),
+                path: join(safeBasePath, relativePath),
                 type: isDir ? 'directory' : 'file',
                 relativePath,
               })
@@ -490,19 +493,14 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
   // List directories in a given path (for remote directory browsing).
   // Returns only directories (not files) — this is a folder picker.
   server.handle(RPC_CHANNELS.fs.LIST_DIRECTORY, async (_ctx, dirPath: string) => {
-    // Resolve ~ to server's home directory (thin clients don't know the server's home)
-    if (dirPath === '~' || dirPath.startsWith('~/')) {
-      dirPath = dirPath === '~' ? homedir() : join(homedir(), dirPath.slice(2))
-    }
-
     // Reject cross-platform and relative paths before resolve() can concatenate with cwd
     const pathCheck = validatePathFormat(dirPath)
     if (!pathCheck.valid) {
       throw new Error(pathCheck.reason!)
     }
 
-    // Normalize (collapses .. segments, trailing slashes, etc.)
-    const resolved = resolve(dirPath)
+    // Validate path to prevent path traversal
+    const resolved = await validateFilePath(resolve(dirPath))
 
     // Read entries, filter to directories
     const raw = await readdir(resolved, { withFileTypes: true })

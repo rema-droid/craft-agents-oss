@@ -1,0 +1,4 @@
+## 2025-05-15 - Securing path-sensitive RPC handlers
+**Vulnerability:** Path traversal and information disclosure via unsanitized directory paths in `fs.LIST_DIRECTORY`, `fs.SEARCH`, and `git.GET_BRANCH` RPC handlers.
+**Learning:** Even when using `spawn` or `execSync` with static command strings, passing unsanitized `cwd` or path arguments can allow access to sensitive system directories (like `.ssh` or `.aws`) if the application doesn't strictly validate them against an allowlist of directories (e.g., home or tmp).
+**Prevention:** Always wrap user-provided file system paths in a central validation utility like `validateFilePath` before passing them to any Node.js fs or child_process API. Ensure that path resolution (e.g., `resolve(dirPath)`) happens *before* validation to catch hidden traversal patterns.
