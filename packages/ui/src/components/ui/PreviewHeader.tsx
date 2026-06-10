@@ -11,6 +11,7 @@
 import * as React from 'react'
 import { X, type LucideIcon } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 
 /**
  * Badge variants using semantic colors
@@ -149,17 +150,22 @@ export function PreviewHeader({
       <div className="flex-1 min-w-[70px] flex items-center gap-2 justify-end" style={{ WebkitAppRegion: 'no-drag' } as React.CSSProperties}>
         {rightActions}
         {onClose && (
-          <button
-            onClick={onClose}
-            className={cn(
-              'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
-              'opacity-70 hover:opacity-100 transition-opacity',
-              'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-            )}
-            title="Close (Esc)"
-          >
-            <X className="w-4 h-4" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                onClick={onClose}
+                className={cn(
+                  'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
+                  'opacity-70 hover:opacity-100 transition-opacity',
+                  'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
+                )}
+                aria-label="Close"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Close (Esc)</TooltipContent>
+          </Tooltip>
         )}
       </div>
     </div>
