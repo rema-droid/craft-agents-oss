@@ -1,0 +1,6 @@
+$ lsof -ti:5174 | xargs kill -9 2>/dev/null; vite dev --config apps/viewer/vite.config.ts --open /s/tz5-13I84pwK_he
+
+  VITE v6.4.1  ready in 698 ms
+
+  ➜  Local:   http://localhost:5174/s/
+  ➜  Network: use --host to expose
