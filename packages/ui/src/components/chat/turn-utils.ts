@@ -1177,3 +1177,79 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Perform a deep equality check on a single ActivityItem.
+ * Uses scalar property checks followed by JSON.stringify for complex fields.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Fast scalar checks
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.content !== b.content ||
+    a.intent !== b.intent ||
+    a.messageId !== b.messageId ||
+    a.displayName !== b.displayName ||
+    a.timestamp !== b.timestamp ||
+    a.error !== b.error ||
+    a.parentId !== b.parentId ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.taskId !== b.taskId ||
+    a.shellId !== b.shellId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.isBackground !== b.isBackground
+  ) {
+    return false
+  }
+
+  // Complex field checks using stringify (perf trade-off for correctness)
+  if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+
+  return true
+}
+
+/**
+ * Compare two arrays of activities for equality.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i]!, b[i]!)) return false
+  }
+
+  return true
+}
+
+/**
+ * Perform a deep equality check on ResponseContent.
+ */
+export function isResponseEqual(a?: ResponseContent, b?: ResponseContent): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  if (
+    a.text !== b.text ||
+    a.isStreaming !== b.isStreaming ||
+    a.streamStartTime !== b.streamStartTime ||
+    a.isPlan !== b.isPlan ||
+    a.messageId !== b.messageId
+  ) {
+    return false
+  }
+
+  if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+
+  return true
+}
