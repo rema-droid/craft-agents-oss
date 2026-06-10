@@ -92,9 +92,9 @@ export async function validateFilePath(filePath: string): Promise<string> {
 
   // Block sensitive files even within home directory
   const sensitivePatterns = [
-    /\.ssh\//,
-    /\.gnupg\//,
-    /\.aws\/credentials/,
+    /([\\/]|^)\.ssh([\\/]|$)/,
+    /([\\/]|^)\.gnupg([\\/]|$)/,
+    /([\\/]|^)\.aws([\\/]|$)/,
     /\.env$/,
     /\.env\./,
     /credentials\.json$/,
