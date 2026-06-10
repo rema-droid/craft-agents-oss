@@ -13,6 +13,7 @@
 import { useState, useCallback, type ReactNode } from 'react'
 import * as ContextMenu from '@radix-ui/react-context-menu'
 import { Check, Copy, ExternalLink, FolderOpen, type LucideIcon } from 'lucide-react'
+import { Tooltip, TooltipContent, TooltipTrigger } from '../tooltip'
 import { PreviewHeader, PreviewHeaderBadge, type PreviewBadgeVariant } from '../ui/PreviewHeader'
 import {
   DropdownMenu,
@@ -218,17 +219,22 @@ export function FullscreenOverlayBaseHeader({
   const rightActions = (
     <>
       {copyContent != null && (
-        <button
-          onClick={handleCopy}
-          className={cn(
-            'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
-            'opacity-70 hover:opacity-100 transition-opacity',
-            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
-          )}
-          title={copied ? 'Copied!' : 'Copy all'}
-        >
-          {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-        </button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <button
+              onClick={handleCopy}
+              className={cn(
+                'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
+                'opacity-70 hover:opacity-100 transition-opacity',
+                'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
+              )}
+              aria-label={copied ? 'Copied' : 'Copy all'}
+            >
+              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            </button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom">{copied ? 'Copied!' : 'Copy all'}</TooltipContent>
+        </Tooltip>
       )}
       {headerActions}
     </>
