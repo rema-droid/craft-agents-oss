@@ -5,6 +5,16 @@ import { getWorkspaceByNameOrId, type Workspace } from '@craft-agent/shared/conf
 import type { PlatformServices } from '../runtime/platform'
 
 /**
+ * Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless.
+ */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId ?? '')
+  if (ws?.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
+
+/**
  * Get workspace by ID or name, throwing if not found.
  * Use this when a workspace must exist for the operation to proceed.
  */
