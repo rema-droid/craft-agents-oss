@@ -1,0 +1,3 @@
+## 2026-06-12 - [Tooltip Accessibility on Disabled Buttons]
+**Learning:** Adding tooltips to icon-only buttons is crucial for accessibility, but `disabled:pointer-events-none` prevents tooltips from appearing on hover. Furthermore, even without that class, standard HTML buttons with the `disabled` attribute may not fire the mouse events that tooltip libraries (like Radix UI) depend on.
+**Action:** Wrap disabled buttons in a container (e.g., `<div className="flex">`) inside the `TooltipTrigger` and use `hover:enabled:bg-...` instead of `disabled:pointer-events-none` to maintain hover interaction while disabling background highlights.
