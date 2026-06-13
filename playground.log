@@ -1,0 +1,171 @@
+$ lsof -ti:5173 | xargs kill -9 2>/dev/null; vite dev --config apps/electron/vite.config.ts --open /playground.html
+
+  VITE v6.4.1  ready in 560 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+Error:   Failed to scan for dependencies from entries:
+  /app/apps/electron/src/renderer/index.html
+/app/apps/electron/src/renderer/playground.html
+/app/apps/electron/src/renderer/browser-toolbar.html
+/app/apps/electron/src/renderer/browser-empty-state.html
+
+  [31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mMissing "./utils/svg" specifier in "@craft-agent/shared" package[0m [1m[35m[plugin vite:dep-scan][0m
+
+    node_modules/esbuild/lib/main.js:1217:21:
+[37m      1217 │         let result = [32m[37mawait callback({
+           ╵                      [32m^[0m
+
+    at e (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:12200:25)
+    at n (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:12200:631)
+    at o (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:12200:1293)
+    at resolveExportsOrImports (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:16217:18)
+    at resolveDeepImport (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:16230:25)
+    at tryNodeResolve (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:16060:18)
+    at ResolveIdContext.resolveId (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:15831:19)
+    at EnvironmentPluginContainer.resolveId (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:42242:17)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async resolve (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:14325:22)
+    at async file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:14490:28
+    at async requestCallbacks.on-resolve (/app/node_modules/esbuild/lib/main.js:1217:22)
+    at async handleRequest (/app/node_modules/esbuild/lib/main.js:628:11)
+
+  This error came from the "onResolve" callback registered here:
+
+    node_modules/esbuild/lib/main.js:1141:20:
+[37m      1141 │       let promise = [32m[37msetup({
+           ╵                     [32m^[0m
+
+    at setup (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:14478:13)
+    at handlePlugins (/app/node_modules/esbuild/lib/main.js:1141:21)
+    at buildOrContextImpl (/app/node_modules/esbuild/lib/main.js:854:5)
+    at Object.buildOrContext (/app/node_modules/esbuild/lib/main.js:680:5)
+    at /app/node_modules/esbuild/lib/main.js:2035:68
+    at new Promise (<anonymous>)
+    at Object.context (/app/node_modules/esbuild/lib/main.js:2035:27)
+    at Object.context (/app/node_modules/esbuild/lib/main.js:1877:58)
+    at prepareEsbuildScanner (file:///app/node_modules/vite/dist/node/chunks/dep-D4NMHUTW.js:14266:24)
+
+  The plugin "vite:dep-scan" was triggered by this import
+
+    apps/electron/src/renderer/lib/icon-cache.ts:24:37:
+[37m      24 │ import { sanitizeSvgForInline } from [32m'@craft-agent/shared/utils/svg'[37m
+         ╵                                      [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+    at failureErrorWithLog (/app/node_modules/esbuild/lib/main.js:1467:15)
+    at /app/node_modules/esbuild/lib/main.js:926:25
+    at runOnEndCallbacks (/app/node_modules/esbuild/lib/main.js:1307:45)
+    at buildResponseToResult (/app/node_modules/esbuild/lib/main.js:924:7)
+    at /app/node_modules/esbuild/lib/main.js:936:9
+    at new Promise (<anonymous>)
+    at requestCallbacks.on-end (/app/node_modules/esbuild/lib/main.js:935:54)
+    at handleRequest (/app/node_modules/esbuild/lib/main.js:628:17)
+    at handleIncomingPacket (/app/node_modules/esbuild/lib/main.js:653:7)
+    at Socket.readFromStdout (/app/node_modules/esbuild/lib/main.js:581:7)
+    at Socket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:189:23)
+8:27:09 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:09 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:09 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:09 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:10 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:10 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/apps/electron/src/renderer/lib/icon-cache.ts:24:37
+  11 |  import { useState, useEffect, useMemo } from "react";
+  12 |  import { isEmoji } from "@craft-agent/shared/utils/icon-constants";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  export const iconCache = /* @__PURE__ */ new Map();
+  15 |  export const logoUrlCache = /* @__PURE__ */ new Map();
+8:27:11 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/packages/ui/src/components/overlay/MermaidPreviewOverlay.tsx:7:37
+  10 |  import { useRef } from "react";
+  11 |  import { GitGraph } from "lucide-react";
+  12 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  13 |  import { PreviewOverlay } from "./PreviewOverlay";
+  14 |  import { CopyButton } from "./CopyButton";
+8:27:12 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/packages/ui/src/components/markdown/MarkdownMermaidBlock.tsx:4:37
+  11 |  import { renderMermaidSVG } from "beautiful-mermaid";
+  12 |  import { Maximize2 } from "lucide-react";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  import { cn } from "../../lib/utils";
+  15 |  import { CodeBlock } from "./CodeBlock";
+8:27:12 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/packages/ui/src/components/overlay/MermaidPreviewOverlay.tsx:7:37
+  10 |  import { useRef } from "react";
+  11 |  import { GitGraph } from "lucide-react";
+  12 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  13 |  import { PreviewOverlay } from "./PreviewOverlay";
+  14 |  import { CopyButton } from "./CopyButton";
+8:27:12 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/packages/ui/src/components/markdown/MarkdownMermaidBlock.tsx:4:37
+  11 |  import { renderMermaidSVG } from "beautiful-mermaid";
+  12 |  import { Maximize2 } from "lucide-react";
+  13 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  14 |  import { cn } from "../../lib/utils";
+  15 |  import { CodeBlock } from "./CodeBlock";
+8:27:12 AM [vite] (client) Pre-transform error: Missing "./utils/svg" specifier in "@craft-agent/shared" package
+  Plugin: vite:import-analysis
+  File: /app/packages/ui/src/components/overlay/MermaidPreviewOverlay.tsx:7:37
+  10 |  import { useRef } from "react";
+  11 |  import { GitGraph } from "lucide-react";
+  12 |  import { sanitizeSvgForInline } from "@craft-agent/shared/utils/svg";
+     |                                        ^
+  13 |  import { PreviewOverlay } from "./PreviewOverlay";
+  14 |  import { CopyButton } from "./CopyButton";
+8:27:18 AM [vite] (client) ✨ new dependencies optimized: date-fns, @radix-ui/react-select, @radix-ui/react-scroll-area, @radix-ui/react-collapsible, @radix-ui/react-dropdown-menu, @radix-ui/react-switch, @radix-ui/react-context-menu, @radix-ui/react-label, chrono-node, clsx, tailwind-merge, electron-log/renderer, @radix-ui/react-separator, zod, @radix-ui/react-dialog, croner, react-day-picker, @radix-ui/react-tooltip, @radix-ui/react-avatar, @paper-design/shaders-react, @pierre/diffs, shiki, @uiw/react-json-view, @uiw/react-json-view/vscode, @uiw/react-json-view/githubLight, @pierre/diffs/react, react-pdf, linkify-it, react-markdown, rehype-katex, rehype-raw, remark-gfm, remark-math, nice-ticks, @tiptap/react, @tiptap/starter-kit, @tiptap/extension-placeholder, @tiptap/extension-task-list, @tiptap/extension-mathematics, @tiptap/extension-image, @tiptap/extension-file-handler, @tiptap/markdown, tiptap-markdown, @tanstack/react-table, unist-util-visit, katex, beautiful-mermaid, tiptap-extension-code-block-shiki, @tiptap/react/menus, @tiptap/pm/state, @tiptap/core, @tiptap/suggestion, @tiptap/extension-task-item, @tiptap/pm/view, fflate
+8:27:18 AM [vite] (client) ✨ optimized dependencies changed. reloading

@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { renderMermaidSVG } from 'beautiful-mermaid'
 import { Maximize2 } from 'lucide-react'
+import { sanitizeSvgForInline } from '@craft-agent/shared/utils/svg'
 import { cn } from '../../lib/utils'
 import { CodeBlock } from './CodeBlock'
 import { MermaidPreviewOverlay } from '../overlay/MermaidPreviewOverlay'
@@ -238,7 +239,7 @@ export function MarkdownMermaidBlock({ code, className, showExpandButton = true,
             {/* SVG container — CSS transform scales the SVG visually.
                 transform-origin: top left ensures scaling expands down and right. */}
             <div
-              dangerouslySetInnerHTML={{ __html: svg }}
+              dangerouslySetInnerHTML={{ __html: sanitizeSvgForInline(svg) }}
               style={{
                 transformOrigin: 'top left',
                 transform: scaledDims && scaledDims.scale !== 1 ? `scale(${scaledDims.scale})` : undefined,
