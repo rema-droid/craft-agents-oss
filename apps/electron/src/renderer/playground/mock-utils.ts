@@ -55,6 +55,8 @@ export const mockElectronAPI = {
     }
   },
 
+  getRuntimeEnvironment: () => 'web',
+
   browserPane: {
     focus: async (instanceId: string) => {
       console.log('[Playground] browserPane.focus called:', instanceId)
