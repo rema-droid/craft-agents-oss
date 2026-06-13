@@ -1,0 +1,4 @@
+## 2025-05-15 - Robust SVG Sanitization for Inline Rendering
+**Vulnerability:** XSS via `dangerouslySetInnerHTML` when rendering SVGs (e.g., Mermaid diagrams, entity icons) from potentially untrusted or partially controlled sources.
+**Learning:** Existing sanitization was inconsistent and fragile (using basic regex in some places, missing in others). Standard libraries like DOMPurify are preferred but might be heavy or complex to integrate into a monorepo without existing usage. Robust regex can serve as a lightweight alternative for high-impact targets like `<script>`, event handlers (including `/onload=`), and external `<use>` references.
+**Prevention:** Centralize all SVG sanitization into a single shared utility (`sanitizeSvgForInline`) and ensure it is called by every component that renders SVG content via `dangerouslySetInnerHTML`.

@@ -4,6 +4,7 @@
 
 import { useRef } from 'react'
 import { GitGraph } from 'lucide-react'
+import { sanitizeSvgForInline } from '@craft-agent/shared/utils/svg'
 import { PreviewOverlay } from './PreviewOverlay'
 import { CopyButton } from './CopyButton'
 import { ZoomControls } from './ZoomControls'
@@ -97,7 +98,7 @@ export function MermaidPreviewOverlay({
         }}
       >
         <div
-          dangerouslySetInnerHTML={{ __html: svg }}
+          dangerouslySetInnerHTML={{ __html: sanitizeSvgForInline(svg) }}
           onTransitionEnd={() => setIsAnimating(false)}
           style={{
             transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
