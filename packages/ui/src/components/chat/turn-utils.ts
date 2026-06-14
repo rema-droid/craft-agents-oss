@@ -36,6 +36,83 @@ function stripErrorTags(content: string | undefined): string | undefined {
 }
 
 // ============================================================================
+// Equality Utilities
+// ============================================================================
+
+/**
+ * Deeply compares two ActivityItems for equality.
+ * Uses reference equality check followed by scalar property checks
+ * and JSON.stringify fallback for complex objects (toolInput, annotations, toolDisplayMeta).
+ *
+ * Performance: JSON.stringify is used as a deep comparison fallback for complex fields.
+ * While slower than recursive comparison for very large objects, it is effective for
+ * preventing massive re-render cascades in streaming chat turns where data identity
+ * often changes despite static content.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Scalar property checks (fast)
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.content !== b.content ||
+    a.intent !== b.intent ||
+    a.error !== b.error ||
+    a.parentId !== b.parentId ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.taskId !== b.taskId ||
+    a.shellId !== b.shellId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.isBackground !== b.isBackground ||
+    a.timestamp !== b.timestamp
+  ) {
+    return false
+  }
+
+  // Complex object checks (slower, using stringify as stable deep-equal fallback)
+  if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+
+  return true
+}
+
+/**
+ * Deeply compares two ActivityItem arrays for equality.
+ * Returns true if both arrays are undefined or null, or if all items are equal.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  return a.every((activity, i) => isActivityEqual(activity, b[i]!))
+}
+
+/**
+ * Deeply compares two ResponseContent objects for equality.
+ * Performs exhaustive property checks and uses JSON.stringify for annotations.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  return (
+    a.text === b.text &&
+    a.isStreaming === b.isStreaming &&
+    a.streamStartTime === b.streamStartTime &&
+    a.isPlan === b.isPlan &&
+    a.messageId === b.messageId &&
+    JSON.stringify(a.annotations) === JSON.stringify(b.annotations)
+  )
+}
+
+// ============================================================================
 // Types
 // ============================================================================
 
