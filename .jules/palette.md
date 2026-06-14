@@ -1,0 +1,3 @@
+## 2025-05-14 - Tooltip Accessibility for Disabled Buttons
+**Learning:** HTML buttons with the `disabled` attribute do not trigger mouse events (like hover) in many browsers, which prevents Radix-based Tooltip components from appearing. To ensure tooltips are viewable even when a button is disabled, the button should be wrapped in a container (e.g., `<div className="flex">`) inside the `TooltipTrigger`. Additionally, the `disabled:pointer-events-none` utility must be avoided on the button itself.
+**Action:** Always wrap disabled-prone buttons in a container within `TooltipTrigger` and use `hover:enabled:bg-...` for hover states instead of disabling pointer events.
