@@ -1,0 +1,4 @@
+## 2025-05-15 - Command Injection in Process Management
+**Vulnerability:** Command injection in shell process termination via `child_process.exec`.
+**Learning:** Using `child_process.exec` with string interpolation for external commands like `pgrep` and `kill` creates a shell injection risk if the input (e.g., a shell command being killed) contains shell metacharacters. Even with escaping, it is less robust than using `spawn` with argument arrays.
+**Prevention:** Always prefer `child_process.spawn` or `child_process.execFile` with argument arrays over `child_process.exec` for executing system commands. For process termination, use Node.js's native `process.kill(pid)` after validating that the PID is a valid positive integer. Attach error listeners to spawned processes to prevent hung promises.
