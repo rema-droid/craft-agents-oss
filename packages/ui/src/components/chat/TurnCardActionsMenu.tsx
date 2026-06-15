@@ -42,6 +42,7 @@ export function TurnCardActionsMenu({
         <div
           role="button"
           tabIndex={0}
+          aria-label="Turn actions"
           className={cn(
             "p-1 rounded-[6px] transition-opacity shrink-0",
             "opacity-0 group-hover:opacity-100",
