@@ -2413,6 +2413,7 @@ export function ResponseCard({
           {/* Fullscreen button - top right corner, visible on hover */}
           <button
             onClick={() => setIsFullscreen(true)}
+            aria-label="View Fullscreen"
             className={cn(
               "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
               "opacity-0 group-hover:opacity-100",

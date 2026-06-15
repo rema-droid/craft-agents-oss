@@ -1,0 +1,3 @@
+## 2025-05-15 - [Improving Accessibility and Tooltip Visibility]
+**Learning:** Interactive elements with Tooltips (e.g., icon-only buttons) should not use 'pointer-events-none' when disabled. This class prevents the Tooltip from appearing on hover, which is critical for explaining why a button is disabled via the tooltip text. Additionally, 'focus-visible:ring-0' suppresses visual focus indicators, making the interface difficult to navigate via keyboard.
+**Action:** Use 'hover:enabled:bg-...' tailwind utility instead of 'disabled:pointer-events-none' to maintain tooltip accessibility while disabling background hover highlights. Always ensure 'focus-visible:ring-1 focus-visible:ring-ring' (or equivalent) is present on interactive elements to support keyboard navigation.

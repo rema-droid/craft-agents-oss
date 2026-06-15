@@ -307,7 +307,7 @@ export function SimpleDropdown({
       <div
         ref={triggerRef}
         onClick={handleToggle}
-        className={cn('inline-flex', disabled && 'opacity-50 pointer-events-none')}
+        className={cn('inline-flex', disabled && 'opacity-50')}
       >
         {trigger}
       </div>
