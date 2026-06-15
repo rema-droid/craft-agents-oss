@@ -1177,3 +1177,73 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Comparison Utilities
+// ============================================================================
+
+/**
+ * Check if two ActivityItem objects are deeply equal.
+ * Uses fast reference checks followed by JSON.stringify for complex fields.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  return (
+    a.id === b.id &&
+    a.type === b.type &&
+    a.status === b.status &&
+    a.toolName === b.toolName &&
+    a.toolUseId === b.toolUseId &&
+    a.content === b.content &&
+    a.intent === b.intent &&
+    a.displayName === b.displayName &&
+    a.timestamp === b.timestamp &&
+    a.error === b.error &&
+    a.parentId === b.parentId &&
+    a.depth === b.depth &&
+    a.statusType === b.statusType &&
+    a.taskId === b.taskId &&
+    a.shellId === b.shellId &&
+    a.elapsedSeconds === b.elapsedSeconds &&
+    a.isBackground === b.isBackground &&
+    // Complex fields use reference check + JSON.stringify fallback
+    (a.toolInput === b.toolInput || JSON.stringify(a.toolInput) === JSON.stringify(b.toolInput)) &&
+    (a.annotations === b.annotations || JSON.stringify(a.annotations) === JSON.stringify(b.annotations)) &&
+    (a.toolDisplayMeta === b.toolDisplayMeta || JSON.stringify(a.toolDisplayMeta) === JSON.stringify(b.toolDisplayMeta))
+  )
+}
+
+/**
+ * Check if two arrays of activities are deeply equal.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    const actA = a[i];
+    const actB = b[i];
+    if (!actA || !actB || !isActivityEqual(actA, actB)) return false
+  }
+
+  return true
+}
+
+/**
+ * Check if two ResponseContent objects are deeply equal.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  return (
+    a.text === b.text &&
+    a.isStreaming === b.isStreaming &&
+    a.streamStartTime === b.streamStartTime &&
+    a.isPlan === b.isPlan &&
+    a.messageId === b.messageId &&
+    (a.annotations === b.annotations || JSON.stringify(a.annotations) === JSON.stringify(b.annotations))
+  )
+}
