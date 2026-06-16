@@ -11,17 +11,42 @@ import type { ScriptRuntimeLanguage } from './resolve-script-runtime.ts';
  * NOTE: Keep in sync with packages/shared/src/mcp/client.ts (BLOCKED_ENV_VARS).
  */
 export const BLOCKED_ENV_VARS = [
+  // Craft Agent auth (set by the app itself)
   'ANTHROPIC_API_KEY',
   'CLAUDE_CODE_OAUTH_TOKEN',
+  'CRAFT_SERVER_TOKEN',
+  'CRAFT_MCP_TOKEN',
+
+  // AWS credentials
   'AWS_ACCESS_KEY_ID',
   'AWS_SECRET_ACCESS_KEY',
   'AWS_SESSION_TOKEN',
-  'GITHUB_TOKEN',
-  'GH_TOKEN',
+  'AWS_BEARER_TOKEN_BEDROCK',
+
+  // Other LLM providers
   'OPENAI_API_KEY',
   'GOOGLE_API_KEY',
+  'GROQ_API_KEY',
+  'MISTRAL_API_KEY',
+  'XAI_API_KEY',
+  'OPENROUTER_API_KEY',
+  'DEEPSEEK_API_KEY',
+  'TOGETHER_API_KEY',
+  'PERPLEXITY_API_KEY',
+  'COHERE_API_KEY',
+  'AZURE_OPENAI_API_KEY',
+
+  // OAuth secrets
+  'GOOGLE_OAUTH_CLIENT_SECRET',
+  'SLACK_OAUTH_CLIENT_SECRET',
+  'MICROSOFT_OAUTH_CLIENT_SECRET',
+
+  // Common API keys/tokens
+  'GITHUB_TOKEN',
+  'GH_TOKEN',
   'STRIPE_SECRET_KEY',
   'NPM_TOKEN',
+  'SENTRY_AUTH_TOKEN',
 ] as const;
 
 /**

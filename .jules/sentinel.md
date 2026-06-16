@@ -1,0 +1,4 @@
+## 2025-05-15 - Expanded Environment Variable Sanitization
+**Vulnerability:** Sensitive environment variables (API keys, OAuth secrets, application tokens) could be leaked to child processes spawned for local MCP servers or sandboxed data transformation scripts.
+**Learning:** The application uses a hardcoded blocklist (`BLOCKED_ENV_VARS`) in two separate packages (`shared` and `session-tools-core`) to sanitize subprocess environments. As the application grew to support more LLM providers and added more internal tokens, this list became outdated.
+**Prevention:** Maintain a centralized or well-documented synchronized list of all sensitive environment variables that must be stripped before spawning any child process. This includes not only LLM API keys but also OAuth secrets and internal bearer tokens.
