@@ -251,9 +251,11 @@ export function TopBar({
         {!isCompact && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <TopBarButton onClick={onToggleSidebar} aria-label="Toggle sidebar">
-              <PanelLeftRounded className="h-[18px] w-[18px] text-foreground/70" />
-            </TopBarButton>
+            <div className="flex">
+              <TopBarButton onClick={onToggleSidebar} aria-label="Toggle sidebar">
+                <PanelLeftRounded className="h-[18px] w-[18px] text-foreground/70" />
+              </TopBarButton>
+            </div>
           </TooltipTrigger>
           <TooltipContent side="bottom">Toggle Sidebar</TooltipContent>
         </Tooltip>
@@ -376,18 +378,22 @@ export function TopBar({
         <div className="ml-1 flex w-[clamp(220px,42vw,640px)] min-w-0 items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <TopBarButton onClick={onBack} disabled={!canGoBack} aria-label="Go back">
-                <Icons.ChevronLeft className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
-              </TopBarButton>
+              <div className="flex">
+                <TopBarButton onClick={onBack} disabled={!canGoBack} aria-label="Go back">
+                  <Icons.ChevronLeft className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
+                </TopBarButton>
+              </div>
             </TooltipTrigger>
             <TooltipContent side="bottom">Back {goBackHotkey}</TooltipContent>
           </Tooltip>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <TopBarButton onClick={onForward} disabled={!canGoForward} aria-label="Go forward">
-                <Icons.ChevronRight className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
-              </TopBarButton>
+              <div className="flex">
+                <TopBarButton onClick={onForward} disabled={!canGoForward} aria-label="Go forward">
+                  <Icons.ChevronRight className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
+                </TopBarButton>
+              </div>
             </TooltipTrigger>
             <TooltipContent side="bottom">Forward {goForwardHotkey}</TooltipContent>
           </Tooltip>
