@@ -1177,3 +1177,96 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Comparison Utilities (Performance Optimization)
+// ============================================================================
+
+/**
+ * Perform deep equality check for an ActivityItem.
+ * Uses fast scalar checks followed by JSON.stringify fallback for complex objects.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Scalar properties
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.timestamp !== b.timestamp ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.intent !== b.intent ||
+    a.error !== b.error ||
+    a.parentId !== b.parentId ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.content !== b.content ||
+    a.messageId !== b.messageId ||
+    a.taskId !== b.taskId ||
+    a.shellId !== b.shellId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.isBackground !== b.isBackground ||
+    a.displayName !== b.displayName
+  ) {
+    return false
+  }
+
+  // Complex fields (toolInput, annotations, toolDisplayMeta)
+  // Use JSON.stringify for deep comparison if references differ
+  if (a.toolInput !== b.toolInput) {
+    if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  }
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  if (a.toolDisplayMeta !== b.toolDisplayMeta) {
+    if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+  }
+
+  return true
+}
+
+/**
+ * Compare two arrays of activities for deep equality.
+ * Used by React.memo to prevent unnecessary re-renders of chat turns.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i]!, b[i]!)) return false
+  }
+
+  return true
+}
+
+/**
+ * Compare two response objects for deep equality.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  if (
+    a.text !== b.text ||
+    a.isStreaming !== b.isStreaming ||
+    a.streamStartTime !== b.streamStartTime ||
+    a.isPlan !== b.isPlan ||
+    a.messageId !== b.messageId
+  ) {
+    return false
+  }
+
+  // Deep comparison for annotations if references differ
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
