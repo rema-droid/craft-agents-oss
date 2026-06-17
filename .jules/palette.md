@@ -1,0 +1,3 @@
+## 2025-05-23 - Enhanced Icon-only Button Accessibility
+**Learning:** Icon-only buttons frequently rely on native `title` attributes which provide poor UX and inconsistent styling. Radix-based tooltips often fail on disabled elements or conflict with other triggers (like DropdownMenu) when using `asChild`.
+**Action:** Wrap icon-only buttons in the project's `Tooltip` component. When nesting triggers (e.g., Tooltip + Dropdown), wrap the inner trigger in a `<div className="flex">` to avoid event handler collisions and ensure tooltips display correctly even on disabled states. Always use semantic `<button>` elements with explicit `aria-label` instead of `div role="button"`.
