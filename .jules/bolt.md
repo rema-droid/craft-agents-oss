@@ -1,0 +1,3 @@
+## 2025-05-15 - TurnCard Re-render Optimization
+**Learning:** React.memo's default shallow comparison causes redundant re-renders for complex props like `activities` and `response` in the `TurnCard` component, especially during chat streaming when parent components (like `SessionViewer`) frequently update their state. Deeply comparing these props using targeted scalar checks and `JSON.stringify` as a fallback for complex fields significantly reduces the number of re-renders.
+**Action:** Always implement a custom comparator for `React.memo` when a component receives complex object/array props that are recreated on every parent render but may still be semantically identical.
