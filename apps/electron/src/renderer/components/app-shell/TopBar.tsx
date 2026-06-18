@@ -251,9 +251,11 @@ export function TopBar({
         {!isCompact && (
         <Tooltip>
           <TooltipTrigger asChild>
-            <TopBarButton onClick={onToggleSidebar} aria-label="Toggle sidebar">
-              <PanelLeftRounded className="h-[18px] w-[18px] text-foreground/70" />
-            </TopBarButton>
+            <div className="flex">
+              <TopBarButton onClick={onToggleSidebar} aria-label="Toggle sidebar">
+                <PanelLeftRounded className="h-[18px] w-[18px] text-foreground/70" />
+              </TopBarButton>
+            </div>
           </TooltipTrigger>
           <TooltipContent side="bottom">Toggle Sidebar</TooltipContent>
         </Tooltip>
@@ -376,18 +378,22 @@ export function TopBar({
         <div className="ml-1 flex w-[clamp(220px,42vw,640px)] min-w-0 items-center gap-1">
           <Tooltip>
             <TooltipTrigger asChild>
-              <TopBarButton onClick={onBack} disabled={!canGoBack} aria-label="Go back">
-                <Icons.ChevronLeft className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
-              </TopBarButton>
+              <div className="flex">
+                <TopBarButton onClick={onBack} disabled={!canGoBack} aria-label="Go back">
+                  <Icons.ChevronLeft className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
+                </TopBarButton>
+              </div>
             </TooltipTrigger>
             <TooltipContent side="bottom">Back {goBackHotkey}</TooltipContent>
           </Tooltip>
 
           <Tooltip>
             <TooltipTrigger asChild>
-              <TopBarButton onClick={onForward} disabled={!canGoForward} aria-label="Go forward">
-                <Icons.ChevronRight className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
-              </TopBarButton>
+              <div className="flex">
+                <TopBarButton onClick={onForward} disabled={!canGoForward} aria-label="Go forward">
+                  <Icons.ChevronRight className="h-[18px] w-[18px] text-foreground/70" strokeWidth={1.5} />
+                </TopBarButton>
+              </div>
             </TooltipTrigger>
             <TooltipContent side="bottom">Forward {goForwardHotkey}</TooltipContent>
           </Tooltip>
@@ -412,11 +418,18 @@ export function TopBar({
           <BrowserTabStrip activeSessionId={activeSessionId} maxVisibleBadges={maxVisibleBrowserBadges} />
         </div>
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TopBarButton aria-label="Add panel menu" className="ml-1 h-[26px] w-[26px] rounded-lg">
-              <Icons.Plus className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
-            </TopBarButton>
-          </DropdownMenuTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex">
+                <DropdownMenuTrigger asChild>
+                  <TopBarButton aria-label="Add panel menu" className="ml-1 h-[26px] w-[26px] rounded-lg">
+                    <Icons.Plus className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
+                  </TopBarButton>
+                </DropdownMenuTrigger>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Add Panel</TooltipContent>
+          </Tooltip>
           <StyledDropdownMenuContent align="end" minWidth="min-w-56">
             <StyledDropdownMenuItem onClick={onAddSessionPanel}>
               <SquarePenRounded className="h-3.5 w-3.5" />
@@ -431,11 +444,18 @@ export function TopBar({
 
         {/* Help button */}
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <TopBarButton aria-label="Help & Documentation" className="h-[26px] w-[26px] rounded-lg">
-              <Icons.HelpCircle className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
-            </TopBarButton>
-          </DropdownMenuTrigger>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <div className="flex">
+                <DropdownMenuTrigger asChild>
+                  <TopBarButton aria-label="Help & Documentation" className="h-[26px] w-[26px] rounded-lg">
+                    <Icons.HelpCircle className="h-4 w-4 text-foreground/50" strokeWidth={1.5} />
+                  </TopBarButton>
+                </DropdownMenuTrigger>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="bottom">Help & Documentation</TooltipContent>
+          </Tooltip>
           <StyledDropdownMenuContent align="end" minWidth="min-w-48">
             <StyledDropdownMenuItem onClick={() => window.electronAPI.openUrl(getDocUrl('sources'))}>
               <Icons.DatabaseZap className="h-3.5 w-3.5" />
