@@ -1177,3 +1177,87 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Utilities for TurnCard memoization
+// ============================================================================
+
+/**
+ * Deep equality check for a single ActivityItem.
+ * Uses reference equality for performance, falling back to scalar checks
+ * and JSON.stringify for complex fields.
+ */
+export function isActivityEqual(a: ActivityItem | undefined, b: ActivityItem | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  // Scalar properties
+  if (a.id !== b.id) return false
+  if (a.type !== b.type) return false
+  if (a.status !== b.status) return false
+  if (a.toolName !== b.toolName) return false
+  if (a.toolUseId !== b.toolUseId) return false
+  if (a.content !== b.content) return false
+  if (a.intent !== b.intent) return false
+  if (a.messageId !== b.messageId) return false
+  if (a.displayName !== b.displayName) return false
+  if (a.timestamp !== b.timestamp) return false
+  if (a.error !== b.error) return false
+  if (a.parentId !== b.parentId) return false
+  if (a.depth !== b.depth) return false
+  if (a.statusType !== b.statusType) return false
+  if (a.taskId !== b.taskId) return false
+  if (a.shellId !== b.shellId) return false
+  if (a.elapsedSeconds !== b.elapsedSeconds) return false
+  if (a.isBackground !== b.isBackground) return false
+
+  // Complex fields - use JSON.stringify as fallback if references differ
+  if (a.toolInput !== b.toolInput) {
+    if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+  }
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  if (a.toolDisplayMeta !== b.toolDisplayMeta) {
+    if (JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) return false
+  }
+
+  return true
+}
+
+/**
+ * Compare two arrays of activities for equality.
+ */
+export function areActivitiesEqual(a: ActivityItem[] | undefined, b: ActivityItem[] | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i], b[i])) return false
+  }
+
+  return true
+}
+
+/**
+ * Deep equality check for ResponseContent.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  if (a.text !== b.text) return false
+  if (a.isStreaming !== b.isStreaming) return false
+  if (a.streamStartTime !== b.streamStartTime) return false
+  if (a.isPlan !== b.isPlan) return false
+  if (a.messageId !== b.messageId) return false
+
+  if (a.annotations !== b.annotations) {
+    if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  }
+
+  return true
+}
