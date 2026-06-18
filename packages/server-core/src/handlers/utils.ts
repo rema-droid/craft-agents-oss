@@ -24,6 +24,14 @@ export function buildBackendHostRuntimeContext(platform: PlatformServices) {
   }
 }
 
+/** Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless. */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId ?? '')
+  if (ws?.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
+
 /**
  * Sanitizes a filename to prevent path traversal and filesystem issues.
  * Removes dangerous characters and limits length.
@@ -101,6 +109,13 @@ export async function validateFilePath(filePath: string): Promise<string> {
     /secrets?\./i,
     /\.pem$/,
     /\.key$/,
+    /\.bash_history$/,
+    /\.zsh_history$/,
+    /\.node_repl_history$/,
+    /\.netrc$/,
+    /\.npmrc$/,
+    /\.dockercfg$/,
+    /docker\/config\.json$/,
   ]
 
   if (sensitivePatterns.some(pattern => pattern.test(realFilePath))) {
