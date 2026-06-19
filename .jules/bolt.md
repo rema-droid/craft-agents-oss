@@ -1,0 +1,3 @@
+## 2025-06-19 - Deep Equality for Chat Turns
+**Learning:** Re-grouping messages during streaming chat updates frequently re-instantiates identical data objects (activities, responses). React's default referential equality check in `React.memo` fails here, causing massive re-render cascades. Exhaustive scalar property checks followed by a `JSON.stringify` fallback for complex fields (toolInput, annotations) provides a significant performance boost for large session transcripts.
+**Action:** Use deep equality utilities (isActivityEqual, areActivitiesEqual, isResponseEqual) for memoizing complex list items that are prone to identity changes despite static content.
