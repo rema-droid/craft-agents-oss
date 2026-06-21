@@ -362,52 +362,61 @@ export function UserMessageBubble({
             const hasThumbnail = !!att.thumbnailBase64
 
             return (
-              <div
-                key={att.id || i}
-                className="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
-                onClick={() => att.storedPath && onFileClick?.(att.storedPath)}
-                title={`Click to open ${att.name}`}
-              >
-                {isImage ? (
-                  /* IMAGE: Square thumbnail only */
-                  <div className="h-14 w-14 rounded-[8px] overflow-hidden bg-background shadow-minimal">
-                    {hasThumbnail ? (
-                      <img
-                        src={`data:image/png;base64,${att.thumbnailBase64}`}
-                        alt={att.name}
-                        className="h-full w-full object-cover"
-                      />
+              <Tooltip key={att.id || i}>
+                <TooltipTrigger asChild>
+                  <button
+                    type="button"
+                    className={cn(
+                      "shrink-0 cursor-pointer hover:opacity-80 transition-opacity rounded-[8px] focus:outline-none focus-visible:ring-1 focus-visible:ring-ring text-left",
+                    )}
+                    onClick={() => att.storedPath && onFileClick?.(att.storedPath)}
+                    aria-label={`Open ${att.name}`}
+                  >
+                    {isImage ? (
+                      /* IMAGE: Square thumbnail only */
+                      <div className="h-14 w-14 rounded-[8px] overflow-hidden bg-background shadow-minimal">
+                        {hasThumbnail ? (
+                          <img
+                            src={`data:image/png;base64,${att.thumbnailBase64}`}
+                            alt={att.name}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center">
+                            <FileTypeIcon type={att.type} mimeType={att.mimeType} className="h-5 w-5" />
+                          </div>
+                        )}
+                      </div>
                     ) : (
-                      <div className="h-full w-full flex items-center justify-center">
-                        <FileTypeIcon type={att.type} mimeType={att.mimeType} className="h-5 w-5" />
+                      /* DOCUMENT: Bubble with thumbnail/icon + 2-line text */
+                      <div className="flex items-center gap-2.5 rounded-[8px] bg-user-message-bubble pl-1.5 pr-3 py-1.5 h-full">
+                        <div className="h-11 w-8 rounded-[6px] overflow-hidden bg-background shadow-minimal flex items-center justify-center shrink-0">
+                          {hasThumbnail ? (
+                            <img
+                              src={`data:image/png;base64,${att.thumbnailBase64}`}
+                              alt={att.name}
+                              className="h-full w-full object-cover object-top"
+                            />
+                          ) : (
+                            <FileTypeIcon type={att.type} mimeType={att.mimeType} className="h-5 w-5" />
+                          )}
+                        </div>
+                        <div className="flex flex-col min-w-0 max-w-[120px]">
+                          <span className="text-xs font-medium line-clamp-2 break-all">
+                            {att.name}
+                          </span>
+                          <span className="text-[10px] text-muted-foreground">
+                            {getFileTypeLabel(att.type, att.mimeType, att.name)}
+                          </span>
+                        </div>
                       </div>
                     )}
-                  </div>
-                ) : (
-                  /* DOCUMENT: Bubble with thumbnail/icon + 2-line text */
-                  <div className="flex items-center gap-2.5 rounded-[8px] bg-user-message-bubble pl-1.5 pr-3 py-1.5">
-                    <div className="h-11 w-8 rounded-[6px] overflow-hidden bg-background shadow-minimal flex items-center justify-center shrink-0">
-                      {hasThumbnail ? (
-                        <img
-                          src={`data:image/png;base64,${att.thumbnailBase64}`}
-                          alt={att.name}
-                          className="h-full w-full object-cover object-top"
-                        />
-                      ) : (
-                        <FileTypeIcon type={att.type} mimeType={att.mimeType} className="h-5 w-5" />
-                      )}
-                    </div>
-                    <div className="flex flex-col min-w-0 max-w-[120px]">
-                      <span className="text-xs font-medium line-clamp-2 break-all" title={att.name}>
-                        {att.name}
-                      </span>
-                      <span className="text-[10px] text-muted-foreground">
-                        {getFileTypeLabel(att.type, att.mimeType, att.name)}
-                      </span>
-                    </div>
-                  </div>
-                )}
-              </div>
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="top">
+                  Click to open {att.name}
+                </TooltipContent>
+              </Tooltip>
             )
           })}
         </div>
