@@ -7,6 +7,7 @@
 
 import { query, type McpServerStatus } from '@anthropic-ai/claude-agent-sdk';
 import { spawn, type ChildProcess } from 'child_process';
+import { BLOCKED_ENV_VARS } from './client.js';
 import { getDefaultOptions } from '../agent/options.ts';
 import { CraftMcpClient } from './client.js';
 import { debug } from '../utils/debug.ts';
@@ -420,8 +421,16 @@ export async function validateStdioMcpConnection(
 
     // Spawn the process
     const spawnPromise = (async () => {
+      // Filter out sensitive credentials to prevent leaking secrets to subprocesses
+      const sanitizedEnv: Record<string, string> = {};
+      for (const [key, value] of Object.entries({ ...process.env, ...env })) {
+        if (value !== undefined && !BLOCKED_ENV_VARS.includes(key)) {
+          sanitizedEnv[key] = value;
+        }
+      }
+
       childProcess = spawn(command, args, {
-        env: { ...process.env, ...env },
+        env: sanitizedEnv,
         stdio: ['pipe', 'pipe', 'pipe'],
       });
 
@@ -452,17 +461,10 @@ export async function validateStdioMcpConnection(
       }
 
       // Create stdio transport
-      // Filter out undefined values from process.env
-      const processEnv: Record<string, string> = {};
-      for (const [key, value] of Object.entries(process.env)) {
-        if (value !== undefined) {
-          processEnv[key] = value;
-        }
-      }
       const transport = new StdioClientTransport({
         command,
         args,
-        env: { ...processEnv, ...env },
+        env: sanitizedEnv,
       });
 
       // Create MCP client
