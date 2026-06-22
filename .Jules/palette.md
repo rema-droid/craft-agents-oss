@@ -1,0 +1,3 @@
+## 2026-06-22 - Standardizing Semantic Buttons for Accessibility
+**Learning:** Using `div` elements with `role="button"` and `tabIndex={0}` requires manual keyboard event handling (Enter/Space) and lacks the native accessibility features of a semantic `<button>`. While visually identical, these non-semantic elements can lead to inconsistent behavior for screen readers and keyboard users.
+**Action:** Always prioritize semantic `<button type="button">` for interactive elements that don't navigate. When refactoring existing non-semantic buttons, ensure `aria-label` is added if the button is icon-only, and remove redundant keyboard listeners.
