@@ -1177,3 +1177,75 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Deep equality check for ActivityItem arrays.
+ * Used for React.memo optimization to prevent redundant re-renders
+ * during high-frequency chat updates where data is re-instantiated
+ * with identical content.
+ */
+export function areActivitiesEqual(prev: ActivityItem[], next: ActivityItem[]): boolean {
+  if (prev === next) return true
+  if (prev.length !== next.length) return false
+
+  for (let i = 0; i < prev.length; i++) {
+    const p = prev[i]
+    const n = next[i]
+
+    // Exhaustive scalar checks for performance
+    if (p.id !== n.id) return false
+    if (p.type !== n.type) return false
+    if (p.status !== n.status) return false
+    if (p.timestamp !== n.timestamp) return false
+    if (p.toolName !== n.toolName) return false
+    if (p.toolUseId !== n.toolUseId) return false
+    if (p.intent !== n.intent) return false
+    if (p.parentId !== n.parentId) return false
+    if (p.taskId !== n.taskId) return false
+    if (p.elapsedSeconds !== n.elapsedSeconds) return false
+    if (p.messageId !== n.messageId) return false
+    if (p.content !== n.content) return false
+    if (p.depth !== n.depth) return false
+    if (p.statusType !== n.statusType) return false
+    if (p.shellId !== n.shellId) return false
+    if (p.isBackground !== n.isBackground) return false
+    if (p.displayName !== n.displayName) return false
+    if (p.error !== n.error) return false
+
+    // Complex fields: use reference check + JSON stringify fallback
+    if (p.toolInput !== n.toolInput) {
+      if (JSON.stringify(p.toolInput) !== JSON.stringify(n.toolInput)) return false
+    }
+    if (p.toolDisplayMeta !== n.toolDisplayMeta) {
+      if (JSON.stringify(p.toolDisplayMeta) !== JSON.stringify(n.toolDisplayMeta)) return false
+    }
+    if (p.annotations !== n.annotations) {
+      if (JSON.stringify(p.annotations) !== JSON.stringify(n.annotations)) return false
+    }
+  }
+
+  return true
+}
+
+/**
+ * Deep equality check for ResponseContent.
+ * Used for React.memo optimization to prevent redundant re-renders.
+ */
+export function isResponseEqual(prev?: ResponseContent, next?: ResponseContent): boolean {
+  if (prev === next) return true
+  if (!prev || !next) return false
+
+  // Scalar checks
+  if (prev.text !== next.text) return false
+  if (prev.isStreaming !== next.isStreaming) return false
+  if (prev.streamStartTime !== next.streamStartTime) return false
+  if (prev.isPlan !== next.isPlan) return false
+  if (prev.messageId !== next.messageId) return false
+
+  // Complex field fallback
+  if (prev.annotations !== next.annotations) {
+    if (JSON.stringify(prev.annotations) !== JSON.stringify(next.annotations)) return false
+  }
+
+  return true
+}
