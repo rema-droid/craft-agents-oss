@@ -5427,13 +5427,11 @@ export class SessionManager implements ISessionManager {
     const command = managed.backgroundShellCommands.get(shellId)
     if (command) {
       try {
-        // Use pkill to find and kill processes matching the command
+        // Use pgrep to find and kill processes matching the command
         // The -f flag matches against the full command line
-        const { exec } = await import('child_process')
-        const { promisify } = await import('util')
-        const execAsync = promisify(exec)
+        const { spawn } = await import('child_process')
 
-        // Escape the command for use in pkill pattern
+        // Escape the command for use in pgrep pattern
         // We search for the unique command string in process args
         const escapedCommand = command.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
@@ -5442,15 +5440,24 @@ export class SessionManager implements ISessionManager {
         // Use pgrep first to find the PID, then kill it
         // This is safer than pkill -f which can match too broadly
         try {
-          const { stdout } = await execAsync(`pgrep -f "${escapedCommand}"`)
-          const pids = stdout.trim().split('\n').filter(Boolean)
+          const pgrep = spawn('pgrep', ['-f', escapedCommand])
+          let stdout = ''
+          pgrep.stdout.on('data', (data) => {
+            stdout += data.toString()
+          })
 
-          if (pids.length > 0) {
+          const exitCode = await new Promise<number | null>((resolve, reject) => {
+            pgrep.on('error', reject)
+            pgrep.on('close', resolve)
+          })
+
+          if (exitCode === 0) {
+            const pids = stdout.trim().split('\n').filter(Boolean)
             sessionLog.info(`Found ${pids.length} process(es) to kill: ${pids.join(', ')}`)
             // Kill each process
             for (const pid of pids) {
               try {
-                await execAsync(`kill -TERM ${pid}`)
+                process.kill(parseInt(pid), 'SIGTERM')
                 sessionLog.info(`Sent SIGTERM to process ${pid}`)
               } catch (killErr) {
                 // Process may have already exited
@@ -5458,11 +5465,10 @@ export class SessionManager implements ISessionManager {
               }
             }
           } else {
-            sessionLog.info(`No processes found matching command`)
+            sessionLog.info(`No matching processes found (pgrep returned ${exitCode})`)
           }
         } catch (pgrepErr) {
-          // pgrep returns exit code 1 when no processes found, which is fine
-          sessionLog.info(`No matching processes found (pgrep returned no results)`)
+          sessionLog.error(`Error running pgrep: ${pgrepErr}`)
         }
 
         // Clean up the stored command
