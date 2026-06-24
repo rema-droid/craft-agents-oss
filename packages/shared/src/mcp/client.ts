@@ -37,26 +37,47 @@ export type McpClientConfig = HttpMcpClientConfig | StdioMcpClientConfig;
  * Sensitive environment variables that should NOT be passed to MCP subprocesses.
  * These could contain API keys, tokens, or credentials that MCP servers don't need
  * and shouldn't have access to.
- * NOTE: This list is duplicated in packages/session-tools-core/src/handlers/transform-data.ts (BLOCKED_ENV_VARS).
+ *
+ * NOTE: This list is synchronized with packages/session-tools-core/src/runtime/sandbox-env.ts.
  * If you add a new entry here, update it there too.
  */
-const BLOCKED_ENV_VARS = [
-  // Craft Agent auth (set by the app itself)
+export const BLOCKED_ENV_VARS = [
+  // LLM Provider API keys
   'ANTHROPIC_API_KEY',
-  'CLAUDE_CODE_OAUTH_TOKEN',
+  'OPENAI_API_KEY',
+  'GOOGLE_API_KEY',
+  'OPENROUTER_API_KEY',
+  'GROQ_API_KEY',
+  'MISTRAL_API_KEY',
+  'XAI_API_KEY',
+  'CEREBRAS_API_KEY',
+  'HUGGINGFACE_API_KEY',
+  'DEEPSEEK_API_KEY',
+  'TOGETHER_API_KEY',
+  'PERPLEXITY_API_KEY',
+  'COHERE_API_KEY',
+  'AZURE_OPENAI_API_KEY',
 
-  // AWS credentials
+  // AWS / Bedrock credentials
   'AWS_ACCESS_KEY_ID',
   'AWS_SECRET_ACCESS_KEY',
   'AWS_SESSION_TOKEN',
+  'AWS_BEARER_TOKEN_BEDROCK',
 
-  // Common API keys/tokens
+  // OAuth & Internal tokens
+  'CLAUDE_CODE_OAUTH_TOKEN',
+  'CRAFT_SERVER_TOKEN',
+  'CRAFT_MCP_TOKEN',
   'GITHUB_TOKEN',
   'GH_TOKEN',
-  'OPENAI_API_KEY',
-  'GOOGLE_API_KEY',
   'STRIPE_SECRET_KEY',
   'NPM_TOKEN',
+
+  // OAuth Secrets (baked into build or from env)
+  'GOOGLE_OAUTH_CLIENT_SECRET',
+  'SLACK_OAUTH_CLIENT_SECRET',
+  'MICROSOFT_OAUTH_CLIENT_ID',
+  'SLACK_OAUTH_CLIENT_ID',
 ];
 
 /**
