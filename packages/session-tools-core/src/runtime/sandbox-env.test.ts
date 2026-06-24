@@ -30,6 +30,22 @@ describe('sandbox-env', () => {
     }
   });
 
+  it('strips new sensitive variables like OPENROUTER_API_KEY and CRAFT_SERVER_TOKEN', () => {
+    const base: NodeJS.ProcessEnv = {
+      OPENROUTER_API_KEY: 'sk-or-123',
+      CRAFT_SERVER_TOKEN: 'secret-token',
+      SLACK_OAUTH_CLIENT_SECRET: 'slack-secret',
+      SAFE_VAR: 'ok',
+    };
+
+    const sanitized = createSanitizedEnv(base);
+
+    expect(sanitized.SAFE_VAR).toBe('ok');
+    expect(sanitized.OPENROUTER_API_KEY).toBeUndefined();
+    expect(sanitized.CRAFT_SERVER_TOKEN).toBeUndefined();
+    expect(sanitized.SLACK_OAUTH_CLIENT_SECRET).toBeUndefined();
+  });
+
   it('sets python/uv cache and temp dirs inside data directory', () => {
     const dataDir = mkdtempSync(join(tmpdir(), 'sandbox-env-python-'));
     createdDirs.push(dataDir);
