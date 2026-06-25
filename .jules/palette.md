@@ -1,0 +1,3 @@
+## 2026-06-25 - Accessibility polish for interactive elements
+**Learning:** Found that several interactive elements (TopBarButton, BrowserControls) were suppressing focus indicators with `focus-visible:ring-0`, and some buttons were using `div` with `role="button"` instead of semantic `<button>` elements, which can hinder keyboard and screen reader accessibility.
+**Action:** Always prefer semantic `<button>` elements for interactive actions and ensure `focus-visible` states provide a clear visual indicator. Use `aria-label` for icon-only buttons to ensure they are properly announced by screen readers.
