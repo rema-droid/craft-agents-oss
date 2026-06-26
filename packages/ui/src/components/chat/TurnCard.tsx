@@ -914,26 +914,25 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           <span className={cn("truncate flex-1", onOpenDetails && isComplete && "group-hover/row:underline")}>{displayContent}</span>
           {/* Open details button */}
           {onOpenDetails && isComplete && (
-            <div
-              role="button"
-              tabIndex={0}
-              onClick={(e) => {
-                e.stopPropagation()
-                onOpenDetails()
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation()
-                  onOpenDetails()
-                }
-              }}
-              className={cn(
-                "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
-                "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              )}
-            >
-              <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-            </div>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="View Details"
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onOpenDetails()
+                  }}
+                  className={cn(
+                    "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
+                    "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
+                  )}
+                >
+                  <ArrowUpRight className={SIZE_CONFIG.iconSize} />
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="top">View Details</TooltipContent>
+            </Tooltip>
           )}
         </div>
       </div>
@@ -1165,26 +1164,25 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
         {/* No spacer needed - both MCP/API and native tools now have flex-1 on their compound spans */}
         {/* Open details button */}
         {onOpenDetails && isComplete && (
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={(e) => {
-              e.stopPropagation()
-              onOpenDetails()
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenDetails()
-              }
-            }}
-            className={cn(
-              "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
-              "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            )}
-          >
-            <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-          </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="View Details"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onOpenDetails()
+                }}
+                className={cn(
+                  "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
+                  "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
+                )}
+              >
+                <ArrowUpRight className={SIZE_CONFIG.iconSize} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top">View Details</TooltipContent>
+          </Tooltip>
         )}
       </div>
     </div>
@@ -1304,26 +1302,25 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
 
         {/* Open details button for the Task itself */}
         {onOpenActivityDetails && isComplete && (
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={(e) => {
-              e.stopPropagation()
-              onOpenActivityDetails(group.parent)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenActivityDetails(group.parent)
-              }
-            }}
-            className={cn(
-              "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
-              "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-            )}
-          >
-            <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-          </div>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="View Details"
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onOpenActivityDetails(group.parent)
+                }}
+                className={cn(
+                  "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
+                  "hover:bg-muted/80 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
+                )}
+              >
+                <ArrowUpRight className={SIZE_CONFIG.iconSize} />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top">View Details</TooltipContent>
+          </Tooltip>
         )}
       </div>
 
@@ -1432,21 +1429,25 @@ function BranchDropdown({ onBranch }: BranchDropdownProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <button
-          type="button"
-          aria-label="Branch options"
-          title="Branch"
-          className={cn(
-            "p-1 rounded-[4px] transition-colors select-none",
-            "text-muted-foreground hover:text-foreground hover:bg-foreground/5",
-            "data-[state=open]:text-foreground data-[state=open]:bg-foreground/5",
-            "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          )}
-        >
-          <GitBranch className={SIZE_CONFIG.iconSize} />
-        </button>
-      </DropdownMenuTrigger>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <DropdownMenuTrigger asChild>
+            <button
+              type="button"
+              aria-label="Branch options"
+              className={cn(
+                "p-1 rounded-[4px] transition-colors select-none",
+                "text-muted-foreground hover:text-foreground hover:bg-foreground/5",
+                "data-[state=open]:text-foreground data-[state=open]:bg-foreground/5",
+                "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              )}
+            >
+              <GitBranch className={SIZE_CONFIG.iconSize} />
+            </button>
+          </DropdownMenuTrigger>
+        </TooltipTrigger>
+        <TooltipContent side="top">Branch From This Message</TooltipContent>
+      </Tooltip>
 
       <StyledDropdownMenuContent align="end" minWidth="min-w-64" sideOffset={6}>
         <StyledDropdownMenuItem onClick={handleBranchClick} className="items-start py-2">
@@ -2411,19 +2412,25 @@ export function ResponseCard({
       <>
         <div className="bg-background shadow-minimal rounded-[8px] overflow-hidden relative group">
           {/* Fullscreen button - top right corner, visible on hover */}
-          <button
-            onClick={() => setIsFullscreen(true)}
-            className={cn(
-              "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
-              "opacity-0 group-hover:opacity-100",
-              "bg-background shadow-minimal",
-              "text-muted-foreground/50 hover:text-foreground",
-              "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
-            )}
-            title="View Fullscreen"
-          >
-            <Maximize2 className="w-3.5 h-3.5" />
-          </button>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <button
+                type="button"
+                aria-label="View Fullscreen"
+                onClick={() => setIsFullscreen(true)}
+                className={cn(
+                  "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
+                  "opacity-0 group-hover:opacity-100",
+                  "bg-background shadow-minimal",
+                  "text-muted-foreground/50 hover:text-foreground",
+                  "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
+                )}
+              >
+                <Maximize2 className="w-3.5 h-3.5" />
+              </button>
+            </TooltipTrigger>
+            <TooltipContent side="top">View Fullscreen</TooltipContent>
+          </Tooltip>
 
           {/* Plan header - only shown for plan variant */}
           {isPlan && (
