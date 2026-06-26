@@ -1,0 +1,4 @@
+## 2025-05-15 - [CRITICAL] Command Injection in SessionManager.killShell
+**Vulnerability:** The `killShell` method used `child_process.exec` to run `pgrep` and `kill` commands. While it attempted to escape the command string, it didn't account for all shell-special characters (like double quotes or subshells), allowing arbitrary command execution via a crafted shell command string.
+**Learning:** `child_process.exec` is inherently dangerous when any part of the command string is derived from external input, even with partial escaping. Native Node.js APIs and `child_process.spawn` (which avoids shell invocation) are much safer alternatives.
+**Prevention:** Always use `child_process.spawn` instead of `exec` when possible, and use native Node.js APIs (like `process.kill`) for system operations. When using `pgrep -f`, remember that the pattern is interpreted as a regex and requires explicit regex-escaping, not just shell-escaping.
