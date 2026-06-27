@@ -46,6 +46,14 @@ export function sanitizeFilename(name: string): string {
     || 'unnamed'
 }
 
+/** Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless. */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId ?? '')
+  if (ws?.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
+
 /**
  * Validates that a file path is within allowed directories to prevent path traversal attacks.
  * Allowed directories: user's home directory and /tmp
