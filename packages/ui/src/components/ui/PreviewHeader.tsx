@@ -157,6 +157,7 @@ export function PreviewHeader({
               'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
             )}
             title="Close (Esc)"
+            aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>

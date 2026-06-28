@@ -21,7 +21,7 @@ export interface CopyButtonProps {
   className?: string
 }
 
-export function CopyButton({ content, title = 'Copy', className }: CopyButtonProps) {
+export function CopyButton({ content, label, title = 'Copy', className }: CopyButtonProps) {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = useCallback(async () => {
@@ -46,6 +46,7 @@ export function CopyButton({ content, title = 'Copy', className }: CopyButtonPro
         className
       )}
       title={copied ? 'Copied!' : title}
+      aria-label={copied ? 'Copied!' : (label || title)}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
     </button>

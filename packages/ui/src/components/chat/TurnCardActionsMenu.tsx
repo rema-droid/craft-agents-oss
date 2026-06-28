@@ -39,9 +39,9 @@ export function TurnCardActionsMenu({
       align="end"
       onOpenChange={setIsOpen}
       trigger={
-        <div
-          role="button"
-          tabIndex={0}
+        <button
+          type="button"
+          aria-label="More actions"
           className={cn(
             "p-1 rounded-[6px] transition-opacity shrink-0",
             "opacity-0 group-hover:opacity-100",
@@ -58,7 +58,7 @@ export function TurnCardActionsMenu({
           }}
         >
           <MoreHorizontal className="w-3 h-3" />
-        </div>
+        </button>
       }
     >
       {onOpenMultiFileDiff && hasEditOrWriteActivities && (

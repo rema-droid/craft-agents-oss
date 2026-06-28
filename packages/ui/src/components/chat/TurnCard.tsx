@@ -2421,6 +2421,7 @@ export function ResponseCard({
               "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
             )}
             title="View Fullscreen"
+            aria-label="View Fullscreen"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
