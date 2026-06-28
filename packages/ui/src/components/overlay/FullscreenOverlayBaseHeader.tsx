@@ -226,6 +226,7 @@ export function FullscreenOverlayBaseHeader({
             'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
           title={copied ? 'Copied!' : 'Copy all'}
+          aria-label={copied ? 'Copied!' : 'Copy all'}
         >
           {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
         </button>

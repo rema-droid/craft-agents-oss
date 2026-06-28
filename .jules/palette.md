@@ -1,0 +1,3 @@
+## 2025-05-14 - Accessible Icon Buttons and Semantic Triggers
+**Learning:** Icon-only buttons that rely solely on `title` attributes are not fully accessible to screen readers. Additionally, using non-semantic elements like `div` with `role="button"` for interactive triggers is inferior to using native `<button>` elements, which provide built-in keyboard support and better accessibility out-of-the-box.
+**Action:** Always provide explicit `aria-label` attributes for icon-only buttons, even if a `title` is present. Prioritize semantic `<button>` elements over `div` with `role="button"` for all interactive triggers.
