@@ -1,0 +1,4 @@
+## 2025-05-15 - Process Termination Command Injection
+**Vulnerability:** The `killShell` method in `SessionManager.ts` used `child_process.exec` to run `pgrep -f` with a command pattern that was not properly escaped for shell execution. Although it used regex escaping, it did not escape shell metacharacters, allowing an attacker who can control the stored shell command to execute arbitrary code (e.g., by appending `; id; #`).
+**Learning:** Even with regex escaping, `child_process.exec` is dangerous for user-controlled input because it spawns a shell. `spawn` should always be preferred to pass arguments directly to the binary.
+**Prevention:** Use `child_process.spawn` instead of `exec` or `execSync` for any command that includes dynamic data. When terminating processes by PID, validate that the PID is a positive integer before using `process.kill`.
