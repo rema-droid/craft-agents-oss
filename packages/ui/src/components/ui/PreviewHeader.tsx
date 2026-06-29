@@ -156,6 +156,7 @@ export function PreviewHeader({
               'opacity-70 hover:opacity-100 transition-opacity',
               'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
             )}
+            aria-label="Close"
             title="Close (Esc)"
           >
             <X className="w-4 h-4" />
