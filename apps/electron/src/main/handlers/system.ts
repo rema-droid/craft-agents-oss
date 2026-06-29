@@ -1,11 +1,10 @@
-import { resolve } from 'path'
-import { join } from 'path'
+import { resolve, join } from 'path'
 import { homedir } from 'os'
 import { execSync } from 'child_process'
 import { RPC_CHANNELS } from '@craft-agent/shared/protocol'
 import { getGitBashPath, setGitBashPath, clearGitBashPath } from '@craft-agent/shared/config'
 import { isUsableGitBashPath, validateGitBashPath } from '@craft-agent/server-core/services'
-import { validateFilePath } from '@craft-agent/server-core/handlers'
+import { validateFilePath, assertLocalWorkspace } from '@craft-agent/server-core/handlers'
 import type { RpcServer } from '@craft-agent/server-core/transport'
 import type { HandlerDeps } from './handler-deps'
 import {
@@ -104,10 +103,13 @@ export function registerSystemCoreHandlers(server: RpcServer, deps: HandlerDeps)
   })
 
   // Get git branch for a directory (returns null if not a git repo or git unavailable)
-  server.handle(RPC_CHANNELS.git.GET_BRANCH, async (_ctx, dirPath: string) => {
+  server.handle(RPC_CHANNELS.git.GET_BRANCH, async (ctx, dirPath: string) => {
+    assertLocalWorkspace(ctx, 'Get branch')
     try {
+      const absolutePath = resolve(dirPath)
+      const safePath = await validateFilePath(absolutePath)
       const branch = execSync('git rev-parse --abbrev-ref HEAD', {
-        cwd: dirPath,
+        cwd: safePath,
         encoding: 'utf-8',
         stdio: ['pipe', 'pipe', 'pipe'],
         timeout: 5000,
@@ -235,6 +237,7 @@ export function registerSystemCoreHandlers(server: RpcServer, deps: HandlerDeps)
   })
 
   server.handle(RPC_CHANNELS.shell.OPEN_FILE, async (ctx, path: string) => {
+    assertLocalWorkspace(ctx, 'Open file')
     try {
       const absolutePath = resolve(path)
       const safePath = await validateFilePath(absolutePath)
@@ -248,6 +251,7 @@ export function registerSystemCoreHandlers(server: RpcServer, deps: HandlerDeps)
   })
 
   server.handle(RPC_CHANNELS.shell.SHOW_IN_FOLDER, async (ctx, path: string) => {
+    assertLocalWorkspace(ctx, 'Show in folder')
     try {
       const absolutePath = resolve(path)
       const safePath = await validateFilePath(absolutePath)
