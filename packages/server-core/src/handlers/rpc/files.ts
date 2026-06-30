@@ -405,7 +405,8 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
   // avoiding reading node_modules/etc. contents entirely. Uses withFileTypes
   // to get entry types without separate stat calls.
   server.handle(RPC_CHANNELS.fs.SEARCH, async (_ctx, basePath: string, query: string) => {
-    deps.platform.logger.info('[FS_SEARCH] called:', basePath, query)
+    const safeBasePath = await validateFilePath(basePath)
+    deps.platform.logger.info('[FS_SEARCH] called:', safeBasePath, query)
     const MAX_RESULTS = 50
 
     // Directories to never recurse into
@@ -428,7 +429,7 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
 
         const dirResults = await Promise.all(
           queue.map(async (relDir) => {
-            const absDir = relDir ? join(basePath, relDir) : basePath
+            const absDir = relDir ? join(safeBasePath, relDir) : safeBasePath
             try {
               return { relDir, entries: await readdir(absDir, { withFileTypes: true }) }
             } catch {
@@ -462,7 +463,7 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
             if (lowerName.includes(lowerQuery) || lowerRelative.includes(lowerQuery)) {
               results.push({
                 name,
-                path: join(basePath, relativePath),
+                path: join(safeBasePath, relativePath),
                 type: isDir ? 'directory' : 'file',
                 relativePath,
               })
@@ -504,12 +505,15 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
     // Normalize (collapses .. segments, trailing slashes, etc.)
     const resolved = resolve(dirPath)
 
+    // Validate path to prevent directory traversal and access to sensitive folders
+    const safePath = await validateFilePath(resolved)
+
     // Read entries, filter to directories
-    const raw = await readdir(resolved, { withFileTypes: true })
+    const raw = await readdir(safePath, { withFileTypes: true })
 
     const entries: Array<{ name: string; path: string; isSymlink: boolean }> = []
     for (const entry of raw) {
-      const fullPath = join(resolved, entry.name)
+      const fullPath = join(safePath, entry.name)
       const isSymlink = entry.isSymbolicLink()
 
       if (entry.isDirectory()) {
@@ -534,11 +538,11 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
     if (truncated) entries.length = 500
 
     // Compute parent path
-    const parentPath = resolved === parsePath(resolved).root ? null : dirname(resolved)
+    const parentPath = safePath === parsePath(safePath).root ? null : dirname(safePath)
 
     // Compute breadcrumbs server-side
     const breadcrumbs: Array<{ name: string; path: string }> = []
-    let current = resolved
+    let current = safePath
     while (true) {
       const parsed = parsePath(current)
       const name = parsed.base || parsed.root
@@ -548,7 +552,7 @@ export function registerFilesHandlers(server: RpcServer, deps: HandlerDeps): voi
     }
 
     return {
-      currentPath: resolved,
+      currentPath: safePath,
       parentPath,
       breadcrumbs,
       platform: process.platform as DirectoryListingResult['platform'],
