@@ -16,6 +16,14 @@ export function getWorkspaceOrThrow(workspaceId: string): Workspace {
   return workspace
 }
 
+/** Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless. */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId ?? '')
+  if (ws?.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
+
 export function buildBackendHostRuntimeContext(platform: PlatformServices) {
   return {
     appRootPath: platform.appRootPath,
@@ -92,15 +100,27 @@ export async function validateFilePath(filePath: string): Promise<string> {
 
   // Block sensitive files even within home directory
   const sensitivePatterns = [
+    // Credentials and SSH
     /\.ssh\//,
     /\.gnupg\//,
-    /\.aws\/credentials/,
-    /\.env$/,
-    /\.env\./,
+    /\.aws\//,
+    /\.netrc$/,
+    /\.npmrc$/,
+    /\.git-credentials$/,
     /credentials\.json$/,
     /secrets?\./i,
     /\.pem$/,
     /\.key$/,
+
+    // Shell history
+    /\.bash_history$/,
+    /\.zsh_history$/,
+    /\.node_repl_history$/,
+
+    // Environment and Config
+    /\.env$/,
+    /\.env\./,
+    /docker\/config\.json$/,
   ]
 
   if (sensitivePatterns.some(pattern => pattern.test(realFilePath))) {
