@@ -914,18 +914,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           <span className={cn("truncate flex-1", onOpenDetails && isComplete && "group-hover/row:underline")}>{displayContent}</span>
           {/* Open details button */}
           {onOpenDetails && isComplete && (
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              type="button"
+              aria-label="View Details"
               onClick={(e) => {
                 e.stopPropagation()
                 onOpenDetails()
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.stopPropagation()
-                  onOpenDetails()
-                }
               }}
               className={cn(
                 "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
@@ -933,7 +927,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
               )}
             >
               <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-            </div>
+            </button>
           )}
         </div>
       </div>
@@ -1165,18 +1159,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
         {/* No spacer needed - both MCP/API and native tools now have flex-1 on their compound spans */}
         {/* Open details button */}
         {onOpenDetails && isComplete && (
-          <div
-            role="button"
-            tabIndex={0}
+          <button
+            type="button"
+            aria-label="View Details"
             onClick={(e) => {
               e.stopPropagation()
               onOpenDetails()
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenDetails()
-              }
             }}
             className={cn(
               "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
@@ -1184,7 +1172,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             )}
           >
             <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-          </div>
+          </button>
         )}
       </div>
     </div>
@@ -1304,18 +1292,12 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
 
         {/* Open details button for the Task itself */}
         {onOpenActivityDetails && isComplete && (
-          <div
-            role="button"
-            tabIndex={0}
+          <button
+            type="button"
+            aria-label="View Details"
             onClick={(e) => {
               e.stopPropagation()
               onOpenActivityDetails(group.parent)
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.stopPropagation()
-                onOpenActivityDetails(group.parent)
-              }
             }}
             className={cn(
               "p-0.5 rounded-[3px] opacity-0 group-hover/row:opacity-100 transition-opacity shrink-0",
@@ -1323,7 +1305,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
             )}
           >
             <ArrowUpRight className={SIZE_CONFIG.iconSize} />
-          </div>
+          </button>
         )}
       </div>
 
@@ -1469,7 +1451,7 @@ function clearAnnotationMarks(root: HTMLElement): void {
   annotatedInlineCodeNodes.forEach((codeNode) => {
     codeNode.removeAttribute('data-ca-annotation-inline-code')
     codeNode.style.backgroundColor = ''
-    codeNode.style.boxShadow = ''
+    codeNode.style.removeProperty('box-shadow')
   })
 
   const marks = root.querySelectorAll('span[data-ca-annotation-id]')
@@ -2412,7 +2394,9 @@ export function ResponseCard({
         <div className="bg-background shadow-minimal rounded-[8px] overflow-hidden relative group">
           {/* Fullscreen button - top right corner, visible on hover */}
           <button
+            type="button"
             onClick={() => setIsFullscreen(true)}
+            aria-label="View Fullscreen"
             className={cn(
               "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
               "opacity-0 group-hover:opacity-100",
