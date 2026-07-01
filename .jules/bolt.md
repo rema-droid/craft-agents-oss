@@ -1,0 +1,3 @@
+## 2025-05-14 - [React Memoization for Chat Components]
+**Learning:** Manual deep equality checks in React.memo are verbose and high-maintenance, but necessary for complex objects like ActivityItem where simple reference checks fail due to data fetching/buffering cycles. Using JSON.stringify for small nested objects (toolInput, annotations) is a pragmatic way to handle deep equality in this codebase's architecture.
+**Action:** Always implement comprehensive unit tests when adding custom React.memo comparators to prevent stale-state bugs. Ensure that any changes to data structures are reflected in equality utilities.
