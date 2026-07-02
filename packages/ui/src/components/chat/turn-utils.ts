@@ -1177,3 +1177,83 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Helpers for Memoization
+// ============================================================================
+
+/**
+ * Deep equality check for ActivityItem to prevent unnecessary re-renders.
+ * Throttles re-renders during streaming by ensuring stable identity when data hasn't changed.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Scalar checks
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.content !== b.content ||
+    a.intent !== b.intent ||
+    a.messageId !== b.messageId ||
+    a.displayName !== b.displayName ||
+    a.timestamp !== b.timestamp ||
+    a.error !== b.error ||
+    a.parentId !== b.parentId ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.taskId !== b.taskId ||
+    a.shellId !== b.shellId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.isBackground !== b.isBackground
+  ) {
+    return false
+  }
+
+  // Complex object checks - use reference equality and fallback to JSON stringify
+  // This is a pragmatic trade-off for React.memo performance in this codebase.
+  if (a.toolInput !== b.toolInput && JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) {
+    return false
+  }
+
+  if (a.annotations !== b.annotations && JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) {
+    return false
+  }
+
+  if (a.toolDisplayMeta !== b.toolDisplayMeta && JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) {
+    return false
+  }
+
+  return true
+}
+
+/**
+ * Compare two arrays of activities for equality.
+ */
+export function areActivitiesEqual(a: ActivityItem[], b: ActivityItem[]): boolean {
+  if (a === b) return true
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i]!, b[i]!)) return false
+  }
+
+  return true
+}
+
+/**
+ * Deep equality check for ActivityGroup.
+ */
+export function isActivityGroupEqual(a: ActivityGroup, b: ActivityGroup): boolean {
+  if (a === b) return true
+
+  return (
+    a.type === b.type &&
+    isActivityEqual(a.parent, b.parent) &&
+    areActivitiesEqual(a.children, b.children) &&
+    JSON.stringify(a.taskOutputData) === JSON.stringify(b.taskOutputData)
+  )
+}

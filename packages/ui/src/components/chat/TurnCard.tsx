@@ -35,7 +35,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, isActivityEqual, isActivityGroupEqual, type ActivityGroup, type AssistantTurn } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -885,7 +885,7 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -1189,7 +1189,14 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    isActivityEqual(prev.activity, next.activity) &&
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1222,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1364,7 +1371,15 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    isActivityGroupEqual(prev.group, next.group) &&
+    prev.expandedGroups === next.expandedGroups &&
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component

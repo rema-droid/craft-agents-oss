@@ -1,0 +1,3 @@
+## 2025-05-14 - Memoize activity rows in TurnCard
+**Learning:** During message streaming, the `AssistantTurn` data updates frequently, causing the entire `TurnCard` and all its children (dozens of `ActivityRow` and `ActivityGroupRow` components) to re-render on every delta. Since most activities are already completed and their data is stable, this is highly inefficient.
+**Action:** Use `React.memo` with custom deep equality comparators for `ActivityRow` and `ActivityGroupRow`. This ensures that only the currently active activity (if any) and the response card re-render, significantly reducing the total work done by React during streaming.
