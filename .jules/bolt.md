@@ -1,0 +1,3 @@
+## 2025-05-15 - Deep Equality Memoization for Chat Activities
+**Learning:** Manual deep equality checks in React.memo are necessary for complex objects like `ActivityItem` where reference checks fail during streaming updates. The parent `SessionViewer` recreates turn and activity objects on every message delta, which is standard for this codebase's architecture but expensive for UI rendering.
+**Action:** Use exhaustive scalar checks and `JSON.stringify` for small nested objects (e.g., `toolInput`, `annotations`) as a pragmatic way to handle deep equality and prevent hundreds of redundant re-renders.

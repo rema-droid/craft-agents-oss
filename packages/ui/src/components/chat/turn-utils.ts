@@ -1177,3 +1177,117 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Checks for Memoization
+// ============================================================================
+
+/**
+ * Performs a deep equality check on two ActivityItem objects.
+ * Used for React.memo optimization to prevent unnecessary re-renders
+ * during streaming when turn objects are recreated.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+
+  // Scalar property checks (fastest)
+  if (
+    a.id !== b.id ||
+    a.type !== b.type ||
+    a.status !== b.status ||
+    a.timestamp !== b.timestamp ||
+    a.toolName !== b.toolName ||
+    a.toolUseId !== b.toolUseId ||
+    a.intent !== b.intent ||
+    a.parentId !== b.parentId ||
+    a.taskId !== b.taskId ||
+    a.elapsedSeconds !== b.elapsedSeconds ||
+    a.messageId !== b.messageId ||
+    a.content !== b.content ||
+    a.depth !== b.depth ||
+    a.statusType !== b.statusType ||
+    a.shellId !== b.shellId ||
+    a.isBackground !== b.isBackground ||
+    a.displayName !== b.displayName ||
+    a.error !== b.error
+  ) {
+    return false
+  }
+
+  // Complex field checks - use JSON.stringify for stable deep comparison
+  // toolInput, annotations, toolDisplayMeta
+  if (a.toolInput !== b.toolInput && JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) {
+    return false
+  }
+
+  if (a.annotations !== b.annotations && JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) {
+    return false
+  }
+
+  if (a.toolDisplayMeta !== b.toolDisplayMeta && JSON.stringify(a.toolDisplayMeta) !== JSON.stringify(b.toolDisplayMeta)) {
+    return false
+  }
+
+  return true
+}
+
+/**
+ * Performs deep equality check on an array of activities.
+ */
+export function areActivitiesEqual(a: ActivityItem[], b: ActivityItem[]): boolean {
+  if (a === b) return true
+  if (a.length !== b.length) return false
+
+  for (let i = 0; i < a.length; i++) {
+    if (!isActivityEqual(a[i]!, b[i]!)) return false
+  }
+
+  return true
+}
+
+/**
+ * Performs deep equality check on an ActivityGroup.
+ */
+export function isActivityGroupEqual(a: ActivityGroup, b: ActivityGroup): boolean {
+  if (a === b) return true
+
+  if (a.type !== b.type) return false
+
+  // Parent identity (deep)
+  if (!isActivityEqual(a.parent, b.parent)) return false
+
+  // Children identity (deep)
+  if (!areActivitiesEqual(a.children, b.children)) return false
+
+  // Task output data
+  if (a.taskOutputData !== b.taskOutputData && JSON.stringify(a.taskOutputData) !== JSON.stringify(b.taskOutputData)) {
+    return false
+  }
+
+  return true
+}
+
+/**
+ * Performs deep equality check on ResponseContent.
+ */
+export function isResponseEqual(a: ResponseContent | undefined, b: ResponseContent | undefined): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  if (
+    a.text !== b.text ||
+    a.isStreaming !== b.isStreaming ||
+    a.streamStartTime !== b.streamStartTime ||
+    a.isPlan !== b.isPlan ||
+    a.messageId !== b.messageId
+  ) {
+    return false
+  }
+
+  // Deep comparison for annotations
+  if (a.annotations !== b.annotations && JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) {
+    return false
+  }
+
+  return true
+}

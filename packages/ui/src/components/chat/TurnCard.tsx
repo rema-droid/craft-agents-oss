@@ -35,7 +35,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn, isActivityEqual, isActivityGroupEqual, areActivitiesEqual, isResponseEqual } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -857,7 +857,7 @@ export function ActivityStatusIcon({
 interface ActivityRowProps {
   activity: ActivityItem
   /** Callback to open activity details in Monaco */
-  onOpenDetails?: () => void
+  onOpenDetails?: (activity: ActivityItem) => void
   /** Whether this is the last child at its depth level (for └ corner in tree view) */
   isLastChild?: boolean
   /** Session folder path for stripping from file paths in tool display */
@@ -885,7 +885,7 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -902,7 +902,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             "group/row flex items-center gap-2 py-0.5 text-foreground/75 flex-1 min-w-0",
             SIZE_CONFIG.fontSize
           )}
-          onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+          onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
         >
           {isThinking ? (
             <div className={cn(SIZE_CONFIG.iconSize, "flex items-center justify-center shrink-0")}>
@@ -919,12 +919,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
               tabIndex={0}
               onClick={(e) => {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
                   e.stopPropagation()
-                  onOpenDetails()
+                  onOpenDetails(activity)
                 }
               }}
               className={cn(
@@ -1016,7 +1016,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           "group/row flex items-center gap-2 py-0.5 text-muted-foreground flex-1 min-w-0",
           SIZE_CONFIG.fontSize
         )}
-        onClick={onOpenDetails && isComplete ? onOpenDetails : undefined}
+        onClick={onOpenDetails && isComplete ? () => onOpenDetails(activity) : undefined}
       >
         <ActivityStatusIcon status={activity.status} toolName={activity.toolName} customIcon={toolDisplay.icon} />
         {/* MCP/API tools: Source name (shrink-0) then error badge (if any) then compound label (flex-1) */}
@@ -1170,12 +1170,12 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             tabIndex={0}
             onClick={(e) => {
               e.stopPropagation()
-              onOpenDetails()
+              onOpenDetails(activity)
             }}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.stopPropagation()
-                onOpenDetails()
+                onOpenDetails(activity)
               }
             }}
             className={cn(
@@ -1189,7 +1189,15 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode &&
+    prev.onOpenDetails === next.onOpenDetails &&
+    isActivityEqual(prev.activity, next.activity)
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1223,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1351,7 +1359,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
                 >
                   <ActivityRow
                     activity={child}
-                    onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(child) : undefined}
+                    onOpenDetails={onOpenActivityDetails}
                     isLastChild={idx === group.children.length - 1}
                     sessionFolderPath={sessionFolderPath}
                     displayMode={displayMode}
@@ -1364,7 +1372,17 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.expandedGroups === next.expandedGroups &&
+    prev.onExpandedGroupsChange === next.onExpandedGroupsChange &&
+    prev.onOpenActivityDetails === next.onOpenActivityDetails &&
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode &&
+    isActivityGroupEqual(prev.group, next.group)
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -1469,7 +1487,7 @@ function clearAnnotationMarks(root: HTMLElement): void {
   annotatedInlineCodeNodes.forEach((codeNode) => {
     codeNode.removeAttribute('data-ca-annotation-inline-code')
     codeNode.style.backgroundColor = ''
-    codeNode.style.boxShadow = ''
+    codeNode.style.removeProperty('box-shadow')
   })
 
   const marks = root.querySelectorAll('span[data-ca-annotation-id]')
@@ -3000,7 +3018,7 @@ export const TurnCard = React.memo(function TurnCard({
                         >
                           <ActivityRow
                             activity={item}
-                            onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(item) : undefined}
+                          onOpenDetails={onOpenActivityDetails}
                             sessionFolderPath={sessionFolderPath}
                             displayMode={displayMode}
                           />
@@ -3023,7 +3041,7 @@ export const TurnCard = React.memo(function TurnCard({
                       >
                         <ActivityRow
                           activity={activity}
-                          onOpenDetails={onOpenActivityDetails ? () => onOpenActivityDetails(activity) : undefined}
+                          onOpenDetails={onOpenActivityDetails}
                           isLastChild={lastChildSet.has(activity.id)}
                           sessionFolderPath={sessionFolderPath}
                           displayMode={displayMode}
@@ -3182,6 +3200,9 @@ export const TurnCard = React.memo(function TurnCard({
 
   // Re-render if expansion state changed
   if (prev.isExpanded !== next.isExpanded) return false
+
+  // Re-render if expandedActivityGroups changed.
+  // Note: SessionViewer recreates this Set on any change, so reference check is correct.
   if (prev.expandedActivityGroups !== next.expandedActivityGroups) return false
 
   // Re-render if isLastResponse changed (for Accept Plan button visibility)
@@ -3193,20 +3214,20 @@ export const TurnCard = React.memo(function TurnCard({
   // Re-render if annotation interaction mode changed (interactive vs tooltip-only)
   if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
 
-  // Re-render if activities changed (important for playground/testing scenarios)
-  if (prev.activities !== next.activities) return false
-
-  // Re-render when response object changes (e.g., annotation updates)
-  if (prev.response !== next.response) return false
-
   // Re-render when external annotation-open requests change
   if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false
 
   // Re-render when active follow-up annotation state changes (plan CTA label)
   if (prev.hasActiveFollowUpAnnotations !== next.hasActiveFollowUpAnnotations) return false
 
-  // For complete, non-streaming turns: skip re-render only when both
-  // session and turn identities match. Prevents stale local UI state from
-  // leaking across session switches that may reuse turn IDs/components.
-  return prev.sessionId === next.sessionId && prev.turnId === next.turnId
+  // Static identity check - skip deep comparison if metadata matches
+  if (prev.sessionId !== next.sessionId || prev.turnId !== next.turnId) return false
+
+  // Re-render if activities changed (deep check for streaming/recreated objects)
+  if (!areActivitiesEqual(prev.activities, next.activities)) return false
+
+  // Re-render when response content changes (deep check)
+  if (!isResponseEqual(prev.response, next.response)) return false
+
+  return true
 })
