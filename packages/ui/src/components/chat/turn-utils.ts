@@ -1177,3 +1177,65 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Check if two ActivityItems are equal.
+ * Performs exhaustive scalar check and JSON.stringify for complex fields.
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+  return (
+    a.id === b.id &&
+    a.type === b.type &&
+    a.status === b.status &&
+    a.timestamp === b.timestamp &&
+    a.toolName === b.toolName &&
+    a.toolUseId === b.toolUseId &&
+    a.intent === b.intent &&
+    a.messageId === b.messageId &&
+    a.parentId === b.parentId &&
+    a.depth === b.depth &&
+    a.statusType === b.statusType &&
+    a.taskId === b.taskId &&
+    a.shellId === b.shellId &&
+    a.elapsedSeconds === b.elapsedSeconds &&
+    a.isBackground === b.isBackground &&
+    a.displayName === b.displayName &&
+    a.error === b.error &&
+    a.content === b.content &&
+    JSON.stringify(a.toolInput) === JSON.stringify(b.toolInput) &&
+    JSON.stringify(a.annotations) === JSON.stringify(b.annotations) &&
+    JSON.stringify(a.toolDisplayMeta) === JSON.stringify(b.toolDisplayMeta)
+  )
+}
+
+/**
+ * Check if two ActivityGroups are equal.
+ */
+export function isActivityGroupEqual(a: ActivityGroup, b: ActivityGroup): boolean {
+  if (a === b) return true
+  if (a.children.length !== b.children.length) return false
+
+  return (
+    isActivityEqual(a.parent, b.parent) &&
+    a.children.every((child, i) => isActivityEqual(child, b.children[i])) &&
+    JSON.stringify(a.taskOutputData) === JSON.stringify(b.taskOutputData)
+  )
+}
+
+/**
+ * Check if two ResponseContents are equal.
+ */
+export function areResponseContentsEqual(a?: ResponseContent, b?: ResponseContent): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+
+  return (
+    a.text === b.text &&
+    a.isStreaming === b.isStreaming &&
+    a.streamStartTime === b.streamStartTime &&
+    a.isPlan === b.isPlan &&
+    a.messageId === b.messageId &&
+    JSON.stringify(a.annotations) === JSON.stringify(b.annotations)
+  )
+}
