@@ -176,10 +176,17 @@ function InlineFileBadge({
   const badgeContent = (
     <span
       role={isClickable ? 'button' : undefined}
+      tabIndex={isClickable ? 0 : undefined}
       onClick={() => isClickable && onFileClick!(badge.filePath!)}
+      onKeyDown={(e) => {
+        if (isClickable && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault()
+          onFileClick!(badge.filePath!)
+        }
+      }}
       className={cn(
         "inline-flex items-center gap-1 h-[22px] px-1.5 mx-0.5 rounded-[5px] bg-background shadow-minimal text-[12px] align-middle",
-        isClickable && "hover:bg-foreground/5 transition-colors cursor-pointer"
+        isClickable && "hover:bg-foreground/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       )}
       style={{ verticalAlign: 'middle', transform: 'translateY(-1px)' }}
     >
