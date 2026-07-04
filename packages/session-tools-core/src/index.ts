@@ -129,6 +129,13 @@ export type {
 
 export { createNodeFileSystem } from './context.ts';
 
+// Runtime/Env
+export {
+  BLOCKED_ENV_VARS,
+  createSanitizedEnv,
+  createScriptRuntimeEnv,
+} from './runtime/sandbox-env.ts';
+
 // Handlers
 export {
   // SubmitPlan

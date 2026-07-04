@@ -7,6 +7,7 @@
 
 import { query, type McpServerStatus } from '@anthropic-ai/claude-agent-sdk';
 import { spawn, type ChildProcess } from 'child_process';
+import { createSanitizedEnv } from '@craft-agent/session-tools-core';
 import { getDefaultOptions } from '../agent/options.ts';
 import { CraftMcpClient } from './client.js';
 import { debug } from '../utils/debug.ts';
@@ -418,10 +419,13 @@ export async function validateStdioMcpConnection(
       }, timeout);
     });
 
+    // Filter out sensitive env vars before spawning or initializing transport
+    const processEnv = createSanitizedEnv();
+
     // Spawn the process
     const spawnPromise = (async () => {
       childProcess = spawn(command, args, {
-        env: { ...process.env, ...env },
+        env: { ...processEnv, ...env },
         stdio: ['pipe', 'pipe', 'pipe'],
       });
 
@@ -452,17 +456,10 @@ export async function validateStdioMcpConnection(
       }
 
       // Create stdio transport
-      // Filter out undefined values from process.env
-      const processEnv: Record<string, string> = {};
-      for (const [key, value] of Object.entries(process.env)) {
-        if (value !== undefined) {
-          processEnv[key] = value;
-        }
-      }
       const transport = new StdioClientTransport({
         command,
         args,
-        env: { ...processEnv, ...env },
+        env: { ...processEnv, ...env } as Record<string, string>,
       });
 
       // Create MCP client
