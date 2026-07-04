@@ -1,0 +1,3 @@
+## 2025-05-14 - [Memoizing activity rows and responses]
+**Learning:** Performance in streaming chat interfaces is often bottlenecked by redundant re-renders of complex component trees. When the parent component (like TurnCard) re-renders frequently due to streaming updates, memoizing child components (ActivityRow, ResponseCard) with custom deep equality checks can significantly reduce the CPU load.
+**Action:** Always use React.memo with custom comparators for components that render complex, frequently updated data like chat activities or markdown responses. Ensure callback props are stable to make memoization effective.
