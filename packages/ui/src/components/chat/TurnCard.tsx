@@ -917,6 +917,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
             <div
               role="button"
               tabIndex={0}
+              aria-label="View details"
               onClick={(e) => {
                 e.stopPropagation()
                 onOpenDetails()
@@ -1168,6 +1169,7 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
           <div
             role="button"
             tabIndex={0}
+            aria-label="View details"
             onClick={(e) => {
               e.stopPropagation()
               onOpenDetails()
@@ -1307,6 +1309,7 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
           <div
             role="button"
             tabIndex={0}
+            aria-label="View details"
             onClick={(e) => {
               e.stopPropagation()
               onOpenActivityDetails(group.parent)
@@ -2420,6 +2423,7 @@ export function ResponseCard({
               "text-muted-foreground/50 hover:text-foreground",
               "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100"
             )}
+            aria-label="View Fullscreen"
             title="View Fullscreen"
           >
             <Maximize2 className="w-3.5 h-3.5" />
