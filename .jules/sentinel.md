@@ -1,0 +1,4 @@
+## 2025-05-14 - Incomplete Path Validation in RPC Handlers
+**Vulnerability:** Multiple RPC handlers (`git.GET_BRANCH`, `fs.SEARCH`, `fs.LIST_DIRECTORY`) were executing filesystem operations without robust path validation, potentially allowing path traversal or access to sensitive files (e.g., `.env`, `.ssh/`).
+**Learning:** Security patterns like `validateFilePath` must be consistently applied across all handlers that accept file paths as input. Some handlers were using manual, less robust checks or no checks at all.
+**Prevention:** Always use the established `validateFilePath` and `assertLocalWorkspace` dual-guard pattern for any RPC handler performing system or filesystem actions. Ensure validation is performed OUTSIDE of try/catch blocks that return null/default values to prevent suppressing security errors.
