@@ -136,7 +136,9 @@ export function ZoomControls({
             'p-1.5 rounded-l-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
+          aria-label="Zoom out"
           title="Zoom out (⌘−)"
         >
           <Minus className="w-3.5 h-3.5" />
@@ -157,7 +159,9 @@ export function ZoomControls({
             'p-1.5 rounded-r-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
+          aria-label="Zoom in"
           title="Zoom in (⌘+)"
         >
           <Plus className="w-3.5 h-3.5" />
@@ -168,6 +172,7 @@ export function ZoomControls({
         onClick={onReset}
         disabled={resetDisabled}
         className={resetBtnClass}
+        aria-label="Reset zoom"
         title="Reset zoom (⌘0)"
       >
         <RotateCcw className="w-3.5 h-3.5" />
