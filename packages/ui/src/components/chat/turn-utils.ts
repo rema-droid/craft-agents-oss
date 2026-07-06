@@ -1177,3 +1177,83 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Deep equality check for ActivityItem
+ */
+export function isActivityEqual(a: ActivityItem, b: ActivityItem): boolean {
+  if (a === b) return true
+  if (a.id !== b.id) return false
+  if (a.status !== b.status) return false
+  if (a.type !== b.type) return false
+  if (a.toolName !== b.toolName) return false
+  if (a.toolUseId !== b.toolUseId) return false
+  if (a.content !== b.content) return false
+  if (a.intent !== b.intent) return false
+  if (a.error !== b.error) return false
+  if (a.depth !== b.depth) return false
+  if (a.parentId !== b.parentId) return false
+  if (a.displayName !== b.displayName) return false
+  if (a.elapsedSeconds !== b.elapsedSeconds) return false
+  if (a.isBackground !== b.isBackground) return false
+
+  // For toolInput, we do a shallow check for common fields
+  if (JSON.stringify(a.toolInput) !== JSON.stringify(b.toolInput)) return false
+
+  // For annotations, we do a shallow check
+  if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+
+  return true
+}
+
+/**
+ * Deep equality check for ActivityGroup
+ */
+export function isActivityGroupEqual(a: ActivityGroup, b: ActivityGroup): boolean {
+  if (a === b) return true
+  if (!isActivityEqual(a.parent, b.parent)) return false
+  if (a.children.length !== b.children.length) return false
+  for (let i = 0; i < a.children.length; i++) {
+    if (!isActivityEqual(a.children[i], b.children[i])) return false
+  }
+  if (JSON.stringify(a.taskOutputData) !== JSON.stringify(b.taskOutputData)) return false
+  return true
+}
+
+/**
+ * Deep equality check for ActivityItem | ActivityGroup
+ */
+export function areActivitiesEqual(
+  a: (ActivityItem | ActivityGroup)[],
+  b: (ActivityItem | ActivityGroup)[]
+): boolean {
+  if (a === b) return true
+  if (a.length !== b.length) return false
+  for (let i = 0; i < a.length; i++) {
+    const itemA = a[i]
+    const itemB = b[i]
+    if (isActivityGroup(itemA) && isActivityGroup(itemB)) {
+      if (!isActivityGroupEqual(itemA, itemB)) return false
+    } else if (!isActivityGroup(itemA) && !isActivityGroup(itemB)) {
+      if (!isActivityEqual(itemA, itemB)) return false
+    } else {
+      return false
+    }
+  }
+  return true
+}
+
+/**
+ * Deep equality check for ResponseContent
+ */
+export function areResponseContentsEqual(a?: ResponseContent, b?: ResponseContent): boolean {
+  if (a === b) return true
+  if (!a || !b) return false
+  if (a.text !== b.text) return false
+  if (a.isStreaming !== b.isStreaming) return false
+  if (a.streamStartTime !== b.streamStartTime) return false
+  if (a.isPlan !== b.isPlan) return false
+  if (a.messageId !== b.messageId) return false
+  if (JSON.stringify(a.annotations) !== JSON.stringify(b.annotations)) return false
+  return true
+}
