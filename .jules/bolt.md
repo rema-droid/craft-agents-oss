@@ -1,0 +1,3 @@
+## 2025-05-22 - Optimize TurnCard re-renders and activity diffing
+**Learning:** Completed turns in the chat interface were re-rendering unnecessarily during streaming of new messages because their object references (activities, response) were changing even when their content was logically identical. Deep comparison of annotations and tool inputs is essential for stable memoization in this architecture.
+**Action:** Use the newly implemented `areActivityArraysEqual` and `areResponseContentsEqual` in `React.memo` comparators for chat components to ensure stable rendering. Leverage block-level markdown memoization via the improved `MemoizedMarkdown` to prevent expensive re-parsing of the entire message on every token.

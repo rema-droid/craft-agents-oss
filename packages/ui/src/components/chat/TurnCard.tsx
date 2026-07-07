@@ -22,7 +22,7 @@ import {
   GitBranch,
 } from 'lucide-react'
 import { cn } from '../../lib/utils'
-import { Markdown } from '../markdown'
+import { Markdown, MemoizedMarkdown } from '../markdown'
 import { Spinner } from '../ui/LoadingIndicator'
 import { type IslandTransitionConfig } from '../ui'
 import { AnnotationIslandMenu } from '../annotations/AnnotationIslandMenu'
@@ -35,7 +35,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, areResponseContentsEqual, areActivitiesEqual, areActivityArraysEqual, areTodoArraysEqual, type ActivityGroup, type AssistantTurn } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -885,7 +885,7 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
 }
 
 /** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -1189,7 +1189,15 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode &&
+    areActivitiesEqual(prev.activity, next.activity)
+    // onOpenDetails is usually a stable reference from handleOpenActivityDetails
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1215,7 +1223,7 @@ interface ActivityGroupRowProps {
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1364,7 +1372,17 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode &&
+    prev.expandedGroups === next.expandedGroups &&
+    areActivitiesEqual(prev.group.parent, next.group.parent) &&
+    areActivityArraysEqual(prev.group.children, next.group.children) &&
+    JSON.stringify(prev.group.taskOutputData) === JSON.stringify(next.group.taskOutputData)
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -1633,7 +1651,7 @@ function applyTextHighlightRange(
  * on every character. Content updates every 300ms during streaming, avoiding
  * expensive markdown parsing on every delta.
  */
-export function ResponseCard({
+export const ResponseCard = React.memo(function ResponseCard({
   text,
   isStreaming,
   streamStartTime,
@@ -2454,13 +2472,14 @@ export function ResponseCard({
             }}
           >
             <div ref={contentLayerRef} className="relative">
-              <Markdown
+            <MemoizedMarkdown
+              id={messageId}
                 mode="minimal"
                 onUrlClick={onOpenUrl}
                 onFileClick={onOpenFile}
               >
                 {text}
-              </Markdown>
+            </MemoizedMarkdown>
               {annotationOverlayLayer}
             </div>
           </div>
@@ -2578,13 +2597,14 @@ export function ResponseCard({
           }}
         >
           <div ref={contentLayerRef} className="relative">
-            <Markdown
+            <MemoizedMarkdown
+              id={messageId}
               mode="minimal"
               onUrlClick={onOpenUrl}
               onFileClick={onOpenFile}
             >
               {displayedText}
-            </Markdown>
+            </MemoizedMarkdown>
             {annotationOverlayLayer}
           </div>
         </div>
@@ -2602,7 +2622,22 @@ export function ResponseCard({
       {selectionMenu}
     </>
   )
-}
+}, (prev, next) => {
+  // Complex equality check for ResponseCard
+  if (prev.isStreaming !== next.isStreaming) return false
+  if (prev.text !== next.text) return false
+  if (prev.variant !== next.variant) return false
+  if (prev.sessionId !== next.sessionId) return false
+  if (prev.messageId !== next.messageId) return false
+  if (prev.isLastResponse !== next.isLastResponse) return false
+  if (prev.showAcceptPlan !== next.showAcceptPlan) return false
+  if (prev.compactMode !== next.compactMode) return false
+  if (prev.hasActiveFollowUpAnnotations !== next.hasActiveFollowUpAnnotations) return false
+  if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
+  if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false
+
+  return JSON.stringify(prev.annotations) === JSON.stringify(next.annotations)
+})
 
 // ============================================================================
 // TodoList Component (for TodoWrite tool visualization)
@@ -3193,11 +3228,10 @@ export const TurnCard = React.memo(function TurnCard({
   // Re-render if annotation interaction mode changed (interactive vs tooltip-only)
   if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
 
-  // Re-render if activities changed (important for playground/testing scenarios)
-  if (prev.activities !== next.activities) return false
-
-  // Re-render when response object changes (e.g., annotation updates)
-  if (prev.response !== next.response) return false
+  // Deep re-render checks for activities and response
+  if (!areActivityArraysEqual(prev.activities, next.activities)) return false
+  if (!areResponseContentsEqual(prev.response, next.response)) return false
+  if (!areTodoArraysEqual(prev.todos, next.todos)) return false
 
   // Re-render when external annotation-open requests change
   if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false

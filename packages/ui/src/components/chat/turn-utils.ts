@@ -1177,3 +1177,86 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+// ============================================================================
+// Equality Utilities for Memoization
+// ============================================================================
+
+/**
+ * Deep equality check for ResponseContent objects.
+ * Compares text, streaming state, and annotations.
+ */
+export function areResponseContentsEqual(prev?: ResponseContent, next?: ResponseContent): boolean {
+  if (prev === next) return true
+  if (!prev || !next) return false
+
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.streamStartTime === next.streamStartTime &&
+    prev.isPlan === next.isPlan &&
+    prev.messageId === next.messageId &&
+    JSON.stringify(prev.annotations) === JSON.stringify(next.annotations)
+  )
+}
+
+/**
+ * Deep equality check for ActivityItem objects.
+ */
+export function areActivitiesEqual(prev: ActivityItem, next: ActivityItem): boolean {
+  if (prev === next) return true
+
+  // Standard fields
+  if (
+    prev.id !== next.id ||
+    prev.type !== next.type ||
+    prev.status !== next.status ||
+    prev.toolName !== next.toolName ||
+    prev.toolUseId !== next.toolUseId ||
+    prev.timestamp !== next.timestamp ||
+    prev.parentId !== next.parentId ||
+    prev.depth !== next.depth ||
+    prev.taskId !== next.taskId ||
+    prev.shellId !== next.shellId ||
+    prev.elapsedSeconds !== next.elapsedSeconds ||
+    prev.isBackground !== next.isBackground ||
+    prev.content !== next.content ||
+    prev.error !== next.error ||
+    prev.intent !== next.intent ||
+    prev.displayName !== next.displayName ||
+    prev.statusType !== next.statusType
+  ) {
+    return false
+  }
+
+  // Complex fields
+  return (
+    JSON.stringify(prev.toolInput) === JSON.stringify(next.toolInput) &&
+    JSON.stringify(prev.annotations) === JSON.stringify(next.annotations) &&
+    JSON.stringify(prev.toolDisplayMeta) === JSON.stringify(next.toolDisplayMeta)
+  )
+}
+
+/**
+ * Deep equality check for arrays of ActivityItem objects.
+ */
+export function areActivityArraysEqual(prev: ActivityItem[], next: ActivityItem[]): boolean {
+  if (prev === next) return true
+  if (prev.length !== next.length) return false
+
+  for (let i = 0; i < prev.length; i++) {
+    if (!areActivitiesEqual(prev[i], next[i])) return false
+  }
+
+  return true
+}
+
+/**
+ * Deep equality check for TodoItem arrays.
+ */
+export function areTodoArraysEqual(prev?: TodoItem[], next?: TodoItem[]): boolean {
+  if (prev === next) return true
+  if (!prev || !next) return false
+  if (prev.length !== next.length) return false
+  return JSON.stringify(prev) === JSON.stringify(next)
+}
