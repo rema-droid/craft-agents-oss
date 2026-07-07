@@ -1,0 +1,4 @@
+## 2025-05-15 - Hardening RPC Handlers with Dual-Guard Pattern
+**Vulnerability:** Several RPC handlers (git branch, search, list directory, open file) were missing consistent security guards, potentially allowing path traversal or unintended filesystem access on remote workspaces.
+**Learning:** Security guards like `validateFilePath` and `assertLocalWorkspace` must be applied consistently to all entry points that interact with the filesystem. Fail-closed logic (throwing if a workspace is not found) is essential for robust protection.
+**Prevention:** Use a centralized utility like `assertLocalWorkspace` and always combine it with `validateFilePath` for any RPC handler performing local filesystem operations. Ensure these guards are called before any error-suppressing logic (like try/catch blocks that return null).
