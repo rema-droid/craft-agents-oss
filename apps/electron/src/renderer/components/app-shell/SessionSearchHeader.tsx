@@ -74,8 +74,9 @@ export function SessionSearchHeader({
         {onSearchClose && (
           <button
             onClick={onSearchClose}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-foreground/10 rounded"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 hover:bg-foreground/10 rounded outline-none focus-visible:ring-1 focus-visible:ring-ring"
             title="Close search"
+            aria-label="Close search"
           >
             <X className="h-3.5 w-3.5 text-muted-foreground" />
           </button>

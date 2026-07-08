@@ -155,9 +155,12 @@ export function AcceptPlanDropdown({
       >
         <button
           type="button"
+          aria-haspopup="true"
+          aria-expanded={isOpen}
           className={cn(
-            "h-[28px] pl-2.5 pr-2 text-xs font-medium rounded-[6px] flex items-center gap-1.5 transition-all",
+            "h-[28px] pl-2.5 pr-2 text-xs font-medium rounded-[6px] flex items-center gap-1.5 transition-all outline-none",
             "bg-success/5 text-success hover:bg-success/10 shadow-tinted",
+            "focus-visible:ring-1 focus-visible:ring-ring",
             className
           )}
           style={{ '--shadow-color': '34, 136, 82' } as React.CSSProperties}
