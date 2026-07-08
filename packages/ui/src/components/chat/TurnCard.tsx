@@ -35,7 +35,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, areResponseContentsEqual, areActivityArraysEqual, areActivitiesEqual, areActivityGroupsEqual, type ActivityGroup, type AssistantTurn } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -884,8 +884,11 @@ function TreeViewConnector({ depth }: { depth: number; isLastChild?: boolean }) 
   )
 }
 
-/** Single activity row in expanded view */
-function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
+/**
+ * Single activity row in expanded view.
+ * Memoized to prevent re-renders when the parent TurnCard re-renders (e.g. during streaming).
+ */
+const ActivityRow = React.memo(function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, displayMode = 'detailed' }: ActivityRowProps) {
   const depth = activity.depth || 0
 
   // Intermediate messages (LLM commentary) - render with dashed circle icon
@@ -1189,7 +1192,17 @@ function ActivityRow({ activity, onOpenDetails, isLastChild, sessionFolderPath, 
       </div>
     </div>
   )
-}
+}, (prev, next) => {
+  // Skip re-render if core data hasn't changed.
+  // We ignore onOpenDetails as it's often an inline closure that changes identity
+  // but performs the same action for a given activity ID.
+  return (
+    areActivitiesEqual(prev.activity, next.activity) &&
+    prev.isLastChild === next.isLastChild &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Activity Group Component (for Task subagents)
@@ -1214,8 +1227,9 @@ interface ActivityGroupRowProps {
 /**
  * Renders a Task subagent with its child activities grouped together.
  * Provides visual containment and collapsible children.
+ * Memoized to prevent O(N) re-renders in long chat sessions.
  */
-function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
+const ActivityGroupRow = React.memo(function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExpandedGroupsChange, onOpenActivityDetails, animationIndex = 0, sessionFolderPath, displayMode = 'detailed' }: ActivityGroupRowProps) {
   // Use local state if no controlled state provided
   const [localExpandedGroups, setLocalExpandedGroups] = useState<Set<string>>(new Set())
   const expandedGroups = externalExpandedGroups ?? localExpandedGroups
@@ -1364,7 +1378,15 @@ function ActivityGroupRow({ group, expandedGroups: externalExpandedGroups, onExp
       </AnimatePresence>
     </motion.div>
   )
-}
+}, (prev, next) => {
+  return (
+    areActivityGroupsEqual(prev.group, next.group) &&
+    prev.expandedGroups === next.expandedGroups &&
+    prev.animationIndex === next.animationIndex &&
+    prev.sessionFolderPath === next.sessionFolderPath &&
+    prev.displayMode === next.displayMode
+  )
+})
 
 // ============================================================================
 // Streaming Response Preview Component
@@ -1469,7 +1491,7 @@ function clearAnnotationMarks(root: HTMLElement): void {
   annotatedInlineCodeNodes.forEach((codeNode) => {
     codeNode.removeAttribute('data-ca-annotation-inline-code')
     codeNode.style.backgroundColor = ''
-    codeNode.style.boxShadow = ''
+    codeNode.style.removeProperty('box-shadow')
   })
 
   const marks = root.querySelectorAll('span[data-ca-annotation-id]')
@@ -1544,7 +1566,7 @@ function applyTextHighlightRange(
     if (inlineCodeParent) {
       inlineCodeParent.setAttribute('data-ca-annotation-inline-code', 'true')
       inlineCodeParent.style.backgroundColor = annotationColorToCss(annotation.style?.color)
-      inlineCodeParent.style.boxShadow = 'none'
+      inlineCodeParent.style.setProperty('box-shadow', 'none')
     }
 
     const mark = document.createElement('span')
@@ -1632,8 +1654,11 @@ function applyTextHighlightRange(
  * Performance optimization: Uses throttled static snapshots instead of re-rendering
  * on every character. Content updates every 300ms during streaming, avoiding
  * expensive markdown parsing on every delta.
+ *
+ * Memoized to prevent expensive re-renders of historical responses when new
+ * messages arrive in the session.
  */
-export function ResponseCard({
+export const ResponseCard = React.memo(function ResponseCard({
   text,
   isStreaming,
   streamStartTime,
@@ -2602,7 +2627,25 @@ export function ResponseCard({
       {selectionMenu}
     </>
   )
-}
+}, (prev, next) => {
+  // Only skip re-render for completed responses.
+  // Streaming responses always re-render to handle throttled content updates.
+  if (prev.isStreaming || next.isStreaming) return false
+
+  return (
+    prev.text === next.text &&
+    prev.variant === next.variant &&
+    prev.sessionId === next.sessionId &&
+    prev.messageId === next.messageId &&
+    prev.isLastResponse === next.isLastResponse &&
+    prev.showAcceptPlan === next.showAcceptPlan &&
+    prev.compactMode === next.compactMode &&
+    prev.hasActiveFollowUpAnnotations === next.hasActiveFollowUpAnnotations &&
+    prev.openAnnotationRequest === next.openAnnotationRequest &&
+    prev.annotationInteractionMode === next.annotationInteractionMode &&
+    JSON.stringify(prev.annotations) === JSON.stringify(next.annotations)
+  )
+})
 
 // ============================================================================
 // TodoList Component (for TodoWrite tool visualization)
@@ -3194,10 +3237,12 @@ export const TurnCard = React.memo(function TurnCard({
   if (prev.annotationInteractionMode !== next.annotationInteractionMode) return false
 
   // Re-render if activities changed (important for playground/testing scenarios)
-  if (prev.activities !== next.activities) return false
+  // We use deep equality because activities are re-created on every session update
+  if (!areActivityArraysEqual(prev.activities, next.activities)) return false
 
   // Re-render when response object changes (e.g., annotation updates)
-  if (prev.response !== next.response) return false
+  // We use deep equality because response objects are re-created on every session update
+  if (!areResponseContentsEqual(prev.response, next.response)) return false
 
   // Re-render when external annotation-open requests change
   if (prev.openAnnotationRequest !== next.openAnnotationRequest) return false

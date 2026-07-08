@@ -1177,3 +1177,94 @@ export function countTotalActivities(items: (ActivityItem | ActivityGroup)[]): n
   }
   return count
 }
+
+/**
+ * Compare two ResponseContent objects for equality.
+ * Uses shallow comparison for scalars and JSON.stringify for annotations.
+ */
+export function areResponseContentsEqual(prev?: ResponseContent, next?: ResponseContent): boolean {
+  if (prev === next) return true
+  if (!prev || !next) return false
+
+  return (
+    prev.text === next.text &&
+    prev.isStreaming === next.isStreaming &&
+    prev.streamStartTime === next.streamStartTime &&
+    prev.isPlan === next.isPlan &&
+    prev.messageId === next.messageId &&
+    JSON.stringify(prev.annotations) === JSON.stringify(next.annotations)
+  )
+}
+
+/**
+ * Compare two ActivityItem objects for equality.
+ */
+export function areActivitiesEqual(p: ActivityItem, n: ActivityItem): boolean {
+  if (p === n) return true
+
+  // Scalar fields comparison
+  if (
+    p.id !== n.id ||
+    p.type !== n.type ||
+    p.status !== n.status ||
+    p.toolName !== n.toolName ||
+    p.toolUseId !== n.toolUseId ||
+    p.content !== n.content ||
+    p.intent !== n.intent ||
+    p.messageId !== n.messageId ||
+    p.displayName !== n.displayName ||
+    p.timestamp !== n.timestamp ||
+    p.error !== n.error ||
+    p.parentId !== n.parentId ||
+    p.depth !== n.depth ||
+    p.statusType !== n.statusType ||
+    p.taskId !== n.taskId ||
+    p.shellId !== n.shellId ||
+    p.elapsedSeconds !== n.elapsedSeconds ||
+    p.isBackground !== n.isBackground
+  ) {
+    return false
+  }
+
+  // Deep compare toolInput, annotations, and toolDisplayMeta if present
+  // These are relatively small, so JSON.stringify is a pragmatic way to handle deep equality
+  if (JSON.stringify(p.toolInput) !== JSON.stringify(n.toolInput)) return false
+  if (JSON.stringify(p.annotations) !== JSON.stringify(n.annotations)) return false
+  if (JSON.stringify(p.toolDisplayMeta) !== JSON.stringify(n.toolDisplayMeta)) return false
+
+  return true
+}
+
+/**
+ * Compare two ActivityItem arrays for equality.
+ * Performs deep comparison of each activity to ensure stable memoization.
+ *
+ * Why this is needed: groupMessagesByTurn() recreates activity arrays on every
+ * session update. Without this, all historical TurnCards would re-render $O(N)$
+ * every time a new message arrives.
+ */
+export function areActivityArraysEqual(prev: ActivityItem[], next: ActivityItem[]): boolean {
+  if (prev === next) return true
+  if (prev.length !== next.length) return false
+
+  for (let i = 0; i < prev.length; i++) {
+    if (!areActivitiesEqual(prev[i], next[i])) return false
+  }
+
+  return true
+}
+
+/**
+ * Compare two ActivityGroup objects for equality.
+ */
+export function areActivityGroupsEqual(prev: ActivityGroup, next: ActivityGroup): boolean {
+  if (prev === next) return true
+
+  if (!areActivitiesEqual(prev.parent, next.parent)) return false
+  if (!areActivityArraysEqual(prev.children, next.children)) return false
+
+  // Compare taskOutputData
+  if (JSON.stringify(prev.taskOutputData) !== JSON.stringify(next.taskOutputData)) return false
+
+  return true
+}
