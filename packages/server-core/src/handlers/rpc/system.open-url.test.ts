@@ -1,6 +1,25 @@
-import { describe, expect, it } from 'bun:test'
+import { describe, expect, it, mock } from 'bun:test'
 import { RPC_CHANNELS } from '@craft-agent/shared/protocol'
 import { CLIENT_OPEN_EXTERNAL } from '@craft-agent/server-core/transport'
+
+mock.module('@craft-agent/shared/config', () => {
+  return {
+    getWorkspaceByNameOrId: (id: string) => {
+      if (id === 'remote-ws-id') {
+        return {
+          id: 'remote-ws-id',
+          name: 'remote-ws',
+          rootPath: '/tmp/remote-ws',
+          remoteServer: { url: 'http://localhost', token: 'tok', remoteWorkspaceId: 'r-ws' }
+        }
+      }
+      return null
+    },
+    getGitBashPath: () => undefined,
+    setGitBashPath: () => true,
+    clearGitBashPath: () => {},
+  }
+})
 import type { RpcServer, HandlerFn, RequestContext } from '@craft-agent/server-core/transport'
 import type { HandlerDeps } from '../handler-deps'
 import { registerSystemCoreHandlers } from './system'
@@ -48,9 +67,7 @@ function createTestHarness(overrides?: { workspaceId?: string | null }) {
   registerSystemCoreHandlers(server, deps)
 
   const openUrl = handlers.get(RPC_CHANNELS.shell.OPEN_URL)
-  if (!openUrl) {
-    throw new Error('OPEN_URL handler not registered')
-  }
+  const getBranch = handlers.get(RPC_CHANNELS.git.GET_BRANCH)
 
   const ctx: RequestContext = {
     clientId: 'client-1',
@@ -58,7 +75,7 @@ function createTestHarness(overrides?: { workspaceId?: string | null }) {
     webContentsId: 101,
   }
 
-  return { openUrl, ctx, invokeClientCalls, pushCalls }
+  return { openUrl, getBranch, ctx, invokeClientCalls, pushCalls }
 }
 
 describe('registerSystemCoreHandlers OPEN_URL', () => {
@@ -123,5 +140,31 @@ describe('registerSystemCoreHandlers OPEN_URL', () => {
     await expect(openUrl(ctx, 'file:///tmp/test.txt')).rejects.toThrow(
       'Failed to open URL: Only http, https, mailto, craftdocs, craftagents URLs are allowed'
     )
+  })
+})
+
+describe('registerSystemCoreHandlers GET_BRANCH', () => {
+  it('rejects remote workspaces', async () => {
+    const { getBranch } = createTestHarness({ workspaceId: 'remote-ws-id' })
+
+    await expect(getBranch({ clientId: 'client-1', workspaceId: 'remote-ws-id', webContentsId: 101 }, '/tmp/remote-ws')).rejects.toThrow(
+      'Get git branch is not available for remote workspaces'
+    )
+  })
+
+  it('rejects out-of-bounds directories', async () => {
+    const { getBranch, ctx } = createTestHarness()
+
+    await expect(getBranch(ctx, '/etc/passwd')).rejects.toThrow(
+      'Access denied: file path is outside allowed directories'
+    )
+  })
+
+  it('handles valid directory that is not a git repository gracefully', async () => {
+    const { getBranch, ctx } = createTestHarness()
+    const { tmpdir } = require('os')
+
+    const result = await getBranch(ctx, tmpdir())
+    expect(result).toBeNull()
   })
 })
