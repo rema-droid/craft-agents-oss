@@ -1,0 +1,6 @@
+# Sentinel security-focused agent's journal
+
+## 2025-03-05 - Insecure Input Validation and Dual-Guard Bypass in RPC git.GET_BRANCH
+**Vulnerability:** The RPC handler `git.GET_BRANCH` accepted an arbitrary directory path (`dirPath`) from the client and directly used it as the `cwd` argument in `execSync('git rev-parse ...')` without verifying if the path resides in allowed base directories or belongs to a local workspace context. This allowed potential directory traversal attacks and unauthorized repository state/metadata probing on the host machine.
+**Learning:** Security utilities like `assertLocalWorkspace` and `validateFilePath` were implemented for some handlers but were missing from newly added or less prominent system handlers like `git.GET_BRANCH` due to decentralization of validation logic (e.g. `assertLocalWorkspace` was defined locally in the server-core system handlers file rather than a shared handlers utility package).
+**Prevention:** Always export security validation helpers (like `assertLocalWorkspace` and `validateFilePath`) from a centralized, common core handler utility and enforce their utilization across both electron-main and server-core handlers prior to any filesystem or process execution operations.
