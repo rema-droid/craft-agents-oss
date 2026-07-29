@@ -124,9 +124,23 @@ export function stripAnsi(input: string): string {
 /**
  * Check if output looks like grep content output (with line numbers)
  * Pattern: starts with lines like "123:" (match) or "123-" (context)
+ *
+ * PERFORMANCE OPTIMIZATION: Avoid splitting the entire string which can be
+ * massive (e.g. O(N) allocation of arrays of lines for huge log/build outputs).
+ * Instead, only find up to the first 5 newlines and extract those lines.
  */
 export function isGrepContentOutput(output: string): boolean {
-  const lines = output.split('\n').slice(0, 5) // Check first 5 lines
+  const lines: string[] = []
+  let start = 0
+  for (let i = 0; i < 5; i++) {
+    const nextNewline = output.indexOf('\n', start)
+    if (nextNewline === -1) {
+      lines.push(output.slice(start))
+      break
+    }
+    lines.push(output.slice(start, nextNewline))
+    start = nextNewline + 1
+  }
   return lines.some(line => /^\d+[:\-]/.test(line))
 }
 
