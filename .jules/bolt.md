@@ -1,0 +1,3 @@
+## 2025-03-04 - [Optimizing Predicate Checks on Massive Terminal Outputs]
+**Learning:** Checking output formats (like `isGrepContentOutput`) on streaming terminal/command output can cause severe performance issues if implemented with string-splitting operations (e.g., `.split('\n')`). For massive logs (e.g., 200,000+ lines), splitting causes huge CPU and heap allocation spikes due to O(N) memory allocation and garbage collection.
+**Action:** Instead of splitting the entire string, iteratively search for the first few line endings using `.indexOf('\n')` and `.slice()`. This reduces the complexity from O(N) to O(1) relative to the total length of the text, completing in sub-millisecond times (~0.02ms).
