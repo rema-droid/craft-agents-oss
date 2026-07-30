@@ -59,8 +59,12 @@ function ZoomDropdown({
   return (
     <div ref={dropdownRef} className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className="flex items-center gap-0.5 px-1 py-1 hover:bg-foreground/5 text-[13px] tabular-nums min-w-[4rem] justify-center transition-colors"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
+        aria-label="Zoom presets"
+        className="flex items-center gap-0.5 px-1 py-1 hover:bg-foreground/5 text-[13px] tabular-nums min-w-[4rem] justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-[4px]"
         title="Zoom presets"
       >
         {zoomPercent}%
@@ -77,7 +81,7 @@ function ZoomDropdown({
           <button
             type="button"
             onClick={() => { onZoomToFit(); setIsOpen(false) }}
-            className="flex items-center gap-2 w-full px-2.5 py-1.5 text-left text-[13px] rounded-[4px] hover:bg-foreground/[0.05] transition-colors"
+            className="flex items-center gap-2 w-full px-2.5 py-1.5 text-left text-[13px] rounded-[4px] hover:bg-foreground/[0.05] focus:bg-foreground/[0.05] focus:outline-none transition-colors"
           >
             Zoom to Fit
           </button>
@@ -87,7 +91,7 @@ function ZoomDropdown({
               key={preset}
               type="button"
               onClick={() => { onZoomToPreset(preset); setIsOpen(false) }}
-              className="flex items-center gap-2 w-full px-2.5 py-1.5 text-left text-[13px] rounded-[4px] hover:bg-foreground/[0.05] transition-colors"
+              className="flex items-center gap-2 w-full px-2.5 py-1.5 text-left text-[13px] rounded-[4px] hover:bg-foreground/[0.05] focus:bg-foreground/[0.05] focus:outline-none transition-colors"
             >
               <span className="w-3.5 h-3.5 flex items-center justify-center shrink-0">
                 {activePreset === preset && <Check className="w-3.5 h-3.5" />}
@@ -130,12 +134,15 @@ export function ZoomControls({
     <div className={cn('flex items-center gap-1.5', className)}>
       <div className="flex items-center gap-px bg-background shadow-minimal rounded-[6px]">
         <button
+          type="button"
           onClick={onZoomOut}
           disabled={scale <= minScale}
+          aria-label="Zoom out"
           className={cn(
             'p-1.5 rounded-l-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
           title="Zoom out (⌘−)"
         >
@@ -151,12 +158,15 @@ export function ZoomControls({
         />
 
         <button
+          type="button"
           onClick={onZoomIn}
           disabled={scale >= maxScale}
+          aria-label="Zoom in"
           className={cn(
             'p-1.5 rounded-r-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
           title="Zoom in (⌘+)"
         >
@@ -165,9 +175,11 @@ export function ZoomControls({
       </div>
 
       <button
+        type="button"
         onClick={onReset}
         disabled={resetDisabled}
         className={resetBtnClass}
+        aria-label="Reset zoom"
         title="Reset zoom (⌘0)"
       >
         <RotateCcw className="w-3.5 h-3.5" />
