@@ -1,0 +1,3 @@
+## 2026-03-26 - Optimized Grep Content Detection on Massive Outputs
+**Learning:** Using `split('\n')` on massive terminal outputs (e.g., 200,000+ lines) causes extremely high CPU overhead and massive heap allocations. By scanning iteratively using `indexOf` to find only up to the first 5 newlines, we can execute the check in sub-milliseconds ($O(1)$ with respect to log size) instead of $O(N)$ and avoid creating huge line arrays in memory.
+**Action:** Avoid splitting entire strings for prefix/header detection. Prefer iterative index-based scanning or regex tests on limited substrings where possible.

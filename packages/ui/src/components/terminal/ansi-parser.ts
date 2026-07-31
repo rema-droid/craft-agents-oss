@@ -126,8 +126,27 @@ export function stripAnsi(input: string): string {
  * Pattern: starts with lines like "123:" (match) or "123-" (context)
  */
 export function isGrepContentOutput(output: string): boolean {
-  const lines = output.split('\n').slice(0, 5) // Check first 5 lines
-  return lines.some(line => /^\d+[:\-]/.test(line))
+  // PERFORMANCE OPTIMIZATION:
+  // Instead of splitting the entire output (which can be huge), we scan up to the first 5 lines
+  // iteratively using `indexOf` to locate newlines. This avoids expensive O(N) array allocation
+  // and string manipulation on large terminal outputs (e.g., 200,000+ lines).
+  let startIndex = 0
+  for (let i = 0; i < 5; i++) {
+    const nextNewline = output.indexOf('\n', startIndex)
+    const line = nextNewline === -1
+      ? output.slice(startIndex)
+      : output.slice(startIndex, nextNewline)
+
+    if (/^\d+[:\-]/.test(line)) {
+      return true
+    }
+
+    if (nextNewline === -1) {
+      break
+    }
+    startIndex = nextNewline + 1
+  }
+  return false
 }
 
 export interface GrepLine {
