@@ -5,6 +5,7 @@ import type { FileAttachment, LoadedSource, PermissionMode } from '../../shared/
 // ============================================================================
 
 export const mockElectronAPI = {
+  getRuntimeEnvironment: () => 'web',
   isDebugMode: async () => true,
 
   openFileDialog: async () => {
