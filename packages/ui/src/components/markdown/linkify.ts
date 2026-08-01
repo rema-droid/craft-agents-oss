@@ -43,6 +43,9 @@ interface CodeRange {
  * These ranges should be excluded from link detection
  */
 function findCodeRanges(text: string): CodeRange[] {
+  // Fast path: if there are no backticks, there can be no code blocks or inline code
+  if (!text.includes('`')) return []
+
   const ranges: CodeRange[] = []
 
   // Find fenced code blocks (```...```)
@@ -80,6 +83,9 @@ function isInsideCode(pos: number, ranges: CodeRange[]): boolean {
  * these spans is skipped by preprocessLinks() — preventing nested/broken links.
  */
 function findMarkdownLinkRanges(text: string): CodeRange[] {
+  // Fast path: if there are no brackets, there can be no markdown links
+  if (!text.includes('[')) return []
+
   const ranges: CodeRange[] = []
 
   // Match [text](url) — inline links
@@ -203,6 +209,9 @@ export function isPlaceholderUrl(url: string): boolean {
  * Respects code blocks — links inside fenced or inline code are not touched.
  */
 function stripPlaceholderLinks(text: string): string {
+  // Fast path: if there are no brackets, there can be no markdown links to strip
+  if (!text.includes('[')) return text
+
   const codeRanges = findCodeRanges(text)
   // Match markdown links [text](url) where url contains placeholder patterns
   return text.replace(
@@ -226,9 +235,20 @@ function stripPlaceholderLinks(text: string): string {
  * Skips code blocks and already-linked content
  */
 export function preprocessLinks(text: string): string {
+  // Fast path: if there's no possibility of markdown links, code blocks, or auto-linkable text, return early.
+  // This avoids running expensive regexes during streaming assistant responses.
+  const hasBrackets = text.includes('[')
+  const hasBackticks = text.includes('`')
+
+  if (!hasBrackets && !hasBackticks && !linkify.pretest(text) && !FILE_PATH_PRETEST_REGEX.test(text)) {
+    return text
+  }
+
   // First pass: strip markdown links with placeholder/fabricated URLs
   // (e.g., AI-generated `[commit](https://github.com/...)` → `\`commit\``)
-  text = stripPlaceholderLinks(text)
+  if (hasBrackets) {
+    text = stripPlaceholderLinks(text)
+  }
 
   // Quick check - if no potential links, return early
   if (!linkify.pretest(text) && !FILE_PATH_PRETEST_REGEX.test(text)) {
