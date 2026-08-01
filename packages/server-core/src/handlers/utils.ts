@@ -109,3 +109,20 @@ export async function validateFilePath(filePath: string): Promise<string> {
 
   return realFilePath
 }
+
+/**
+ * Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless.
+ * Implements fail-closed logic by throwing if the workspace context is missing.
+ */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  if (!ctx.workspaceId) {
+    throw new Error(`${action} requires a workspace context`)
+  }
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId)
+  if (!ws) {
+    throw new Error(`${action} requires a valid workspace context`)
+  }
+  if (ws.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
