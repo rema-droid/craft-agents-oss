@@ -36,6 +36,7 @@ export function CopyButton({ content, title = 'Copy', className }: CopyButtonPro
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
       className={cn(
         'flex items-center justify-center w-7 h-7 rounded-[6px] transition-colors shrink-0 select-none',
@@ -46,6 +47,7 @@ export function CopyButton({ content, title = 'Copy', className }: CopyButtonPro
         className
       )}
       title={copied ? 'Copied!' : title}
+      aria-label={copied ? 'Copied to clipboard' : title}
     >
       {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
     </button>

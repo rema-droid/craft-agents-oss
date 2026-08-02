@@ -1,0 +1,3 @@
+## 2025-08-02 - Reusable Copy Components & Accessible Controls
+**Learning:** Reusable action elements and layout-specific copy widgets often lack native keyboard outline states (`focus-visible:ring-1`) or appropriate non-visual labels (`aria-label`) for assistive technologies, creating a sub-optimal experience for developers and users who rely on screen readers. Ensuring dynamic screen reader announcements that change based on state (e.g. from "Copy" to "Copied to clipboard") provides instant, accessible feedback.
+**Action:** Always include standard `type="button"`, stateful `aria-label`, and `focus-visible:ring-1` focus rings on copy buttons and utility controls in future UI implementations to guarantee standard screen reader coverage and key-navigable visibility.

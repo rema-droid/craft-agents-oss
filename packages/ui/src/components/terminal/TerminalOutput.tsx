@@ -99,12 +99,15 @@ export function TerminalOutput({
             <span>Command</span>
           </div>
           <button
+            type="button"
             onClick={() => copyToClipboard(command, 'command')}
             className={cn(
               'p-1 rounded transition-colors',
-              isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
+              isDark ? 'hover:bg-white/10' : 'hover:bg-black/5',
+              'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
             )}
             title={copied === 'command' ? 'Copied!' : 'Copy command'}
+            aria-label={copied === 'command' ? 'Command copied' : 'Copy command'}
           >
             {copied === 'command' ? (
               <Check className="h-3.5 w-3.5 text-green-500" />
@@ -137,12 +140,15 @@ export function TerminalOutput({
             )}
           </div>
           <button
+            type="button"
             onClick={() => copyToClipboard(output, 'output')}
             className={cn(
               'p-1 rounded transition-colors',
-              isDark ? 'hover:bg-white/10' : 'hover:bg-black/5'
+              isDark ? 'hover:bg-white/10' : 'hover:bg-black/5',
+              'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
             )}
             title={copied === 'output' ? 'Copied!' : 'Copy output'}
+            aria-label={copied === 'output' ? 'Output copied' : 'Copy output'}
           >
             {copied === 'output' ? (
               <Check className="h-3.5 w-3.5 text-green-500" />
