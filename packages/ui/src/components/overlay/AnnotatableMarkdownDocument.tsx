@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 import type { AnnotationV1 } from '@craft-agent/core'
 import { type IslandTransitionConfig } from '../ui'
 import { AnnotationIslandMenu } from '../annotations/AnnotationIslandMenu'
@@ -623,9 +623,9 @@ export function AnnotatableMarkdownDocument({
         onMouseDown={handleSelectionPointerDown}
         onMouseUp={handleTextSelection}
       >
-        <Markdown mode="minimal" onUrlClick={onOpenUrl} onFileClick={onOpenFile} hideFirstMermaidExpand={false}>
+        <MemoizedMarkdown mode="minimal" onUrlClick={onOpenUrl} onFileClick={onOpenFile} hideFirstMermaidExpand={false}>
           {content}
-        </Markdown>
+        </MemoizedMarkdown>
 
         <AnnotationOverlayLayer
           rects={annotationOverlay.rects}

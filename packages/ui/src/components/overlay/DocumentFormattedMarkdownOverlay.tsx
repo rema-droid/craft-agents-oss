@@ -12,7 +12,7 @@
  */
 
 import { ListTodo } from 'lucide-react'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 import type { AnnotationV1 } from '@craft-agent/core'
 import type { ExternalOpenAnnotationRequest } from '../annotations/use-annotation-interaction-controller'
 import { FullscreenOverlayBase } from './FullscreenOverlayBase'
@@ -120,14 +120,14 @@ export function DocumentFormattedMarkdownOverlay({
                   isStreaming={isStreaming}
                 />
               ) : (
-                <Markdown
+                <MemoizedMarkdown
                   mode="minimal"
                   onUrlClick={onOpenUrl}
                   onFileClick={onOpenFile}
                   hideFirstMermaidExpand={false}
                 >
                   {content}
-                </Markdown>
+                </MemoizedMarkdown>
               )}
             </div>
           </div>
