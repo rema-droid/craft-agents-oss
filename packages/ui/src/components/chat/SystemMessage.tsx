@@ -11,7 +11,7 @@
 
 import type { CSSProperties } from 'react'
 import { cn } from '../../lib/utils'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 
 export type SystemMessageType = 'error' | 'info' | 'warning' | 'system'
 
@@ -77,7 +77,7 @@ export function SystemMessage({
             : {}),
         }}
       >
-        <Markdown mode="minimal">{content}</Markdown>
+        <MemoizedMarkdown mode="minimal">{content}</MemoizedMarkdown>
       </div>
     </div>
   )

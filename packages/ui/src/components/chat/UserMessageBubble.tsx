@@ -15,7 +15,7 @@ import type { ReactNode } from 'react'
 import type { StoredAttachment, ContentBadge } from '@craft-agent/core'
 import { normalizePath } from '@craft-agent/core/utils'
 import { cn } from '../../lib/utils'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 import { FileTypeIcon, getFileTypeLabel } from './attachment-helpers'
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '../tooltip'
 
@@ -223,14 +223,14 @@ function renderContentWithBadges(
 ): ReactNode {
   if (badges.length === 0) {
     return (
-      <Markdown
+      <MemoizedMarkdown
         mode="minimal"
         onUrlClick={onUrlClick}
         onFileClick={onFileClick}
         className="text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap"
       >
         {content}
-      </Markdown>
+      </MemoizedMarkdown>
     )
   }
 
@@ -246,7 +246,7 @@ function renderContentWithBadges(
       const textBefore = content.slice(lastEnd, badge.start)
       if (textBefore.trim()) {
         elements.push(
-          <Markdown
+        <MemoizedMarkdown
             key={`text-${i}`}
             mode="minimal"
             onUrlClick={onUrlClick}
@@ -254,7 +254,7 @@ function renderContentWithBadges(
             className="inline text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap [&_p]:inline"
           >
             {textBefore}
-          </Markdown>
+        </MemoizedMarkdown>
         )
       }
     }
@@ -282,7 +282,7 @@ function renderContentWithBadges(
     const textAfter = content.slice(lastEnd)
     if (textAfter.trim()) {
       elements.push(
-        <Markdown
+        <MemoizedMarkdown
           key="text-end"
           mode="minimal"
           onUrlClick={onUrlClick}
@@ -290,7 +290,7 @@ function renderContentWithBadges(
           className="inline text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap [&_p]:inline"
         >
           {textAfter}
-        </Markdown>
+        </MemoizedMarkdown>
       )
     }
   }

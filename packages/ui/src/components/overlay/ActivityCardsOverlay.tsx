@@ -8,7 +8,7 @@ import { PreviewOverlay } from './PreviewOverlay'
 import { ContentFrame } from './ContentFrame'
 import { ShikiCodeViewer } from '../code-viewer/ShikiCodeViewer'
 import { TerminalOutput } from '../terminal/TerminalOutput'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 import { CodeBlock } from '../markdown/CodeBlock'
 import { detectLanguage } from './GenericOverlay'
 import type { OverlayCard } from '../../lib/tool-parsers'
@@ -73,14 +73,14 @@ export function ActivityCardsOverlay({
       <ContentFrame title={card.label}>
         <div className="px-10 pt-8 pb-8">
           <div className="text-sm">
-            <Markdown
+            <MemoizedMarkdown
               mode="minimal"
               onUrlClick={onOpenUrl}
               onFileClick={onOpenFile}
               hideFirstMermaidExpand={false}
             >
               {content}
-            </Markdown>
+            </MemoizedMarkdown>
           </div>
         </div>
       </ContentFrame>

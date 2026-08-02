@@ -10,7 +10,7 @@ import { CheckCircle2, XCircle, X } from 'lucide-react'
 import { cn } from '@craft-agent/ui'
 import { ActivityStatusIcon, SIZE_CONFIG, type ActivityItem, type ActivityStatus } from './TurnCard'
 import { LoadingIndicator } from '../ui/LoadingIndicator'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 
 // ============================================================================
 // Types
@@ -135,7 +135,7 @@ export function InlineExecution({
         {/* Result message - rendered as markdown */}
         {result && (
           <div className={cn("text-muted-foreground leading-relaxed prose-compact", SIZE_CONFIG.fontSize)}>
-            <Markdown>{result}</Markdown>
+            <MemoizedMarkdown>{result}</MemoizedMarkdown>
           </div>
         )}
 
@@ -171,7 +171,7 @@ export function InlineExecution({
       {/* Error message - rendered as markdown */}
       {error && (
         <div className={cn("text-destructive/80 leading-relaxed prose-compact", SIZE_CONFIG.fontSize)}>
-          <Markdown>{error}</Markdown>
+          <MemoizedMarkdown>{error}</MemoizedMarkdown>
         </div>
       )}
 

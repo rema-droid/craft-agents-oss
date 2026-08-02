@@ -1,0 +1,3 @@
+## 2025-02-14 - [Memoized Markdown components for performance]
+**Learning:** Standard `<Markdown>` components with rich AST rendering (rehype/remark plugins, custom tags) are heavily CPU-bound. When parent chat lists or active stream buffers re-render frequently, static/completed message segments get repeatedly re-parsed and re-rendered from scratch, causing O(N) performance degradation as conversation histories grow. Transitioning to `<MemoizedMarkdown>` bypasses parsing/rendering for any static content when props or message identities have not changed.
+**Action:** Always prefer `<MemoizedMarkdown>` over `<Markdown>` for displaying conversation histories, system messages, execution outputs, and document previews to guarantee sub-millisecond parent updates.
