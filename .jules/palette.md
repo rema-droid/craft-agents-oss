@@ -1,0 +1,7 @@
+## 2025-02-27 - [Aria Attributes and Keyboard Navigation on Custom Elements]
+**Learning:** Custom interactive elements (like `div` elements with `role="button"` and `tabIndex={0}`) do not natively trigger `click` events when a keyboard user presses Enter or Space. This breaks accessibility unless custom keydown handlers are explicitly mapped to trigger click events. Converting them to native semantic `<button>` elements restores native keyboard click triggering and ensures flawless keyboard navigation without extra event handling overhead.
+**Action:** Always prefer native semantic elements like `<button type="button">` over custom elements with `role="button"` for interactive triggers. Ensure icon-only buttons always have an explicit `aria-label` and correct `aria-expanded` / `aria-haspopup` states when triggering menus.
+
+## 2025-02-27 - [Restoring Focus Indicators for Navigation Elements]
+**Learning:** Overriding focus outlines completely using `focus-visible:ring-0` prevents keyboard-only users from visually tracking their active navigation focus. Standardizing focus outline styles with `focus-visible:ring-1 focus-visible:ring-ring` maintains consistency across the app's interactive elements and makes navigation controls accessible to all users.
+**Action:** Never suppress focus styles with `focus-visible:ring-0` without providing an alternative visible focus indicator. Ensure all navigation and interactive buttons use the design system's focus indicators.
