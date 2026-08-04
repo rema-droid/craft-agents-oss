@@ -1,0 +1,4 @@
+## 2025-06-15 - Unsecured git.GET_BRANCH RPC Handler
+**Vulnerability:** The RPC handler for `git.GET_BRANCH` executed shell commands inside arbitrary, unvalidated user-supplied directory paths (`cwd`) without performing path-traversal validation or checking workspace type, leaving it open to filesystem traversal attacks and command context manipulation.
+**Learning:** Security controls can be easily missed across separate environments (such as Electron main process handlers vs server core handlers) if security utilities (like `assertLocalWorkspace`) are kept in local component scope rather than centralized helper modules.
+**Prevention:** Always extract and export security validation guards into central utilities (like `packages/server-core/src/handlers/utils.ts`) so they can be consistently imported and applied to both Electron system handlers and Server Core handlers.
