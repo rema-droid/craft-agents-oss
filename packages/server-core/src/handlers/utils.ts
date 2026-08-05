@@ -16,6 +16,20 @@ export function getWorkspaceOrThrow(workspaceId: string): Workspace {
   return workspace
 }
 
+/** Guard: reject filesystem-path actions on remote workspaces where local paths are meaningless. */
+export function assertLocalWorkspace(ctx: { workspaceId: string | null }, action: string): void {
+  if (!ctx || !ctx.workspaceId) {
+    throw new Error(`${action} requires an active workspace context`)
+  }
+  const ws = getWorkspaceByNameOrId(ctx.workspaceId)
+  if (!ws) {
+    throw new Error(`${action} requires a valid workspace context`)
+  }
+  if (ws.remoteServer) {
+    throw new Error(`${action} is not available for remote workspaces`)
+  }
+}
+
 export function buildBackendHostRuntimeContext(platform: PlatformServices) {
   return {
     appRootPath: platform.appRootPath,
