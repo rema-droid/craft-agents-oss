@@ -344,19 +344,37 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
  * means final response.
  */
 export function groupMessagesByTurn(messages: Message[]): Turn[] {
+  // Check if already sorted to avoid O(N log N) sorting cost
+  let isSorted = true
+  for (let i = 1; i < messages.length; i++) {
+    if (messages[i].timestamp < messages[i - 1].timestamp) {
+      isSorted = false
+      break
+    }
+  }
   // Sort by timestamp for correct chronological order
   // This ensures correct turn grouping even if messages are added out of order during streaming
-  const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
+  const sortedMessages = isSorted ? [...messages] : [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   const turns: Turn[] = []
   let currentTurn: AssistantTurn | null = null
 
   const flushCurrentTurn = (interrupted = false) => {
     if (currentTurn) {
+      // Check if already sorted to avoid O(N log N) sorting cost
+      let isActivitiesSorted = true
+      for (let i = 1; i < currentTurn.activities.length; i++) {
+        if (currentTurn.activities[i].timestamp < currentTurn.activities[i - 1].timestamp) {
+          isActivitiesSorted = false
+          break
+        }
+      }
       // Sort activities by timestamp to ensure correct chronological order
       // This is necessary because buffering can delay when messages are added
       // to the array, causing commentary to appear after tools that started later
-      currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      if (!isActivitiesSorted) {
+        currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      }
 
       // Calculate nesting depths for parent-child tool relationships
       calculateActivityDepths(currentTurn.activities)
