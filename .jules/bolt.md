@@ -1,0 +1,3 @@
+## 2025-03-05 - Optimize isGrepContentOutput
+**Learning:** Splitting an entire massive string (`output.split('\n')`) just to inspect the first 5 lines introduces a severe O(N) memory allocation and processing overhead proportional to the size of the string. By using iterative index lookups (`indexOf('\n')`) up to a maximum number of lines (5) and capping slice lengths (50 characters), we can determine grep status in sub-millisecond, O(1) time without allocating large array heaps.
+**Action:** Always prefer iterative scanning using `indexOf` or index-based lookups over full-string splitting or array parsing when inspecting prefix/suffix metadata in large text arrays.
