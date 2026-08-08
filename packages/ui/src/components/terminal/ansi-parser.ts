@@ -124,10 +124,41 @@ export function stripAnsi(input: string): string {
 /**
  * Check if output looks like grep content output (with line numbers)
  * Pattern: starts with lines like "123:" (match) or "123-" (context)
+ *
+ * PERFORMANCE OPTIMIZATION:
+ * Instead of splitting the entire string (`output.split('\n')`), which is an O(N) operation
+ * that scales poorly with massive outputs (e.g. 200k+ lines, taking >100ms and allocating MBs),
+ * we iteratively scan for up to the first 5 newlines using `indexOf`.
+ * To avoid unnecessary memory allocations for long lines, we also cap the slice size of
+ * each line to at most 50 characters, which is more than enough to match the prefix pattern `^\d+[:\-]`.
  */
 export function isGrepContentOutput(output: string): boolean {
-  const lines = output.split('\n').slice(0, 5) // Check first 5 lines
-  return lines.some(line => /^\d+[:\-]/.test(line))
+  if (!output) return false
+
+  let start = 0
+  let count = 0
+  const regex = /^\d+[:\-]/
+
+  while (start < output.length && count < 5) {
+    let end = output.indexOf('\n', start)
+    if (end === -1) {
+      end = output.length
+    }
+
+    // Cap the line length to 50 chars to avoid large memory allocation/slice.
+    // Since we only check the start of the line, 50 chars is more than enough.
+    const sliceEnd = Math.min(end, start + 50)
+    const line = output.slice(start, sliceEnd)
+
+    if (regex.test(line)) {
+      return true
+    }
+
+    start = end + 1
+    count++
+  }
+
+  return false
 }
 
 export interface GrepLine {
