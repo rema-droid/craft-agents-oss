@@ -59,9 +59,13 @@ function ZoomDropdown({
   return (
     <div ref={dropdownRef} className="relative">
       <button
+        type="button"
         onClick={() => setIsOpen(prev => !prev)}
-        className="flex items-center gap-0.5 px-1 py-1 hover:bg-foreground/5 text-[13px] tabular-nums min-w-[4rem] justify-center transition-colors"
+        className="flex items-center gap-0.5 px-1 py-1 hover:bg-foreground/5 text-[13px] tabular-nums min-w-[4rem] justify-center transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         title="Zoom presets"
+        aria-label="Zoom presets"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
       >
         {zoomPercent}%
       </button>
@@ -130,14 +134,17 @@ export function ZoomControls({
     <div className={cn('flex items-center gap-1.5', className)}>
       <div className="flex items-center gap-px bg-background shadow-minimal rounded-[6px]">
         <button
+          type="button"
           onClick={onZoomOut}
           disabled={scale <= minScale}
           className={cn(
             'p-1.5 rounded-l-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
           title="Zoom out (⌘−)"
+          aria-label="Zoom out"
         >
           <Minus className="w-3.5 h-3.5" />
         </button>
@@ -151,24 +158,29 @@ export function ZoomControls({
         />
 
         <button
+          type="button"
           onClick={onZoomIn}
           disabled={scale >= maxScale}
           className={cn(
             'p-1.5 rounded-r-[6px] cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
             'disabled:opacity-30 disabled:cursor-not-allowed',
+            'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
           )}
           title="Zoom in (⌘+)"
+          aria-label="Zoom in"
         >
           <Plus className="w-3.5 h-3.5" />
         </button>
       </div>
 
       <button
+        type="button"
         onClick={onReset}
         disabled={resetDisabled}
         className={resetBtnClass}
         title="Reset zoom (⌘0)"
+        aria-label="Reset zoom"
       >
         <RotateCcw className="w-3.5 h-3.5" />
       </button>
