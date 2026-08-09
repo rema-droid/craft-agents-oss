@@ -1,0 +1,3 @@
+## 2025-06-15 - Restore Focus Visible Style in BrowserControls
+**Learning:** Overriding focus outlines globally or on specific core interactive controls using classes like `focus-visible:ring-0` completely destroys visual indicator support for keyboard (Tab key) navigation, making the application inaccessible for screen reader or non-mouse users who depend on clear visual cues to know which control is currently focused.
+**Action:** Never use `focus-visible:ring-0` on critical interactive elements like browser controls or navigation buttons. Always ensure interactive elements support clear keyboard focus states using standard Tailwind styles like `focus-visible:ring-1 focus-visible:ring-ring`.
