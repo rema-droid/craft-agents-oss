@@ -344,9 +344,18 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
  * means final response.
  */
 export function groupMessagesByTurn(messages: Message[]): Turn[] {
-  // Sort by timestamp for correct chronological order
+  // Check if messages are already sorted to avoid copying and sorting (O(N) check)
+  let isSorted = true
+  for (let i = 1; i < messages.length; i++) {
+    if (messages[i].timestamp < messages[i - 1].timestamp) {
+      isSorted = false
+      break
+    }
+  }
+
+  // Sort by timestamp for correct chronological order if not already sorted
   // This ensures correct turn grouping even if messages are added out of order during streaming
-  const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
+  const sortedMessages = isSorted ? messages : [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   const turns: Turn[] = []
   let currentTurn: AssistantTurn | null = null
@@ -356,7 +365,16 @@ export function groupMessagesByTurn(messages: Message[]): Turn[] {
       // Sort activities by timestamp to ensure correct chronological order
       // This is necessary because buffering can delay when messages are added
       // to the array, causing commentary to appear after tools that started later
-      currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      let isActivitiesSorted = true
+      for (let i = 1; i < currentTurn.activities.length; i++) {
+        if (currentTurn.activities[i].timestamp < currentTurn.activities[i - 1].timestamp) {
+          isActivitiesSorted = false
+          break
+        }
+      }
+      if (!isActivitiesSorted) {
+        currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      }
 
       // Calculate nesting depths for parent-child tool relationships
       calculateActivityDepths(currentTurn.activities)
@@ -1148,10 +1166,20 @@ export function groupActivitiesByParent(
         }
       }
 
+      // Optimize by checking if children are already sorted before sorting
+      let isChildrenSorted = true
+      for (let i = 1; i < children.length; i++) {
+        if (children[i].timestamp < children[i - 1].timestamp) {
+          isChildrenSorted = false
+          break
+        }
+      }
+      const sortedChildren = isChildrenSorted ? children : [...children].sort((a, b) => a.timestamp - b.timestamp)
+
       result.push({
         type: 'group',
         parent: activity,
-        children: children.sort((a, b) => a.timestamp - b.timestamp),
+        children: sortedChildren,
         taskOutputData,
       })
     } else {
