@@ -343,10 +343,25 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
  * as the signal: isIntermediate=true means more work coming, isIntermediate=false
  * means final response.
  */
+/**
+ * Utility to check if an array of items is already sorted by timestamp.
+ * This runs in O(n) and avoids unnecessary O(n log n) sorting.
+ */
+function isChronologicallySorted<T extends { timestamp: number }>(items: T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    if (items[i].timestamp < items[i - 1].timestamp) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function groupMessagesByTurn(messages: Message[]): Turn[] {
   // Sort by timestamp for correct chronological order
-  // This ensures correct turn grouping even if messages are added out of order during streaming
-  const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
+  // This ensures correct turn grouping even if messages are added out of order during streaming.
+  // Optimization: Perform an O(N) check first.
+  const isSorted = isChronologicallySorted(messages)
+  const sortedMessages = isSorted ? [...messages] : [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   const turns: Turn[] = []
   let currentTurn: AssistantTurn | null = null
@@ -355,8 +370,11 @@ export function groupMessagesByTurn(messages: Message[]): Turn[] {
     if (currentTurn) {
       // Sort activities by timestamp to ensure correct chronological order
       // This is necessary because buffering can delay when messages are added
-      // to the array, causing commentary to appear after tools that started later
-      currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      // to the array, causing commentary to appear after tools that started later.
+      // Optimization: Perform an O(N) check first.
+      if (!isChronologicallySorted(currentTurn.activities)) {
+        currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      }
 
       // Calculate nesting depths for parent-child tool relationships
       calculateActivityDepths(currentTurn.activities)
@@ -1148,10 +1166,15 @@ export function groupActivitiesByParent(
         }
       }
 
+      // Optimization: Perform an O(N) check first.
+      const sortedChildren = isChronologicallySorted(children)
+        ? [...children]
+        : [...children].sort((a, b) => a.timestamp - b.timestamp)
+
       result.push({
         type: 'group',
         parent: activity,
-        children: children.sort((a, b) => a.timestamp - b.timestamp),
+        children: sortedChildren,
         taskOutputData,
       })
     } else {
