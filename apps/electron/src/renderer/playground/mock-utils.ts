@@ -5,6 +5,7 @@ import type { FileAttachment, LoadedSource, PermissionMode } from '../../shared/
 // ============================================================================
 
 export const mockElectronAPI = {
+  getRuntimeEnvironment: () => 'web' as const,
   isDebugMode: async () => true,
 
   openFileDialog: async () => {
@@ -183,6 +184,11 @@ export function ensureMockElectronAPI() {
     ;(window as any).electronAPI = mockElectronAPI
     console.log('[Playground] Injected mock electronAPI')
   }
+}
+
+if (typeof window !== 'undefined' && !(window as any).electronAPI) {
+  ;(window as any).electronAPI = mockElectronAPI
+  console.log('[Playground] Injected mock electronAPI at module scope')
 }
 
 // ============================================================================
