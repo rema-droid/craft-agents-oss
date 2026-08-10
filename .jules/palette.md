@@ -1,0 +1,3 @@
+## 2025-05-24 - Dropdown Trigger Semantics & Keyboard Focus
+**Learning:** Custom dropdown triggers implemented as `<div>` elements with `role="button"` or standard `<button>` elements wrapping nested content often miss crucial keyboard focus styles and ARIA states (`aria-haspopup="true"` and `aria-expanded`). This leaves keyboard and screen reader users without proper focus indicators and semantic context, preventing them from knowing that an element expands a menu.
+**Action:** When creating dropdown components (e.g. `AcceptPlanDropdown`, `TurnCardActionsMenu`), always use semantic `<button>` elements with clear focus indicators (`focus-visible:ring-1`) and bind native state-reflecting attributes like `aria-haspopup` and `aria-expanded` directly to the trigger.
