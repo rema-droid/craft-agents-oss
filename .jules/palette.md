@@ -1,0 +1,3 @@
+## 2025-08-11 - Hover-Only Element Keyboard Invisibility
+**Learning:** Interactive control elements that use hover triggers to transition from `opacity-0` to `opacity-100` are completely invisible to keyboard navigators when they gain focus via the Tab key unless they also explicitly define `focus-visible:opacity-100` along with focus indicators like rings. Without these styles, the focus ring is either hidden or rendered around an invisible element, causing major screen-reader and accessibility confusion.
+**Action:** Always pair `group-hover:opacity-100` with `focus-visible:opacity-100` and standard `focus-visible:ring-1 focus-visible:ring-ring` outline styles on any interactive controls that hide on default.

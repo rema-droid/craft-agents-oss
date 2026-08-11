@@ -177,15 +177,17 @@ export function MarkdownPdfBlock({ code, className, onCreateRegionAnnotation: _o
           <div className="flex items-center gap-1">
             <ItemNavigator items={items} activeIndex={activeIndex} onSelect={setActiveIndex} />
             <button
+              type="button"
               onClick={() => setIsFullscreen(true)}
               className={cn(
                 "p-1 rounded-[6px] transition-all select-none",
                 "bg-background shadow-minimal",
                 "text-muted-foreground/50 hover:text-foreground",
                 "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:opacity-100",
-                hasMultiple ? "opacity-100" : "opacity-0 group-hover:opacity-100"
+                hasMultiple ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
               )}
               title="View Fullscreen"
+              aria-label="View Fullscreen"
             >
               <Maximize2 className="w-3.5 h-3.5" />
             </button>
