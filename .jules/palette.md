@@ -1,0 +1,5 @@
+# Palette's Journal - Critical UX and Accessibility Learnings
+
+## 2025-01-24 - Interactive Overlay Navigator & Table Export Accessibility
+**Learning:** Icon-only navigation and dropdown action buttons (such as in `ItemNavigator` and `TableExportDropdown`) must explicitly define `type="button"`, visual focus indicators, and distinct descriptive `aria-label` screen reader properties to ensure complete keyboard navigation compatibility and screen reader clarity. Direct execution mock structures (like `electronAPI` in testing/playground evaluation) must also expose synchronous lifecycle hooks like `getRuntimeEnvironment` immediately at module scope to prevent white-screen crashes in browser evaluation.
+**Action:** Always include standard `type="button"`, custom `aria-label` attributes, and Tailwind focus rings (`focus-visible:ring-1 focus-visible:ring-ring`) on newly created or modified action/navigation elements, and ensure mock APIs are initialized immediately at module scope when writing test/playground wrappers.

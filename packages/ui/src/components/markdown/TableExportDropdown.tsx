@@ -44,6 +44,7 @@ export function TableExportDropdown({ columns, rows, filename }: TableExportDrop
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
+          type="button"
           className={cn(
             'flex items-center gap-1 px-2 py-1.5 rounded-[6px] cursor-pointer select-none',
             'bg-background shadow-minimal',
@@ -51,6 +52,7 @@ export function TableExportDropdown({ columns, rows, filename }: TableExportDrop
             'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring',
           )}
           title="Export table"
+          aria-label="Export table"
         >
           <Copy className="w-4 h-4" />
           <ChevronDown className="w-3 h-3" />
