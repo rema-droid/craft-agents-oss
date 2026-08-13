@@ -81,7 +81,7 @@ export function PreviewHeaderBadge({
     return (
       <button
         onClick={onClick}
-        className={cn(baseClasses, 'min-w-0 cursor-pointer group')}
+        className={cn(baseClasses, 'min-w-0 cursor-pointer group focus:outline-none focus-visible:ring-1 focus-visible:ring-ring')}
         title={title || label}
       >
         {Icon && <Icon className="w-3.5 h-3.5 shrink-0" />}
