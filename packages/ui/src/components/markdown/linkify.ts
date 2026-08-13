@@ -14,7 +14,8 @@ const linkify = new LinkifyIt()
 // File path regex - detects absolute/home/explicit-relative/bare-relative paths with common extensions
 // Examples: /Users/foo.ts, ~/src/app.tsx, ./README.md, ../guide.md, apps/electron/src/main.ts
 // Extensions derived from file-classification.ts to stay in sync with preview support
-const FILE_PATH_REGEX_SOURCE = `(?:^|[\\s([\\{<])((?:/|~/|\\./|\\.\\./|[A-Za-z0-9_][\\w\\-./@]*)[\\w\\-./@]*\\.(?:${FILE_EXTENSIONS_PATTERN}))(?=[\\s)\\]}\\.,:;!?>]|$)`
+// Optimized to avoid adjacent / nested star-quantifiers (which cause severe regex backtracking overhead).
+const FILE_PATH_REGEX_SOURCE = `(?:^|[\\s([\\{<])((?:/|~/|\\./|\\.\\./|[A-Za-z0-9_])[\\w\\-./@]*\\.(?:${FILE_EXTENSIONS_PATTERN}))(?=[\\s)\\]}\\.,:;!?>]|$)`
 const FILE_PATH_REGEX = new RegExp(FILE_PATH_REGEX_SOURCE, 'gi')
 const FILE_PATH_PRETEST_REGEX = new RegExp(FILE_PATH_REGEX_SOURCE, 'i')
 
@@ -44,6 +45,10 @@ interface CodeRange {
  */
 function findCodeRanges(text: string): CodeRange[] {
   const ranges: CodeRange[] = []
+
+  if (!text.includes('`')) {
+    return ranges;
+  }
 
   // Find fenced code blocks (```...```)
   const fencedRegex = /```[\s\S]*?```/g
@@ -81,6 +86,10 @@ function isInsideCode(pos: number, ranges: CodeRange[]): boolean {
  */
 function findMarkdownLinkRanges(text: string): CodeRange[] {
   const ranges: CodeRange[] = []
+
+  if (!text.includes('[') || !text.includes(']')) {
+    return ranges;
+  }
 
   // Match [text](url) — inline links
   const inlineLinkRegex = /\[(?:[^\[\]]|\\\[|\\\])*\]\([^)]*\)/g
@@ -202,8 +211,12 @@ export function isPlaceholderUrl(url: string): boolean {
  * Converts `[text](https://github.com/...)` → `text`
  * Respects code blocks — links inside fenced or inline code are not touched.
  */
-function stripPlaceholderLinks(text: string): string {
-  const codeRanges = findCodeRanges(text)
+function stripPlaceholderLinks(text: string, precomputedCodeRanges?: CodeRange[]): string {
+  if (!text.includes('[') || !text.includes('/...')) {
+    return text
+  }
+
+  const codeRanges = precomputedCodeRanges || findCodeRanges(text)
   // Match markdown links [text](url) where url contains placeholder patterns
   return text.replace(
     /\[([^\[\]]*)\]\(([^)]*)\)/g,
@@ -226,16 +239,23 @@ function stripPlaceholderLinks(text: string): string {
  * Skips code blocks and already-linked content
  */
 export function preprocessLinks(text: string): string {
-  // First pass: strip markdown links with placeholder/fabricated URLs
-  // (e.g., AI-generated `[commit](https://github.com/...)` → `\`commit\``)
-  text = stripPlaceholderLinks(text)
-
   // Quick check - if no potential links, return early
-  if (!linkify.pretest(text) && !FILE_PATH_PRETEST_REGEX.test(text)) {
+  const maybeHasLinks = linkify.pretest(text) || FILE_PATH_PRETEST_REGEX.test(text)
+  if (!maybeHasLinks && !text.includes('/...')) {
     return text
   }
 
   const codeRanges = findCodeRanges(text)
+
+  // First pass: strip markdown links with placeholder/fabricated URLs
+  // (e.g., AI-generated `[commit](https://github.com/...)` → `\`commit\``)
+  // Pass the already computed codeRanges to avoid recalculating
+  text = stripPlaceholderLinks(text, codeRanges)
+
+  if (!maybeHasLinks) {
+    return text
+  }
+
   const markdownLinkRanges = findMarkdownLinkRanges(text)
   const links = detectLinks(text)
 

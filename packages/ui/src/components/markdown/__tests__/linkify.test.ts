@@ -270,3 +270,27 @@ describe('isFilePathTarget', () => {
     expect(isFilePathTarget('not a link at all')).toBe(false)
   })
 })
+
+// ============================================================================
+// performance optimization benchmark
+// ============================================================================
+
+describe('preprocessLinks performance', () => {
+  it('efficiently handles massive payloads without regex or loop overhead', () => {
+    // Construct a large body of text (e.g., 500 lines) with no links, code blocks, or backticks/brackets
+    const baseLine = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore.'
+    const payload = Array(500).fill(baseLine).join('\n')
+
+    const start = performance.now()
+    // Run multiple iterations to see microsecond-level differences
+    for (let i = 0; i < 50; i++) {
+      preprocessLinks(payload)
+    }
+    const duration = performance.now() - start
+
+    // The entire benchmark across 50 iterations of 500 lines should take under 300ms even in sandboxed testing runtimes.
+    // With early-return shortcuts, it executes in milliseconds.
+    expect(duration).toBeLessThan(300)
+    console.log(`[Performance Benchmark] preprocessLinks 50 iterations of 500 lines took: ${duration.toFixed(2)}ms`)
+  })
+})
