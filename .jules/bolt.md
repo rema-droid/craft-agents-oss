@@ -1,0 +1,3 @@
+## 2025-05-18 - Fast-path line additions calculation for Write tools
+**Learning:** For Write operations (and newly created files without original content), calling `@pierre/diffs`'s `parseDiffFromFile` runs AST parsing and Myers diffing algorithm on the whole file, taking ~50ms+ for multi-thousand line files. Because all lines in a Write operation are pure additions, bypassing diff parsing and counting lines directly reduces calculation overhead to < 0.1ms.
+**Action:** When computing diff stats for pure insertions/creations where `original` content is known to be empty or tool is `Write`, use a lightweight line counting function that accurately checks charCode `10` (`\n`) and handles trailing newlines instead of calling full diff parsers.

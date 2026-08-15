@@ -119,12 +119,32 @@ function createFileSections(changes: FileChange[], consolidated: boolean): FileS
   }))
 }
 
+/** Fast helper to count lines in a string, accurately handling trailing newlines */
+function countLines(str: string): number {
+  if (!str) return 0
+  let lines = 0
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) === 10) lines++
+  }
+  if (str.charCodeAt(str.length - 1) !== 10) {
+    lines++
+  }
+  return lines
+}
+
 /** Compute diff stats for a single change */
 function computeChangeStats(change: FileChange): { additions: number; deletions: number } {
   // Handle Codex format: unified diff string
   if (change.unifiedDiff) {
     const stats = getUnifiedDiffStats(change.unifiedDiff, change.filePath)
     return stats || { additions: 0, deletions: 0 }
+  }
+
+  // Bolt Performance Optimization:
+  // For Write tools (or new files with empty original content), every line in modified is an addition.
+  // Bypassing parseDiffFromFile avoids heavy AST/diffing overhead for large files.
+  if (change.toolType === 'Write' || !change.original) {
+    return { additions: countLines(change.modified), deletions: 0 }
   }
 
   // Handle Claude Code format: original/modified strings
