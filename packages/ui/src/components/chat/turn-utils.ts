@@ -20,6 +20,32 @@ export type { ActivityItem }
 // ============================================================================
 
 /**
+ * Fast O(N) check to see if an array with timestamp properties is chronologically sorted.
+ * Avoids O(N log N) sorting and unnecessary array copies when already in order.
+ */
+export function isChronologicallySorted<T extends { timestamp: number }>(items: T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    if (items[i - 1]!.timestamp > items[i]!.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
+ * Fast O(N) check to see if an array with timestamp properties is reverse chronologically sorted.
+ * Avoids O(N log N) sorting and unnecessary array copies when already in order.
+ */
+export function isReverseChronologicallySorted<T extends { timestamp: number }>(items: T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    if (items[i - 1]!.timestamp < items[i]!.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
  * Strip error wrapper tags and prefixes from tool error messages.
  * The Claude Agent SDK wraps errors in tags like <error><tool_use_error>...</tool_use_error></error>
  * which aren't user-friendly. Additionally, errorResponse() and blockWithReason() prefix
@@ -298,7 +324,9 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
   // Find all TodoWrite tool results, get the latest one
   const todoWriteActivities = activities
     .filter(a => a.toolName === 'TodoWrite' && a.status === 'completed' && a.content)
-    .sort((a, b) => b.timestamp - a.timestamp) // Most recent first
+  if (!isReverseChronologicallySorted(todoWriteActivities)) {
+    todoWriteActivities.sort((a, b) => b.timestamp - a.timestamp) // Most recent first
+  }
 
   const latestActivity = todoWriteActivities[0]
   if (!latestActivity) return undefined
@@ -345,8 +373,10 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
  */
 export function groupMessagesByTurn(messages: Message[]): Turn[] {
   // Sort by timestamp for correct chronological order
-  // This ensures correct turn grouping even if messages are added out of order during streaming
-  const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
+  // Fast O(N) check avoids O(N log N) sort and array copy when already ordered
+  const sortedMessages = isChronologicallySorted(messages)
+    ? messages
+    : [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   const turns: Turn[] = []
   let currentTurn: AssistantTurn | null = null
@@ -354,9 +384,10 @@ export function groupMessagesByTurn(messages: Message[]): Turn[] {
   const flushCurrentTurn = (interrupted = false) => {
     if (currentTurn) {
       // Sort activities by timestamp to ensure correct chronological order
-      // This is necessary because buffering can delay when messages are added
-      // to the array, causing commentary to appear after tools that started later
-      currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      // Fast O(N) check avoids O(N log N) sorting when activities are already in order
+      if (!isChronologicallySorted(currentTurn.activities)) {
+        currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      }
 
       // Calculate nesting depths for parent-child tool relationships
       calculateActivityDepths(currentTurn.activities)
@@ -1148,10 +1179,14 @@ export function groupActivitiesByParent(
         }
       }
 
+      const sortedChildren = isChronologicallySorted(children)
+        ? children
+        : [...children].sort((a, b) => a.timestamp - b.timestamp)
+
       result.push({
         type: 'group',
         parent: activity,
-        children: children.sort((a, b) => a.timestamp - b.timestamp),
+        children: sortedChildren,
         taskOutputData,
       })
     } else {
