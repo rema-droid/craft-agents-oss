@@ -61,15 +61,26 @@ export function CollapsibleSection({
   const isExpanded = !isCollapsed
   const hasContent = content.length > 0
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (hasContent && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault()
+      onToggle(sectionId)
+    }
+  }
+
   return (
     <div className="markdown-collapsible-section" data-section-id={sectionId}>
       {/* Heading with toggle trigger */}
       <div
         className={cn(
-          'relative group',
-          hasContent && 'cursor-pointer'
+          'relative group rounded-xs',
+          hasContent && 'cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
         )}
+        role={hasContent ? 'button' : undefined}
+        tabIndex={hasContent ? 0 : undefined}
+        aria-expanded={hasContent ? isExpanded : undefined}
         onClick={() => hasContent && onToggle(sectionId)}
+        onKeyDown={handleKeyDown}
       >
         {/* Chevron - always visible when collapsed, hover-only when expanded */}
         <motion.div
@@ -80,7 +91,7 @@ export function CollapsibleSection({
             'absolute -left-4 top-[5px] select-none transition-opacity',
             !hasContent && 'opacity-0',
             hasContent && isCollapsed && 'opacity-100',
-            hasContent && isExpanded && 'opacity-0 group-hover:opacity-100'
+            hasContent && isExpanded && 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'
           )}
         >
           <ChevronRight className="h-3 w-3 text-muted-foreground" />
