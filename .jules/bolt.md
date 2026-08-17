@@ -1,0 +1,3 @@
+## 2025-05-20 - Fast-path chronological ordering check in TurnCard
+**Learning:** In streaming chat applications where messages and activities are naturally appended sequentially, calling `[...activities].sort()` inside `useMemo` on every render causes unnecessary shallow array copies and $O(n \log n)$ sorting computations.
+**Action:** Use an inline linear $O(n)$ check (`activities[i].timestamp < activities[i - 1].timestamp`) to verify if the array is already sorted chronologically. If true, return `activities` directly to eliminate array allocation and sorting overhead during frequent streaming re-renders.
