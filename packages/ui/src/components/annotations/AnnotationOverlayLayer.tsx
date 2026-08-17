@@ -68,6 +68,7 @@ export function AnnotationOverlayLayer({
             type="button"
             data-ca-annotation-id={chip.id}
             data-ca-annotation-index={String(chip.index)}
+            aria-label={tooltipText || `Annotation ${chip.sentFollowUp ? 'info' : chip.index}`}
             aria-disabled={!canOpenChip}
             onClick={canOpenChip ? (event) => {
               const rect = event.currentTarget.getBoundingClientRect()
@@ -79,7 +80,11 @@ export function AnnotationOverlayLayer({
                 mode: interaction.openMode,
               })
             } : undefined}
-            className={cn(chipVisual.className, !canOpenChip && 'cursor-default')}
+            className={cn(
+              chipVisual.className,
+              'pointer-events-auto focus:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+              !canOpenChip && 'cursor-default'
+            )}
             style={{
               left: chip.left,
               top: chip.top,
