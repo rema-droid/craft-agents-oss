@@ -122,8 +122,23 @@ function stripMarkdown(text: string): string {
 }
 
 /**
+ * Fast helper to count lines in a string without creating an array of lines.
+ */
+function countLines(str: string): number {
+  if (!str) return 0
+  let lines = 1
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) === 10) {
+      lines++
+    }
+  }
+  return lines
+}
+
+/**
  * Compute diff stats for Edit/Write tool inputs.
- * Uses @pierre/diffs for accurate line-by-line diff calculation.
+ * Uses @pierre/diffs for accurate line-by-line diff calculation for edits,
+ * with fast short-circuits for Write operations and unchanged strings.
  *
  * Supports both:
  * - Claude Code format: { file_path, old_string, new_string }
@@ -161,6 +176,7 @@ function computeEditWriteDiffStats(
     const oldString = (toolInput.old_string as string) ?? ''
     const newString = (toolInput.new_string as string) ?? ''
     if (!oldString && !newString) return null
+    if (oldString === newString) return { additions: 0, deletions: 0 }
 
     const oldFile: FileContents = { name: 'file', contents: oldString, lang: 'text' }
     const newFile: FileContents = { name: 'file', contents: newString, lang: 'text' }
@@ -173,10 +189,8 @@ function computeEditWriteDiffStats(
     if (!content) return null
 
     // For Write, everything is an addition (new file content)
-    const oldFile: FileContents = { name: 'file', contents: '', lang: 'text' }
-    const newFile: FileContents = { name: 'file', contents: content, lang: 'text' }
-    const fileDiff = parseDiffFromFile(oldFile, newFile)
-    return getDiffStats(fileDiff)
+    // Fast path: bypass @pierre/diffs parsing for file creations
+    return { additions: countLines(content), deletions: 0 }
   }
 
   return null
