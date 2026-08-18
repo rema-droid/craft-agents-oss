@@ -38,6 +38,7 @@ export function AcceptPlanDropdown({
   const [position, setPosition] = useState<{ top: number; left: number } | null>(null)
   const triggerRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
+  const firstOptionRef = useRef<HTMLButtonElement>(null)
 
   // Calculate menu position relative to trigger
   // Prefers below the button, falls back to above if insufficient space
@@ -108,14 +109,17 @@ export function AcceptPlanDropdown({
     onAcceptWithCompact()
   }, [handleClose, onAcceptWithCompact])
 
-  // Update position when opening
+  // Update position when opening and focus first option
   useEffect(() => {
     if (isOpen) {
       updatePosition()
+      requestAnimationFrame(() => {
+        firstOptionRef.current?.focus()
+      })
     }
   }, [isOpen, updatePosition])
 
-  // Click outside detection
+  // Click outside and keyboard navigation detection
   useEffect(() => {
     if (!isOpen) return
 
@@ -130,18 +134,41 @@ export function AcceptPlanDropdown({
       }
     }
 
-    const handleEscape = (e: KeyboardEvent) => {
+    const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         handleClose()
+        return
+      }
+
+      if (!menuRef.current) return
+      const buttons = Array.from(menuRef.current.querySelectorAll<HTMLButtonElement>('button:not([disabled])'))
+      if (buttons.length === 0) return
+
+      const currentIndex = buttons.indexOf(document.activeElement as HTMLButtonElement)
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault()
+        const nextIndex = currentIndex < buttons.length - 1 ? currentIndex + 1 : 0
+        buttons[nextIndex]?.focus()
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault()
+        const prevIndex = currentIndex > 0 ? currentIndex - 1 : buttons.length - 1
+        buttons[prevIndex]?.focus()
+      } else if (e.key === 'Home') {
+        e.preventDefault()
+        buttons[0]?.focus()
+      } else if (e.key === 'End') {
+        e.preventDefault()
+        buttons[buttons.length - 1]?.focus()
       }
     }
 
     document.addEventListener('mousedown', handleClickOutside)
-    document.addEventListener('keydown', handleEscape)
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
-      document.removeEventListener('keydown', handleEscape)
+      document.removeEventListener('keydown', handleKeyDown)
     }
   }, [isOpen, handleClose])
 
@@ -155,9 +182,13 @@ export function AcceptPlanDropdown({
       >
         <button
           type="button"
+          aria-label="Accept plan options"
+          aria-haspopup="true"
+          aria-expanded={isOpen}
           className={cn(
             "h-[28px] pl-2.5 pr-2 text-xs font-medium rounded-[6px] flex items-center gap-1.5 transition-all",
             "bg-success/5 text-success hover:bg-success/10 shadow-tinted",
+            "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             className
           )}
           style={{ '--shadow-color': '34, 136, 82' } as React.CSSProperties}
@@ -177,6 +208,7 @@ export function AcceptPlanDropdown({
       {isOpen && position && ReactDOM.createPortal(
         <div
           ref={menuRef}
+          role="menu"
           className={cn(
             "fixed z-50 min-w-[280px] p-1.5",
             "bg-background rounded-[8px] shadow-strong border border-border/50",
@@ -186,11 +218,14 @@ export function AcceptPlanDropdown({
         >
           {/* Option 1: Accept (execute immediately) */}
           <button
+            ref={firstOptionRef}
             type="button"
+            role="menuitem"
             onClick={handleSelectAccept}
             className={cn(
               "flex flex-col w-full px-3 py-2 text-left rounded-[6px]",
-              "hover:bg-foreground/[0.05] focus:bg-foreground/[0.05] focus:outline-none",
+              "hover:bg-foreground/[0.05] focus:bg-foreground/[0.05]",
+              "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               "transition-colors"
             )}
           >
@@ -203,10 +238,12 @@ export function AcceptPlanDropdown({
           {/* Option 2: Accept & Compact */}
           <button
             type="button"
+            role="menuitem"
             onClick={handleSelectCompact}
             className={cn(
               "flex flex-col w-full px-3 py-2 text-left rounded-[6px]",
-              "hover:bg-foreground/[0.05] focus:bg-foreground/[0.05] focus:outline-none",
+              "hover:bg-foreground/[0.05] focus:bg-foreground/[0.05]",
+              "focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               "transition-colors"
             )}
           >
