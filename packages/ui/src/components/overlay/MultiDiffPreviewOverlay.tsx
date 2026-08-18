@@ -91,6 +91,20 @@ interface FileSection {
 }
 
 /**
+ * Fast helper to count lines in a string without creating an array of lines.
+ */
+function countLines(str: string): number {
+  if (!str) return 0
+  let lines = 1
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) === 10) {
+      lines++
+    }
+  }
+  return lines
+}
+
+/**
  * Groups changes into file sections.
  * In consolidated mode, changes to the same file are grouped together.
  * In non-consolidated mode, each change is its own section.
@@ -125,6 +139,16 @@ function computeChangeStats(change: FileChange): { additions: number; deletions:
   if (change.unifiedDiff) {
     const stats = getUnifiedDiffStats(change.unifiedDiff, change.filePath)
     return stats || { additions: 0, deletions: 0 }
+  }
+
+  // Fast path for Write tool calls or empty-origin creations
+  if (change.toolType === 'Write' || !change.original) {
+    return { additions: countLines(change.modified), deletions: 0 }
+  }
+
+  // Fast path for identical contents
+  if (change.original === change.modified) {
+    return { additions: 0, deletions: 0 }
   }
 
   // Handle Claude Code format: original/modified strings
