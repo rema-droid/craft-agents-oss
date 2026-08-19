@@ -162,11 +162,14 @@ function FilePathBadge({ filePath }: FilePathBadgeProps) {
           <DropdownMenuTrigger asChild>
             {/* Badge that responds to left-click (dropdown) and right-click (context menu) */}
             <button
+              type="button"
+              aria-label={`File options for ${display}`}
               className={cn(
                 'flex items-center gap-1.5 h-[26px] px-2.5 rounded-[6px]',
                 'font-sans text-[13px] font-medium text-foreground/70',
                 'bg-background shadow-minimal',
-                'min-w-0 cursor-pointer group'
+                'min-w-0 cursor-pointer group',
+                'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
               )}
               title={filePath}
             >
@@ -219,7 +222,9 @@ export function FullscreenOverlayBaseHeader({
     <>
       {copyContent != null && (
         <button
+          type="button"
           onClick={handleCopy}
+          aria-label={copied ? 'Copied!' : 'Copy all'}
           className={cn(
             'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
             'opacity-70 hover:opacity-100 transition-opacity',
