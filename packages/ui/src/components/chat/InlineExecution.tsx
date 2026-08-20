@@ -109,7 +109,7 @@ export function InlineExecution({
             type="button"
             onClick={onCancel}
             className={cn(
-              "text-muted-foreground hover:text-foreground transition-colors",
+              "px-2 py-0.5 rounded text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               SIZE_CONFIG.fontSize
             )}
           >
@@ -145,7 +145,7 @@ export function InlineExecution({
             type="button"
             onClick={onDismiss}
             className={cn(
-              "flex items-center gap-1 px-2 py-1 rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors",
+              "flex items-center gap-1 px-2 py-1 rounded-md bg-success/10 text-success hover:bg-success/20 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               SIZE_CONFIG.fontSize
             )}
           >
@@ -181,7 +181,7 @@ export function InlineExecution({
           type="button"
           onClick={onDismiss}
           className={cn(
-            "flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors",
+            "flex items-center gap-1 px-2 py-0.5 rounded text-muted-foreground hover:text-foreground transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
             SIZE_CONFIG.fontSize
           )}
         >
@@ -193,7 +193,7 @@ export function InlineExecution({
             type="button"
             onClick={onRetry}
             className={cn(
-              "px-2 py-1 rounded-md bg-accent/10 text-accent hover:bg-accent/20 transition-colors",
+              "px-2 py-1 rounded-md bg-accent/10 text-accent hover:bg-accent/20 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-ring",
               SIZE_CONFIG.fontSize
             )}
           >
