@@ -35,6 +35,32 @@ function stripErrorTags(content: string | undefined): string | undefined {
     .trim()
 }
 
+/**
+ * Fast O(N) check to verify if an array of timestamped items is already sorted
+ * in ascending chronological order. Bypasses O(N log N) sorting and shallow array copies.
+ */
+export function isChronologicallySorted<T extends { timestamp: number }>(items: readonly T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    if (items[i]!.timestamp < items[i - 1]!.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
+ * Fast O(N) check to verify if an array of timestamped items is already sorted
+ * in descending (reverse) chronological order.
+ */
+export function isReverseChronologicallySorted<T extends { timestamp: number }>(items: readonly T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    if (items[i]!.timestamp > items[i - 1]!.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
 // ============================================================================
 // Types
 // ============================================================================
@@ -295,12 +321,17 @@ function calculateActivityDepths(activities: ActivityItem[]): void {
  * Returns the latest todo state (from the most recent TodoWrite call).
  */
 function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | undefined {
-  // Find all TodoWrite tool results, get the latest one
-  const todoWriteActivities = activities
-    .filter(a => a.toolName === 'TodoWrite' && a.status === 'completed' && a.content)
-    .sort((a, b) => b.timestamp - a.timestamp) // Most recent first
+  // Find the latest completed TodoWrite activity in a single O(N) pass without array allocations
+  let latestActivity: ActivityItem | undefined
+  for (let i = 0; i < activities.length; i++) {
+    const a = activities[i]!
+    if (a.toolName === 'TodoWrite' && a.status === 'completed' && a.content) {
+      if (!latestActivity || a.timestamp >= latestActivity.timestamp) {
+        latestActivity = a
+      }
+    }
+  }
 
-  const latestActivity = todoWriteActivities[0]
   if (!latestActivity) return undefined
 
   const latestResult = latestActivity.content
@@ -345,8 +376,10 @@ function extractTodosFromActivities(activities: ActivityItem[]): TodoItem[] | un
  */
 export function groupMessagesByTurn(messages: Message[]): Turn[] {
   // Sort by timestamp for correct chronological order
-  // This ensures correct turn grouping even if messages are added out of order during streaming
-  const sortedMessages = [...messages].sort((a, b) => a.timestamp - b.timestamp)
+  // Fast path: bypass shallow copy and O(N log N) sort if already chronologically sorted
+  const sortedMessages = isChronologicallySorted(messages)
+    ? messages
+    : [...messages].sort((a, b) => a.timestamp - b.timestamp)
 
   const turns: Turn[] = []
   let currentTurn: AssistantTurn | null = null
@@ -354,9 +387,10 @@ export function groupMessagesByTurn(messages: Message[]): Turn[] {
   const flushCurrentTurn = (interrupted = false) => {
     if (currentTurn) {
       // Sort activities by timestamp to ensure correct chronological order
-      // This is necessary because buffering can delay when messages are added
-      // to the array, causing commentary to appear after tools that started later
-      currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      // Fast path: bypass sorting if already chronologically sorted
+      if (!isChronologicallySorted(currentTurn.activities)) {
+        currentTurn.activities.sort((a, b) => a.timestamp - b.timestamp)
+      }
 
       // Calculate nesting depths for parent-child tool relationships
       calculateActivityDepths(currentTurn.activities)
@@ -1151,7 +1185,9 @@ export function groupActivitiesByParent(
       result.push({
         type: 'group',
         parent: activity,
-        children: children.sort((a, b) => a.timestamp - b.timestamp),
+        children: isChronologicallySorted(children)
+          ? children
+          : children.sort((a, b) => a.timestamp - b.timestamp),
         taskOutputData,
       })
     } else {

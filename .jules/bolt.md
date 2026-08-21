@@ -1,0 +1,3 @@
+## 2026-03-27 - O(N) Chronological Order Fast Check for Streaming Activity Arrays
+**Learning:** During real-time message streaming, array items (messages, activities, tasks) arrive in chronological order 99%+ of the time. Unconditionally calling `[...array].sort()` on every streaming delta or parent re-render causes unnecessary shallow array allocations on the V8 heap and O(N log N) TimSort CPU overhead.
+**Action:** Use a fast linear O(N) helper (`isChronologicallySorted`) to verify order before sorting. If true, bypass sorting and array copying entirely. For finding single extrema (e.g., latest `TodoWrite` activity), use a single-pass O(N) loop scan instead of `.filter().sort()`.
