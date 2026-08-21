@@ -73,17 +73,19 @@ function AttachmentBubble({ attachment, onRemove, disabled }: AttachmentBubblePr
 
   return (
     <div className="relative group shrink-0 select-none">
-      {/* Remove button - appears on hover */}
+      {/* Remove button - appears on hover or focus */}
       {!disabled && (
         <button
+          type="button"
           onClick={onRemove}
+          aria-label={`Remove ${attachment.name}`}
           className={cn(
             "absolute -top-1.5 -right-1.5 z-10",
             "h-5 w-5 rounded-full",
             "bg-muted-foreground/90 text-background",
             "flex items-center justify-center",
-            "opacity-0 group-hover:opacity-100 transition-opacity",
-            "hover:bg-muted-foreground"
+            "opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity",
+            "hover:bg-muted-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
           )}
         >
           <X className="h-3 w-3" />
