@@ -1,0 +1,3 @@
+## 2025-05-18 - UserMessageBubble Memoization and Fast-Path Badge Sorting
+**Learning:** Standard `<Markdown>` in `UserMessageBubble` re-runs full remark/rehype parsing on every parent re-render during chat streaming. Switching to `<MemoizedMarkdown>` and wrapping `UserMessageBubble` in `React.memo` avoids repeated Markdown tree parsing and DOM updates for static user messages. Fast-pathing badge sorting (`badges.length <= 1 ? badges : [...]`) eliminates unnecessary array clones and sort operations on single/zero badge items.
+**Action:** Always prefer `<MemoizedMarkdown>` for rendering chat bubbles and message content, wrap message list sub-components in `React.memo`, and fast-path array sorting operations for 0 or 1 item collections.

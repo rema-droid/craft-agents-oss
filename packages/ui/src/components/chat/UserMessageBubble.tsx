@@ -11,11 +11,11 @@
  * - Pending/queued states (Electron only)
  */
 
-import type { ReactNode } from 'react'
+import { memo, type ReactNode } from 'react'
 import type { StoredAttachment, ContentBadge } from '@craft-agent/core'
 import { normalizePath } from '@craft-agent/core/utils'
 import { cn } from '../../lib/utils'
-import { Markdown } from '../markdown'
+import { MemoizedMarkdown } from '../markdown'
 import { FileTypeIcon, getFileTypeLabel } from './attachment-helpers'
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from '../tooltip'
 
@@ -223,19 +223,19 @@ function renderContentWithBadges(
 ): ReactNode {
   if (badges.length === 0) {
     return (
-      <Markdown
+      <MemoizedMarkdown
         mode="minimal"
         onUrlClick={onUrlClick}
         onFileClick={onFileClick}
         className="text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap"
       >
         {content}
-      </Markdown>
+      </MemoizedMarkdown>
     )
   }
 
-  // Sort badges by start position
-  const sortedBadges = [...badges].sort((a, b) => a.start - b.start)
+  // Fast-path sorting badges by start position
+  const sortedBadges = badges.length <= 1 ? badges : [...badges].sort((a, b) => a.start - b.start)
 
   const elements: ReactNode[] = []
   let lastEnd = 0
@@ -246,7 +246,7 @@ function renderContentWithBadges(
       const textBefore = content.slice(lastEnd, badge.start)
       if (textBefore.trim()) {
         elements.push(
-          <Markdown
+          <MemoizedMarkdown
             key={`text-${i}`}
             mode="minimal"
             onUrlClick={onUrlClick}
@@ -254,7 +254,7 @@ function renderContentWithBadges(
             className="inline text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap [&_p]:inline"
           >
             {textBefore}
-          </Markdown>
+          </MemoizedMarkdown>
         )
       }
     }
@@ -282,7 +282,7 @@ function renderContentWithBadges(
     const textAfter = content.slice(lastEnd)
     if (textAfter.trim()) {
       elements.push(
-        <Markdown
+        <MemoizedMarkdown
           key="text-end"
           mode="minimal"
           onUrlClick={onUrlClick}
@@ -290,7 +290,7 @@ function renderContentWithBadges(
           className="inline text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap [&_p]:inline"
         >
           {textAfter}
-        </Markdown>
+        </MemoizedMarkdown>
       )
     }
   }
@@ -320,7 +320,7 @@ export interface UserMessageBubbleProps {
   compactMode?: boolean
 }
 
-export function UserMessageBubble({
+export const UserMessageBubble = memo(function UserMessageBubble({
   content,
   className,
   onUrlClick,
@@ -343,9 +343,9 @@ export function UserMessageBubble({
   // Each badge has start/end positions marking where to remove content
   let displayContent = content
   if (hasEditRequestBadges) {
-    // Sort badges by start position descending so we can remove from end to start
+    // Fast-path sorting badges by start position descending so we can remove from end to start
     // (this preserves positions for earlier removals)
-    const sortedBadges = [...editRequestBadges].sort((a, b) => b.start - a.start)
+    const sortedBadges = editRequestBadges.length <= 1 ? editRequestBadges : [...editRequestBadges].sort((a, b) => b.start - a.start)
     for (const badge of sortedBadges) {
       displayContent = displayContent.slice(0, badge.start) + displayContent.slice(badge.end)
     }
@@ -433,14 +433,14 @@ export function UserMessageBubble({
         {hasInlineBadges
           ? renderContentWithBadges(displayContent, inlineBadges, onUrlClick, onFileClick)
           : (
-            <Markdown
+            <MemoizedMarkdown
               mode="minimal"
               onUrlClick={onUrlClick}
               onFileClick={onFileClick}
               className="text-sm [&_a]:underline [&_code]:bg-foreground/10 [&_p]:whitespace-pre-wrap"
             >
               {displayContent}
-            </Markdown>
+            </MemoizedMarkdown>
           )
         }
       </div>
@@ -453,4 +453,4 @@ export function UserMessageBubble({
       )}
     </div>
   )
-}
+})
