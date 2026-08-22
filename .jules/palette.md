@@ -1,0 +1,3 @@
+## 2025-05-18 - Keyboard Navigation & Screen Reader Support for Chat File Badges & Attachments
+**Learning:** Clickable inline file badges and user message attachment previews rendered as non-button `span` or `div` containers lacked keyboard tab indices (`tabIndex={0}`), `Enter`/`Space` key handlers (`onKeyDown`), `aria-label` attributes, and visual focus rings (`focus-visible:ring-1 focus-visible:ring-ring`), preventing keyboard and screen reader users from opening files.
+**Action:** When making custom inline elements or container elements interactive via `onClick`, always provide `role="button"`, `tabIndex={0}`, an `onKeyDown` handler listening for `Enter`/`Space`, descriptive `aria-label` text, and `focus-visible:ring-1 focus-visible:ring-ring` focus indicators.
