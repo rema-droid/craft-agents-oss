@@ -173,13 +173,23 @@ function InlineFileBadge({
   const tooltipPath = normalizePath(rawPath).replace(/^.*\.craft-agent\/workspaces\/[^/]+\/(sessions\/[^/]+\/)?/, '')
   const isClickable = !!badge.filePath && !!onFileClick
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (isClickable && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault()
+      onFileClick!(badge.filePath!)
+    }
+  }
+
   const badgeContent = (
     <span
       role={isClickable ? 'button' : undefined}
+      tabIndex={isClickable ? 0 : undefined}
       onClick={() => isClickable && onFileClick!(badge.filePath!)}
+      onKeyDown={handleKeyDown}
+      aria-label={isClickable ? `Open file ${badge.label}` : undefined}
       className={cn(
         "inline-flex items-center gap-1 h-[22px] px-1.5 mx-0.5 rounded-[5px] bg-background shadow-minimal text-[12px] align-middle",
-        isClickable && "hover:bg-foreground/5 transition-colors cursor-pointer"
+        isClickable && "hover:bg-foreground/5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
       )}
       style={{ verticalAlign: 'middle', transform: 'translateY(-1px)' }}
     >
@@ -360,12 +370,27 @@ export function UserMessageBubble({
           {attachments!.map((att, i) => {
             const isImage = att.type === 'image'
             const hasThumbnail = !!att.thumbnailBase64
+            const isClickable = !!att.storedPath && !!onFileClick
+
+            const handleKeyDown = (e: React.KeyboardEvent) => {
+              if (isClickable && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault()
+                onFileClick!(att.storedPath!)
+              }
+            }
 
             return (
               <div
                 key={att.id || i}
-                className="shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
-                onClick={() => att.storedPath && onFileClick?.(att.storedPath)}
+                role={isClickable ? 'button' : undefined}
+                tabIndex={isClickable ? 0 : undefined}
+                onClick={() => isClickable && onFileClick!(att.storedPath!)}
+                onKeyDown={handleKeyDown}
+                aria-label={isClickable ? `Open attachment ${att.name}` : undefined}
+                className={cn(
+                  "shrink-0 rounded-[8px]",
+                  isClickable && "cursor-pointer hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                )}
                 title={`Click to open ${att.name}`}
               >
                 {isImage ? (
