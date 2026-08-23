@@ -2815,11 +2815,20 @@ export const TurnCard = React.memo(function TurnCard({
   )
 
   // Sort activities by timestamp for correct chronological order
-  // This handles the live streaming case (turn-utils sorts on flush for completed turns)
-  const allSortedActivities = useMemo(
-    () => [...activities].sort((a, b) => a.timestamp - b.timestamp),
-    [activities]
-  )
+  // Fast path optimization: Check if activities are already sorted in O(N) time
+  // to avoid O(N log N) sorting and unnecessary shallow array allocation [...activities]
+  const allSortedActivities = useMemo(() => {
+    let isSorted = true
+    for (let i = 1; i < activities.length; i++) {
+      const prev = activities[i - 1]
+      const curr = activities[i]
+      if (prev && curr && curr.timestamp < prev.timestamp) {
+        isSorted = false
+        break
+      }
+    }
+    return isSorted ? activities : [...activities].sort((a, b) => a.timestamp - b.timestamp)
+  }, [activities])
 
   // Separate plan activities from regular activities
   // Plans are rendered as full ResponseCards, not in the collapsible activities section
