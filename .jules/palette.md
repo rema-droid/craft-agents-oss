@@ -1,0 +1,3 @@
+## 2025-05-18 - Accessibility and Focus Indicators for Markdown Block Controls and Overlay Errors
+**Learning:** Icon-only buttons embedded in hover-activated container cards (e.g. `opacity-0 group-hover:opacity-100`) are invisible to keyboard-only users Tabbing through document trees unless `focus-visible:opacity-100` and `focus-visible:ring-1` are explicitly defined. Furthermore, error banners in modal preview overlays need `role="alert"` and `aria-live="assertive"` so screen reader users are alerted when file reads or renders fail.
+**Action:** Always pair `group-hover:opacity-100` with `focus-visible:opacity-100` and `focus-visible:ring-1`, and add `role="alert"` + `aria-live="assertive"` on error banner containers.

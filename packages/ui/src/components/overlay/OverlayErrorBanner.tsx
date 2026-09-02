@@ -20,7 +20,7 @@ export interface OverlayErrorBannerProps {
 
 export function OverlayErrorBanner({ label, message }: OverlayErrorBannerProps) {
   return (
-    <div className="w-full max-w-[850px] mx-auto">
+    <div className="w-full max-w-[850px] mx-auto" role="alert" aria-live="assertive">
       <div
         className="px-4 py-3 rounded-[8px] bg-[color-mix(in_oklab,var(--destructive)_5%,var(--background))] shadow-tinted"
         style={{ '--shadow-color': 'var(--destructive-rgb)' } as React.CSSProperties}

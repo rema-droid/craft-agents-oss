@@ -276,6 +276,8 @@ export function MarkdownSpreadsheetBlock({ code, className }: MarkdownSpreadshee
       <div className={cn('relative group rounded-[8px] overflow-hidden border bg-muted/10', className)}>
         {/* Expand button */}
         <button
+          type="button"
+          aria-label="View Fullscreen"
           onClick={() => setIsFullscreen(true)}
           className={cn(
             "absolute top-[7px] right-2 p-1 rounded-[6px] transition-all z-10 select-none",
