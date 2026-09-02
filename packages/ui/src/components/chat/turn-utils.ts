@@ -20,6 +20,21 @@ export type { ActivityItem }
 // ============================================================================
 
 /**
+ * Fast O(N) check to determine if an array of items with timestamps is already chronologically sorted.
+ * Bypasses O(N log N) sorting calculations and array allocations when items are already in order.
+ */
+export function isChronologicallySorted<T extends { timestamp: number }>(items: readonly T[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    const prev = items[i - 1]
+    const curr = items[i]
+    if (prev && curr && curr.timestamp < prev.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
  * Strip error wrapper tags and prefixes from tool error messages.
  * The Claude Agent SDK wraps errors in tags like <error><tool_use_error>...</tool_use_error></error>
  * which aren't user-friendly. Additionally, errorResponse() and blockWithReason() prefix
