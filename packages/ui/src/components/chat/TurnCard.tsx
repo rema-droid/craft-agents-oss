@@ -35,7 +35,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, isChronologicallySorted, type ActivityGroup, type AssistantTurn } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -2815,9 +2815,9 @@ export const TurnCard = React.memo(function TurnCard({
   )
 
   // Sort activities by timestamp for correct chronological order
-  // This handles the live streaming case (turn-utils sorts on flush for completed turns)
+  // Fast-path: Skip array allocation and O(N log N) sorting if activities are already chronologically sorted (typical case)
   const allSortedActivities = useMemo(
-    () => [...activities].sort((a, b) => a.timestamp - b.timestamp),
+    () => isChronologicallySorted(activities) ? activities : [...activities].sort((a, b) => a.timestamp - b.timestamp),
     [activities]
   )
 
