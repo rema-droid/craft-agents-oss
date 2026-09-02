@@ -539,6 +539,8 @@ export function MarkdownDatatableBlock({ code, className }: MarkdownDatatableBlo
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <button
+          type="button"
+          aria-label="Table Controls"
           className={cn(
             'p-1 rounded-[6px] transition-all select-none',
             'bg-background shadow-minimal',
@@ -670,6 +672,8 @@ export function MarkdownDatatableBlock({ code, className }: MarkdownDatatableBlo
 
         {/* Expand button */}
         <button
+          type="button"
+          aria-label="View Fullscreen"
           onClick={() => setIsFullscreen(true)}
           className={cn(
             "absolute top-[7px] right-2 p-1 rounded-[6px] transition-all z-10 select-none",

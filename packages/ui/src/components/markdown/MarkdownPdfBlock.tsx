@@ -177,6 +177,8 @@ export function MarkdownPdfBlock({ code, className, onCreateRegionAnnotation: _o
           <div className="flex items-center gap-1">
             <ItemNavigator items={items} activeIndex={activeIndex} onSelect={setActiveIndex} />
             <button
+              type="button"
+              aria-label="View Fullscreen"
               onClick={() => setIsFullscreen(true)}
               className={cn(
                 "p-1 rounded-[6px] transition-all select-none",

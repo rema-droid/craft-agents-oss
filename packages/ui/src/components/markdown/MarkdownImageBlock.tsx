@@ -224,6 +224,8 @@ export function MarkdownImageBlock({ code, className, onCreateRegionAnnotation: 
       <div className={cn('relative group rounded-[8px] overflow-visible', className)}>
         <div className="relative h-[320px] overflow-visible flex items-center justify-center p-3">
           <button
+            type="button"
+            aria-label="View Fullscreen"
             onClick={() => setIsFullscreen(true)}
             className={cn(
               'absolute right-2 top-2 z-10 p-1 rounded-[6px] transition-all select-none',
