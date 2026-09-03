@@ -56,6 +56,12 @@ export interface AnsiSpan {
  * Parse ANSI escape codes and convert to styled spans
  */
 export function parseAnsi(input: string): AnsiSpan[] {
+  if (!input) return []
+  // Fast path: plain text without ANSI escape sequences skips regex matching completely
+  if (!input.includes('\x1b')) {
+    return [{ text: input }]
+  }
+
   const result: AnsiSpan[] = []
   // Match ANSI escape sequences: ESC[...m
   const regex = /\x1b\[([0-9;]*)m/g
@@ -118,16 +124,40 @@ export function parseAnsi(input: string): AnsiSpan[] {
  * Strip ANSI escape codes from text (for copying)
  */
 export function stripAnsi(input: string): string {
+  if (!input || !input.includes('\x1b')) return input
   return input.replace(/\x1b\[[0-9;]*m/g, '')
 }
 
 /**
  * Check if output looks like grep content output (with line numbers)
  * Pattern: starts with lines like "123:" (match) or "123-" (context)
+ * Capped to scan at most the first 5 lines iteratively without string slices or regexes.
  */
 export function isGrepContentOutput(output: string): boolean {
-  const lines = output.split('\n').slice(0, 5) // Check first 5 lines
-  return lines.some(line => /^\d+[:\-]/.test(line))
+  if (!output) return false
+  let start = 0
+  const len = output.length
+
+  for (let i = 0; i < 5; i++) {
+    let pos = start
+    // Scan ASCII digits ('0'-'9', char codes 48-57)
+    while (pos < len && output.charCodeAt(pos) >= 48 && output.charCodeAt(pos) <= 57) {
+      pos++
+    }
+    // If we found at least one digit followed by ':' (58) or '-' (45)
+    if (pos > start && pos < len) {
+      const sep = output.charCodeAt(pos)
+      if (sep === 58 || sep === 45) {
+        return true
+      }
+    }
+
+    const nextLine = output.indexOf('\n', start)
+    if (nextLine === -1) break
+    start = nextLine + 1
+  }
+
+  return false
 }
 
 export interface GrepLine {
@@ -136,17 +166,25 @@ export interface GrepLine {
   content: string
 }
 
+const GREP_LINE_REGEX = /^(\d+)([:-])(.*)$/
+
 /**
  * Parse grep content output into structured lines
  */
 export function parseGrepOutput(output: string): GrepLine[] {
+  if (!output) return []
   return output.split('\n').map(line => {
-    const match = line.match(/^(\d+)([:])(.*)$/)
-    const context = line.match(/^(\d+)(-)(.*)$/)
-    if (match && match[1] && match[3] !== undefined) {
-      return { lineNum: match[1], isMatch: true, content: match[3] }
-    } else if (context && context[1] && context[3] !== undefined) {
-      return { lineNum: context[1], isMatch: false, content: context[3] }
+    // Quick check: grep line numbers always start with ASCII digits '0'-'9' (48-57)
+    const firstCode = line.charCodeAt(0)
+    if (firstCode >= 48 && firstCode <= 57) {
+      const match = line.match(GREP_LINE_REGEX)
+      if (match) {
+        return {
+          lineNum: match[1],
+          isMatch: match[2] === ':',
+          content: match[3],
+        }
+      }
     }
     return { lineNum: '', isMatch: false, content: line }
   })
