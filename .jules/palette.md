@@ -1,0 +1,3 @@
+## 2025-05-18 - Keyboard Navigation for Image Card Stacks
+**Learning:** Motion-animated layered UI components (like card stacks or coverflows) often rely on drag/swipe mouse gestures and tap events, leaving keyboard and screen reader users unable to browse stacked items or trigger view actions.
+**Action:** When creating gesture-driven card stacks, always attach `tabIndex={isTopCard ? 0 : -1}`, `role="button"`, descriptive `aria-label` position & navigation instructions, `onKeyDown` handlers (`ArrowRight`/`Space` to advance, `Enter` to activate action), and visible focus rings (`focus-visible:ring-2`) to the top card.

@@ -171,12 +171,33 @@ function StackImage({
   const stackLift = maxStackOffset * 0.45
   const y = stackPosition * depthStep - stackLift
 
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (!isTopCard) return
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault()
+      setNextImage()
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      onTopCardTap?.()
+    }
+  }
+
   return (
     <motion.li
+      tabIndex={isTopCard ? 0 : -1}
+      role={isTopCard ? 'button' : undefined}
+      aria-label={
+        isTopCard
+          ? totalImages > 1
+            ? `${alt} (${currentIndex + 1} of ${totalImages}). Press Space or Right Arrow to next card, Enter to view.`
+            : alt
+          : undefined
+      }
       className={cn(
         'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2',
         'overflow-hidden rounded-[10px] bg-background will-change-transform',
-        'shadow-[1px_3px_8px_rgba(0,0,0,0.28)]'
+        'shadow-[1px_3px_8px_rgba(0,0,0,0.28)]',
+        'focus:outline-none focus-visible:ring-2 focus-visible:ring-ring'
       )}
       style={{
         width: 'auto',
@@ -206,6 +227,7 @@ function StackImage({
         if (Date.now() - lastDragAtRef.current < 260) return
         onTopCardTap?.()
       }}
+      onKeyDown={handleKeyDown}
     >
       <img
         src={src}
