@@ -1,0 +1,4 @@
+## 2025-05-18 - Electron RPC git.GET_BRANCH Workspace and Path Traversal Guard Alignment
+**Vulnerability:** The `git.GET_BRANCH` handler in Electron main process (`apps/electron/src/main/handlers/system.ts`) executed `execSync('git rev-parse --abbrev-ref HEAD', { cwd: dirPath, ... })` with an untrusted directory path parameter without checking if the target path was within allowed local directories or if the workspace was local vs remote.
+**Learning:** RPC handlers executing subprocesses with working directories (`cwd`) derived from user or client parameters must always enforce path validation and local workspace assertions to prevent directory traversal or executing context commands outside authorized boundaries.
+**Prevention:** Apply `assertLocalWorkspace` and `validateFilePath` across all system handlers taking file or folder paths before invoking shell/exec processes.
