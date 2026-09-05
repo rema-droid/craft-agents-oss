@@ -178,11 +178,12 @@ export function FilterableSelectPopover<T>({
                 onChange={(e) => setFilter(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 placeholder={filterPlaceholder}
+                aria-label={filterPlaceholder}
                 className="w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground placeholder:select-none"
               />
             </div>
 
-            <div ref={listRef} className="max-h-[240px] overflow-y-auto p-1">
+            <div ref={listRef} role="listbox" className="max-h-[240px] overflow-y-auto p-1">
               {!hasResults ? (
                 <div className="px-3 py-2 text-xs text-muted-foreground select-none">
                   {noResultsState ?? 'No matching items.'}
@@ -195,6 +196,9 @@ export function FilterableSelectPopover<T>({
                     <button
                       key={getKey(item)}
                       type="button"
+                      role="option"
+                      aria-selected={selected}
+                      aria-label={getLabel(item)}
                       data-highlighted={highlighted}
                       onMouseEnter={() => setHighlightedIndex(index)}
                       onClick={() => handleToggle(item)}
