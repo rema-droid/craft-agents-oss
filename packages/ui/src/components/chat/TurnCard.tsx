@@ -182,6 +182,8 @@ function computeEditWriteDiffStats(
   return null
 }
 
+const EMPTY_PLAN_ACTIVITIES: ActivityItem[] = []
+
 // ============================================================================
 // Size Configuration
 // ============================================================================
@@ -2821,16 +2823,32 @@ export const TurnCard = React.memo(function TurnCard({
     [activities]
   )
 
-  // Separate plan activities from regular activities
-  // Plans are rendered as full ResponseCards, not in the collapsible activities section
-  const planActivities = useMemo(
-    () => allSortedActivities.filter(a => a.type === 'plan'),
-    [allSortedActivities]
-  )
-  const sortedActivities = useMemo(
-    () => allSortedActivities.filter(a => a.type !== 'plan'),
-    [allSortedActivities]
-  )
+  // Separate plan activities from regular activities in a single O(N) pass with fast-path.
+  // Plans are rendered as full ResponseCards, not in the collapsible activities section.
+  const { planActivities, sortedActivities } = useMemo(() => {
+    let hasPlan = false
+    for (const act of allSortedActivities) {
+      if (act.type === 'plan') {
+        hasPlan = true
+        break
+      }
+    }
+
+    if (!hasPlan) {
+      return { planActivities: EMPTY_PLAN_ACTIVITIES, sortedActivities: allSortedActivities }
+    }
+
+    const plans: ActivityItem[] = []
+    const regulars: ActivityItem[] = []
+    for (const act of allSortedActivities) {
+      if (act.type === 'plan') {
+        plans.push(act)
+      } else {
+        regulars.push(act)
+      }
+    }
+    return { planActivities: plans, sortedActivities: regulars }
+  }, [allSortedActivities])
 
   // Check if we have any Task subagents - if so, use grouped view
   const hasTaskSubagents = useMemo(
