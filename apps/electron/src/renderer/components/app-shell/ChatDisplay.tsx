@@ -669,6 +669,13 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
     setActualMatchIds(new Set()) // Clear stale match IDs to prevent incorrect counts
   }, [session?.id, searchQuery, isSearchActive])
 
+  // Memoize turn grouping - avoids O(n) iteration on every render/keystroke
+  // Reused across search matching, pagination, and turn rendering
+  const allTurns = React.useMemo(() => {
+    if (!session) return []
+    return groupMessagesByTurn(session.messages)
+  }, [session?.messages])
+
   // Helper to count occurrences of a substring
   const countOccurrences = useCallback((text: string, query: string): number => {
     const lowerText = text.toLowerCase()
@@ -684,15 +691,15 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
 
   // Find ALL individual match occurrences (not just turns)
   // Returns array with unique matchId for each occurrence
+  // Reuses memoized allTurns array to avoid duplicate O(N) grouping
   const matchingOccurrences = useMemo(() => {
     if (!searchQuery.trim() || !session?.messages) return []
     const startTime = performance.now()
     const query = searchQuery.toLowerCase()
-    const turns = groupMessagesByTurn(session.messages)
     const matches: { matchId: string; turnId: string; turnIndex: number; matchIndexInTurn: number }[] = []
 
-    for (let turnIndex = 0; turnIndex < turns.length; turnIndex++) {
-      const turn = turns[turnIndex]
+    for (let turnIndex = 0; turnIndex < allTurns.length; turnIndex++) {
+      const turn = allTurns[turnIndex]
       let textContent = ''
       let turnId = ''
 
@@ -732,7 +739,7 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
       }
     }
     return matches
-  }, [searchQuery, session?.messages, countOccurrences])
+  }, [searchQuery, session?.messages, allTurns, countOccurrences])
 
   // Auto-expand pagination when search is active to show all matching turns
   // This ensures match count is stable and all matches are highlightable from the start
@@ -741,7 +748,7 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
 
     // Find the earliest matching turn index
     const earliestMatchTurnIndex = Math.min(...matchingOccurrences.map(m => m.turnIndex))
-    const totalTurns = groupMessagesByTurn(session?.messages || []).length
+    const totalTurns = allTurns.length
 
     // Calculate how many turns we need to show to include all matches
     // totalTurns - visibleTurnCount = startIndex, so we need visibleTurnCount = totalTurns - earliestMatchTurnIndex + buffer
@@ -750,7 +757,7 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
     if (requiredVisibleCount > visibleTurnCount) {
       setVisibleTurnCount(requiredVisibleCount)
     }
-  }, [isSearchActive, matchingOccurrences, session?.messages, visibleTurnCount])
+  }, [isSearchActive, matchingOccurrences, allTurns.length, visibleTurnCount])
 
   // Extract unique turn IDs that have matches (for highlighting)
   const matchingTurnIds = useMemo(() => {
@@ -1548,12 +1555,6 @@ export const ChatDisplay = React.forwardRef<ChatDisplayHandle, ChatDisplayProps>
     }
     return undefined
   }, [pendingPermission, pendingCredential])
-
-  // Memoize turn grouping - avoids O(n) iteration on every render/keystroke
-  const allTurns = React.useMemo(() => {
-    if (!session) return []
-    return groupMessagesByTurn(session.messages)
-  }, [session?.messages])
 
   // Keep ref in sync for scroll handler
   totalTurnCountRef.current = allTurns.length
