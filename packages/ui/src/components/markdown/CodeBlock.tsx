@@ -185,8 +185,9 @@ export function CodeBlock({ code, language = 'text', className, mode = 'full', f
           {resolvedLang !== 'text' ? resolvedLang : 'plain text'}
         </span>
         <button
+          type="button"
           onClick={handleCopy}
-          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
+          className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity text-muted-foreground hover:text-foreground focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-[3px] p-0.5"
           aria-label="Copy code"
         >
           {copied ? (
