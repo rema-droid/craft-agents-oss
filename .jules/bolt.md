@@ -1,0 +1,3 @@
+## 2025-05-18 - Non-allocating JSON character checks & regex pre-tests for tool parsers
+**Learning:** Calling `JSON.parse()` on non-JSON tool output throws `SyntaxError` exceptions that incur heavy engine stack allocation costs, while `str.trimStart()` creates heap string copies on large tool outputs. Using a non-allocating character loop (`hasLeadingJsonChar`) skips whitespace and confirms `{` or `[` in O(1) time without string copying. Similarly, `str.includes('Links:')` before regex matching avoids scanning large outputs.
+**Action:** When parsing optional JSON or structured sections in large strings, check leading character codes without trimming and pre-test sub-strings before running multi-line regexes.

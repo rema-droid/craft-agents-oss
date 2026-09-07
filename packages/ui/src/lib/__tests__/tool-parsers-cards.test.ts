@@ -1,6 +1,14 @@
 import { describe, it, expect } from 'bun:test'
 import type { ActivityItem } from '../../components/chat/TurnCard'
-import { extractOverlayCards } from '../tool-parsers'
+import {
+  extractOverlayCards,
+  parseWebSearchResult,
+  parseReadResult,
+  parseBashResult,
+  parseGrepResult,
+  parseGlobResult,
+  formatToolCommandPreview,
+} from '../tool-parsers'
 import type { OverlayData } from '../tool-parsers'
 
 function makeActivity(overrides: Partial<ActivityItem>): ActivityItem {
@@ -89,5 +97,88 @@ describe('extractOverlayCards', () => {
     if (output?.data.type === 'generic') {
       expect(output.data.content).toBe(markdownText)
     }
+  })
+})
+
+describe('tool result parser fast paths', () => {
+  it('parseWebSearchResult fast path skips regex replacement when Links: is absent', () => {
+    const plainText = 'Here is a plain text search summary without embedded links json.'
+    expect(parseWebSearchResult(plainText)).toBe(plainText)
+
+    const withLinks = 'Search results:\nLinks: [{"title":"Example","url":"https://example.com"}]'
+    expect(parseWebSearchResult(withLinks)).toBe('Search results:\n**Links:**\n- [example.com - Example](https://example.com)')
+  })
+
+  it('parseReadResult handles plain text and JSON correctly', () => {
+    const plainText = 'Plain file content line 1\nline 2'
+    expect(parseReadResult(plainText)).toEqual({ content: plainText })
+
+    const jsonRead = JSON.stringify({ file: { content: 'hello', numLines: 1, startLine: 10, totalLines: 100 } })
+    expect(parseReadResult(jsonRead)).toEqual({
+      content: 'hello',
+      numLines: 1,
+      startLine: 10,
+      totalLines: 100,
+    })
+
+    // Also supports leading whitespace without failing fast path
+    const jsonReadWithWhitespace = '\n  ' + jsonRead
+    expect(parseReadResult(jsonReadWithWhitespace)).toEqual({
+      content: 'hello',
+      numLines: 1,
+      startLine: 10,
+      totalLines: 100,
+    })
+  })
+
+  it('parseBashResult handles plain text, exit codes, and JSON correctly', () => {
+    const plainText = 'Command output\nExit code: 1'
+    expect(parseBashResult(plainText)).toEqual({
+      output: plainText,
+      exitCode: 1,
+    })
+
+    const jsonBash = JSON.stringify({ stdout: 'out', stderr: 'err', exitCode: 0 })
+    expect(parseBashResult(jsonBash)).toEqual({
+      output: 'out\nerr',
+      exitCode: 0,
+    })
+  })
+
+  it('parseGrepResult handles plain text and JSON correctly', () => {
+    const plainText = 'file.txt:1:match'
+    expect(parseGrepResult(plainText, 'match', '.', 'files_with_matches')).toEqual({
+      output: plainText,
+      description: 'Search for "match"',
+      command: 'grep "match" . --files_with_matches',
+    })
+
+    const jsonGrep = JSON.stringify({ filenames: ['a.txt', 'b.txt'] })
+    expect(parseGrepResult(jsonGrep, 'match', '.', 'files_with_matches')).toEqual({
+      output: 'a.txt\nb.txt',
+      description: 'Search for "match" (2 files)',
+      command: 'grep "match" . --files_with_matches',
+    })
+  })
+
+  it('parseGlobResult handles plain text and JSON correctly', () => {
+    const plainText = 'file1.ts\nfile2.ts'
+    expect(parseGlobResult(plainText, '*.ts', '.')).toEqual({
+      output: plainText,
+      description: 'Find files matching "*.ts"',
+      command: 'glob "*.ts" in .',
+    })
+
+    const jsonGlob = JSON.stringify(['file1.ts', 'file2.ts'])
+    expect(parseGlobResult(jsonGlob, '*.ts', '.')).toEqual({
+      output: 'file1.ts\nfile2.ts',
+      description: 'Find files matching "*.ts" (2 matches)',
+      command: 'glob "*.ts" in .',
+    })
+  })
+
+  it('formatToolCommandPreview handles empty input and formatted input efficiently', () => {
+    expect(formatToolCommandPreview('read', {})).toBe('read')
+    expect(formatToolCommandPreview('read', { path: 'foo.ts' })).toBe('read --path foo.ts')
   })
 })

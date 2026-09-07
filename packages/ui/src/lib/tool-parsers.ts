@@ -9,6 +9,26 @@ import type { ActivityItem } from '../components/chat/TurnCard'
 import type { ToolType } from '../components/terminal/TerminalOutput'
 
 // ============================================================================
+// Fast Helper Utilities
+// ============================================================================
+
+/**
+ * Non-allocating check to verify if a string has leading JSON structure chars ('{' or optionally '[').
+ * Skips whitespace characters without calling .trim() or .trimStart(), preventing heap allocation churn.
+ */
+function hasLeadingJsonChar(str: string, allowArray = false): boolean {
+  if (!str) return false
+  const len = Math.min(str.length, 100) // Scan up to first 100 chars max
+  for (let i = 0; i < len; i++) {
+    const code = str.charCodeAt(i)
+    // Skip ASCII whitespace (space, tab, LF, CR)
+    if (code === 32 || code === 9 || code === 10 || code === 13) continue
+    return code === 123 /* '{' */ || (allowArray && code === 91 /* '[' */)
+  }
+  return false
+}
+
+// ============================================================================
 // Individual Tool Parsers
 // ============================================================================
 
@@ -23,18 +43,21 @@ export interface ReadResult {
  * Parse Read tool JSON result to extract file content and metadata.
  */
 export function parseReadResult(rawContent: string): ReadResult {
-  try {
-    const parsed = JSON.parse(rawContent)
-    if (parsed.file) {
-      return {
-        content: parsed.file.content || '',
-        numLines: parsed.file.numLines,
-        startLine: parsed.file.startLine,
-        totalLines: parsed.file.totalLines,
+  // Fast path: avoid JSON.parse exception overhead if string doesn't start with JSON object character
+  if (hasLeadingJsonChar(rawContent)) {
+    try {
+      const parsed = JSON.parse(rawContent)
+      if (parsed && parsed.file) {
+        return {
+          content: parsed.file.content || '',
+          numLines: parsed.file.numLines,
+          startLine: parsed.file.startLine,
+          totalLines: parsed.file.totalLines,
+        }
       }
+    } catch {
+      // Not JSON, use as plain text
     }
-  } catch {
-    // Not JSON, use as plain text
   }
   return { content: rawContent }
 }
@@ -48,23 +71,29 @@ export interface BashResult {
  * Parse Bash tool JSON result to extract output and exit code.
  */
 export function parseBashResult(rawContent: string): BashResult {
-  try {
-    const parsed = JSON.parse(rawContent)
-    if (parsed.stdout !== undefined || parsed.stderr !== undefined) {
-      const stdout = parsed.stdout || ''
-      const stderr = parsed.stderr || ''
-      return {
-        output: stdout + (stderr ? `\n${stderr}` : ''),
-        exitCode: parsed.interrupted ? 130 : parsed.exitCode,
+  // Fast path: check if content begins with '{' without allocating substring
+  if (hasLeadingJsonChar(rawContent)) {
+    try {
+      const parsed = JSON.parse(rawContent)
+      if (parsed && (parsed.stdout !== undefined || parsed.stderr !== undefined)) {
+        const stdout = parsed.stdout || ''
+        const stderr = parsed.stderr || ''
+        return {
+          output: stdout + (stderr ? `\n${stderr}` : ''),
+          exitCode: parsed.interrupted ? 130 : parsed.exitCode,
+        }
       }
-    }
-  } catch {
-    // Not JSON, try to extract exit code from text
-    const exitMatch = rawContent.match(/Exit code: (\d+)/)
-    if (exitMatch && exitMatch[1]) {
-      return { output: rawContent, exitCode: parseInt(exitMatch[1], 10) }
+    } catch {
+      // Not JSON, try to extract exit code from text
     }
   }
+
+  // Not JSON, try to extract exit code from text
+  const exitMatch = rawContent.match(/Exit code: (\d+)/)
+  if (exitMatch && exitMatch[1]) {
+    return { output: rawContent, exitCode: parseInt(exitMatch[1], 10) }
+  }
+
   return { output: rawContent }
 }
 
@@ -86,20 +115,23 @@ export function parseGrepResult(
   let output = rawContent
   let description = `Search for "${pattern}"`
 
-  try {
-    const parsed = JSON.parse(rawContent)
-    if (parsed.content !== undefined) {
-      output = parsed.content || ''
-      if (parsed.numFiles !== undefined) {
-        description = `Search for "${pattern}" (${parsed.numFiles} files, ${parsed.numLines || 0} lines)`
+  // Fast path: check if content begins with '{' without allocating substring
+  if (hasLeadingJsonChar(rawContent)) {
+    try {
+      const parsed = JSON.parse(rawContent)
+      if (parsed && parsed.content !== undefined) {
+        output = parsed.content || ''
+        if (parsed.numFiles !== undefined) {
+          description = `Search for "${pattern}" (${parsed.numFiles} files, ${parsed.numLines || 0} lines)`
+        }
+      } else if (parsed && parsed.filenames) {
+        // files_with_matches mode returns filenames array
+        output = parsed.filenames.join('\n')
+        description = `Search for "${pattern}" (${parsed.filenames.length} files)`
       }
-    } else if (parsed.filenames) {
-      // files_with_matches mode returns filenames array
-      output = parsed.filenames.join('\n')
-      description = `Search for "${pattern}" (${parsed.filenames.length} files)`
+    } catch {
+      // Not JSON, use as plain text
     }
-  } catch {
-    // Not JSON, use as plain text
   }
 
   const command = `grep "${pattern}" ${searchPath} --${outputMode}`
@@ -123,20 +155,23 @@ export function parseGlobResult(
   let output = rawContent
   let description = `Find files matching "${pattern}"`
 
-  try {
-    const parsed = JSON.parse(rawContent)
-    if (parsed.filenames && Array.isArray(parsed.filenames)) {
-      // Standard Glob result format: { filenames: [...], numFiles, durationMs, truncated }
-      output = parsed.filenames.join('\n')
-      const truncated = parsed.truncated ? ' (truncated)' : ''
-      description = `Find files matching "${pattern}" (${parsed.numFiles || parsed.filenames.length} files${truncated})`
-    } else if (Array.isArray(parsed)) {
-      // Simple array format
-      output = parsed.join('\n')
-      description = `Find files matching "${pattern}" (${parsed.length} matches)`
+  // Fast path: check if content begins with '{' or '[' without allocating substring
+  if (hasLeadingJsonChar(rawContent, true)) {
+    try {
+      const parsed = JSON.parse(rawContent)
+      if (parsed && parsed.filenames && Array.isArray(parsed.filenames)) {
+        // Standard Glob result format: { filenames: [...], numFiles, durationMs, truncated }
+        output = parsed.filenames.join('\n')
+        const truncated = parsed.truncated ? ' (truncated)' : ''
+        description = `Find files matching "${pattern}" (${parsed.numFiles || parsed.filenames.length} files${truncated})`
+      } else if (Array.isArray(parsed)) {
+        // Simple array format
+        output = parsed.join('\n')
+        description = `Find files matching "${pattern}" (${parsed.length} matches)`
+      }
+    } catch {
+      // Not JSON, use as plain text
     }
-  } catch {
-    // Not JSON, use as plain text
   }
 
   const command = `glob "${pattern}" in ${searchPath}`
@@ -149,6 +184,11 @@ export function parseGlobResult(
  * Handles multiple Links sections in a single result.
  */
 export function parseWebSearchResult(rawContent: string): string {
+  // Fast path: skip expensive regex scanning if content contains no "Links:"
+  if (!rawContent.includes('Links:')) {
+    return rawContent
+  }
+
   // Find all Links: [...] patterns (may span multiple lines)
   // Use a function replacer to process each match individually
   return rawContent.replace(/Links: (\[[\s\S]*?\])(?=\n|$)/g, (match, jsonArray) => {
@@ -452,7 +492,15 @@ export function formatToolCommandPreview(
   if (!toolName) return undefined
   const normalized = normalizeToolCommandName(toolName)
 
-  if (!input || Object.keys(input).length === 0) {
+  if (!input) return normalized
+
+  // Fast path: avoid allocating an array with Object.keys() when checking if input is empty
+  let hasKeys = false
+  for (const _ in input) {
+    hasKeys = true
+    break
+  }
+  if (!hasKeys) {
     return normalized
   }
 
