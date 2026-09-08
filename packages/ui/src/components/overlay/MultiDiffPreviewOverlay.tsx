@@ -119,6 +119,18 @@ function createFileSections(changes: FileChange[], consolidated: boolean): FileS
   }))
 }
 
+/** Fast O(N) line count helper without array allocations */
+function countLines(str: string): number {
+  if (!str) return 0
+  let count = 0
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) === 10) count++ // '\n'
+  }
+  // If string does not end with a trailing newline, account for the last line segment
+  if (str.charCodeAt(str.length - 1) !== 10) count++
+  return count
+}
+
 /** Compute diff stats for a single change */
 function computeChangeStats(change: FileChange): { additions: number; deletions: number } {
   // Handle Codex format: unified diff string
@@ -127,7 +139,17 @@ function computeChangeStats(change: FileChange): { additions: number; deletions:
     return stats || { additions: 0, deletions: 0 }
   }
 
-  // Handle Claude Code format: original/modified strings
+  // Fast path for newly created files (empty original content).
+  // Bypasses heavy @pierre/diffs parseDiffFromFile AST construction & diff calculations
+  // since 100% of lines are additions and deletions are 0.
+  if (!change.original) {
+    return {
+      additions: countLines(change.modified),
+      deletions: 0,
+    }
+  }
+
+  // Handle Claude Code format: original/modified strings for file edits
   const ext = change.filePath.split('.').pop()?.toLowerCase() || ''
   const lang = LANGUAGE_MAP[ext] || 'text'
   const oldFile: FileContents = { name: change.filePath, contents: change.original, lang: lang as any }

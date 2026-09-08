@@ -1,0 +1,3 @@
+## 2025-05-20 - Bypassing @pierre/diffs for Newly Created Files in Multi-Diff Overlays
+**Learning:** When calculating diff statistics (`{ additions, deletions }`) for file changes, calling `@pierre/diffs` `parseDiffFromFile` constructs an AST and runs heavy diffing logic even when original file content is empty (`!change.original`). For new files, 100% of lines are additions and deletions are 0.
+**Action:** Use an allocation-free O(N) line counter `countLines` that handles POSIX trailing newlines (`str.charCodeAt(str.length - 1) !== 10`) to immediately return `{ additions, deletions: 0 }` for new files without invoking full AST diff parsing.
