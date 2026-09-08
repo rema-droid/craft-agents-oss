@@ -2412,6 +2412,8 @@ export function ResponseCard({
         <div className="bg-background shadow-minimal rounded-[8px] overflow-hidden relative group">
           {/* Fullscreen button - top right corner, visible on hover */}
           <button
+            type="button"
+            aria-label="View Fullscreen"
             onClick={() => setIsFullscreen(true)}
             className={cn(
               "absolute top-2 right-2 p-1 rounded-[6px] transition-all z-10 select-none",
@@ -2474,6 +2476,8 @@ export function ResponseCard({
               {/* Left side - Copy, View as Markdown, Annotation hint */}
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
+                  aria-label={copied ? "Copied response text" : "Copy response text"}
                   onClick={handleCopy}
                   className={cn(
                     "turn-action-btn flex items-center gap-1.5 transition-colors select-none",
@@ -2495,6 +2499,8 @@ export function ResponseCard({
                 </button>
                 {onPopOut && (
                   <button
+                    type="button"
+                    aria-label="View response as Markdown"
                     onClick={onPopOut}
                     className={cn(
                       "turn-action-btn flex items-center gap-1.5 transition-colors select-none",
@@ -2895,6 +2901,9 @@ export const TurnCard = React.memo(function TurnCard({
         <div className="group select-none" data-search-exclude="true">
           {/* Collapsed Header / Toggle */}
           <button
+            type="button"
+            aria-expanded={isExpanded}
+            aria-label={isExpanded ? "Collapse activity steps" : "Expand activity steps"}
             onClick={toggleExpanded}
             className={cn(
               "flex items-center gap-2 w-full pl-2.5 pr-1.5 py-1.5 rounded-[8px] text-left",
