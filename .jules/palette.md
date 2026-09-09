@@ -1,0 +1,3 @@
+## 2025-03-01 - Semantic Button Triggers for Dropdowns
+**Learning:** Dropdown triggers built with non-semantic `<div role="button">` lack native keyboard event handling and screen reader state attributes unless manually wired up with complex key event listeners and ARIA state props. Using native `<button type="button">` with `aria-haspopup="true"` and `aria-expanded` provides built-in keyboard activation (Space/Enter) and full accessibility tree integration without manual key handlers.
+**Action:** Always prefer native `<button type="button">` elements for dropdown triggers and menu controls across UI components.
