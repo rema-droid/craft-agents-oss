@@ -20,6 +20,20 @@ export type { ActivityItem }
 // ============================================================================
 
 /**
+ * Fast O(N) check to verify if an activity array is already chronologically sorted.
+ */
+function isChronologicallySorted(items: ActivityItem[]): boolean {
+  for (let i = 1; i < items.length; i++) {
+    const current = items[i]
+    const previous = items[i - 1]
+    if (current && previous && current.timestamp < previous.timestamp) {
+      return false
+    }
+  }
+  return true
+}
+
+/**
  * Strip error wrapper tags and prefixes from tool error messages.
  * The Claude Agent SDK wraps errors in tags like <error><tool_use_error>...</tool_use_error></error>
  * which aren't user-friendly. Additionally, errorResponse() and blockWithReason() prefix
@@ -1060,40 +1074,29 @@ function extractTaskOutputData(activity: ActivityItem): TaskOutputData | undefin
 export function groupActivitiesByParent(
   activities: ActivityItem[]
 ): (ActivityItem | ActivityGroup)[] {
-  // First, build a set of valid Task toolUseIds (parents that actually exist)
+  // Pass 1: Combine metadata mapping in a single O(N) pass:
+  // - taskToolUseIds: valid parent Task toolUseIds
+  // - taskOutputByAgentId: task_id (agent ID) -> TaskOutput data
+  // - taskToAgentId: Task toolUseId -> agent ID
   const taskToolUseIds = new Set<string>()
-  for (const activity of activities) {
-    if (isParentTaskTool(activity.toolName ?? '') && activity.toolUseId) {
-      taskToolUseIds.add(activity.toolUseId)
-    }
-  }
-
-  // Build a map of parentId -> children for efficient lookup
-  // Only include children whose parent Task actually exists
-  const childrenByParent = new Map<string, ActivityItem[]>()
-  for (const activity of activities) {
-    if (activity.parentId && taskToolUseIds.has(activity.parentId)) {
-      const existing = childrenByParent.get(activity.parentId) || []
-      existing.push(activity)
-      childrenByParent.set(activity.parentId, existing)
-    }
-  }
-
-  // Build set of child activity IDs to skip (they're included in their parent's group)
-  // Activities with parentId pointing to non-existent parents are NOT added here,
-  // so they'll appear as orphan activities at root level instead of being dropped
-  const childIds = new Set<string>()
-  for (const children of childrenByParent.values()) {
-    for (const child of children) {
-      childIds.add(child.id)
-    }
-  }
-
-  // Build a map of task_id (agent ID) -> TaskOutput data
-  // TaskOutput.toolInput.task_id contains the agent ID returned when Task runs in background
   const taskOutputByAgentId = new Map<string, TaskOutputData>()
+  const taskToAgentId = new Map<string, string>()
+
   for (const activity of activities) {
-    if (activity.toolName === 'TaskOutput' && activity.status === 'completed') {
+    const toolName = activity.toolName ?? ''
+    const isParent = isParentTaskTool(toolName)
+
+    if (isParent && activity.toolUseId) {
+      taskToolUseIds.add(activity.toolUseId)
+
+      if ((activity.status === 'completed' || activity.status === 'backgrounded') && activity.content) {
+        const agentIdMatch = activity.content.match(/agentId:\s*([a-zA-Z0-9_-]+)/)
+        const capturedAgentId = agentIdMatch?.[1]
+        if (capturedAgentId) {
+          taskToAgentId.set(activity.toolUseId, capturedAgentId)
+        }
+      }
+    } else if (toolName === 'TaskOutput' && activity.status === 'completed') {
       const taskId = activity.toolInput?.task_id as string | undefined
       if (taskId) {
         const data = extractTaskOutputData(activity)
@@ -1104,31 +1107,28 @@ export function groupActivitiesByParent(
     }
   }
 
-  // Build a map of Task toolUseId -> agent ID (extracted from Task result content)
-  // When Task runs with run_in_background: true, the result contains "agentId: xyz"
-  const taskToAgentId = new Map<string, string>()
+  // Pass 2: Build parentId -> children map and childIds set
+  const childrenByParent = new Map<string, ActivityItem[]>()
+  const childIds = new Set<string>()
+
   for (const activity of activities) {
-    if (isParentTaskTool(activity.toolName ?? '') && (activity.status === 'completed' || activity.status === 'backgrounded') && activity.content) {
-      // Parse agent ID from Task result - look for "agentId: xyz" pattern
-      const agentIdMatch = activity.content.match(/agentId:\s*([a-zA-Z0-9_-]+)/)
-      const capturedAgentId = agentIdMatch?.[1]
-      if (capturedAgentId && activity.toolUseId) {
-        taskToAgentId.set(activity.toolUseId, capturedAgentId)
+    if (activity.parentId && taskToolUseIds.has(activity.parentId)) {
+      let existing = childrenByParent.get(activity.parentId)
+      if (!existing) {
+        existing = []
+        childrenByParent.set(activity.parentId, existing)
       }
+      existing.push(activity)
+      childIds.add(activity.id)
     }
   }
 
-  // Build the grouped result maintaining chronological order
+  // Pass 3: Build the grouped result maintaining chronological order
   const result: (ActivityItem | ActivityGroup)[] = []
 
   for (const activity of activities) {
-    // Skip activities that are children of a Task (they're in their parent's group)
-    if (childIds.has(activity.id)) {
-      continue
-    }
-
-    // Skip TaskOutput activities - their data is attached to parent Task groups
-    if (activity.toolName === 'TaskOutput') {
+    // Skip activities that are children of a Task or TaskOutput tools
+    if (childIds.has(activity.id) || activity.toolName === 'TaskOutput') {
       continue
     }
 
@@ -1148,10 +1148,15 @@ export function groupActivitiesByParent(
         }
       }
 
+      // Fast-path: check if children are already chronologically sorted before calling .sort()
+      const sortedChildren = isChronologicallySorted(children)
+        ? children
+        : children.sort((a, b) => a.timestamp - b.timestamp)
+
       result.push({
         type: 'group',
         parent: activity,
-        children: children.sort((a, b) => a.timestamp - b.timestamp),
+        children: sortedChildren,
         taskOutputData,
       })
     } else {
