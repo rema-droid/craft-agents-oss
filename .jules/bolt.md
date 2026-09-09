@@ -1,0 +1,3 @@
+## 2025-05-18 - Single-pass metadata collection and fast-path sorting in activity grouping
+**Learning:** Sequential linear scans over activity arrays in `groupActivitiesByParent` can be combined into a single metadata collection pass. Furthermore, since activities are built incrementally in chronological order, using `isChronologicallySorted` bypasses `Array.prototype.sort` overhead and array allocations during streaming UI re-renders.
+**Action:** Always check if arrays are already sorted via cheap O(N) linear checks before invoking O(N log N) `.sort()` in frequently evaluated UI hooks, and combine independent array iterations into single passes.
