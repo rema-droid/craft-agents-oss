@@ -179,10 +179,12 @@ export function registerSystemCoreHandlers(server: RpcServer, deps: HandlerDeps)
   })
 
   // Get git branch for a directory (returns null if not a git repo or git unavailable)
-  server.handle(RPC_CHANNELS.git.GET_BRANCH, async (_ctx, dirPath: string) => {
+  server.handle(RPC_CHANNELS.git.GET_BRANCH, async (ctx, dirPath: string) => {
     try {
+      assertLocalWorkspace(ctx, 'Get git branch')
+      const safePath = await validateFilePath(dirPath)
       const branch = execSync('git rev-parse --abbrev-ref HEAD', {
-        cwd: dirPath,
+        cwd: safePath,
         encoding: 'utf-8',
         stdio: ['pipe', 'pipe', 'pipe'],
         timeout: 5000,
