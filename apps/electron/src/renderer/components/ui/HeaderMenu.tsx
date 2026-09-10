@@ -47,7 +47,7 @@ export function HeaderMenu({ route, children, helpFeature }: HeaderMenuProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <HeaderIconButton icon={<MoreHorizontal className="h-4 w-4" />} />
+        <HeaderIconButton icon={<MoreHorizontal className="h-4 w-4" />} aria-label="More options" tooltip="More options" />
       </DropdownMenuTrigger>
       <StyledDropdownMenuContent align="end">
         {children}

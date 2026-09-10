@@ -12,10 +12,12 @@ interface PanelHeaderCenterButtonProps extends React.ButtonHTMLAttributes<HTMLBu
 
 export const PanelHeaderCenterButton = forwardRef<HTMLButtonElement, PanelHeaderCenterButtonProps>(
   ({ icon, tooltip, className, ...props }, ref) => {
+    const ariaLabel = props['aria-label'] || tooltip
     const button = (
       <button
         ref={ref}
         type="button"
+        aria-label={ariaLabel}
         className={cn(
           "panel-header-btn inline-flex items-center justify-center",
           "p-1.5 shrink-0 rounded-[6px] titlebar-no-drag",

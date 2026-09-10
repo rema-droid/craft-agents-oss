@@ -1,0 +1,3 @@
+## 2025-05-18 - Automatic ARIA Labels from Tooltips in Icon Button Wrappers
+**Learning:** Icon-only button wrapper components (like `HeaderIconButton` and `PanelHeaderCenterButton`) often receive a `tooltip` prop for visual hover feedback but omit an explicit `aria-label`, leaving the underlying button inaccessible to screen reader users when tooltips are rendered via `TooltipTrigger`.
+**Action:** Always derive a fallback `aria-label` from `tooltip` (`props['aria-label'] || tooltip`) directly on the `<button>` element in icon-only component wrappers so accessible names are automatically populated for screen readers.
