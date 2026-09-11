@@ -1,0 +1,3 @@
+## 2025-05-18 - Single-Pass Range Scanning and Unsorted Fast-Paths in Markdown Data Tables
+**Learning:** Data table components parsing numeric/date columns frequently used array mapping (`.map().filter()`) and spread operators (`Math.min(...values)`) to compute display granularities, allocating unnecessary intermediate arrays and risking stack overflow on large datasets. In addition, sorting memo hooks were unconditionally cloning row arrays (`[...rows]`) even when sorting was inactive.
+**Action:** Use single-pass `for` loops to accumulate count, min, and max values simultaneously without array allocation, and add fast-paths to return original row arrays directly when sorting is inactive.

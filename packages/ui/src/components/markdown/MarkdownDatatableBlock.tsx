@@ -157,18 +157,16 @@ function formatCompact(n: number): string {
   return String(n)
 }
 
-function computeNumericGranularities(values: number[], type: 'number' | 'currency' | 'percent'): GranularityOption[] {
-  if (values.length < 2) return []
-  const min = Math.min(...values)
-  const max = Math.max(...values)
-  if (min === max) return []
+// Fast O(N) single-pass numeric granularity computation avoiding Math.min/max spread and array allocations
+function computeNumericGranularities(min: number, max: number, count: number, type: 'number' | 'currency' | 'percent'): GranularityOption[] {
+  if (count < 2 || min === max) return []
 
   const tickCounts = [3, 5, 8, 15]
   const seen = new Set<number>()
   const options: GranularityOption[] = [{ label: 'Exact', value: 'exact' }]
 
-  for (const count of tickCounts) {
-    const ticks = niceTicks(min, max, count)
+  for (const tickCount of tickCounts) {
+    const ticks = niceTicks(min, max, tickCount)
     if (ticks.length < 2) continue
     const step = Math.abs(ticks[1]! - ticks[0]!)
     if (step <= 0 || seen.has(step)) continue
@@ -188,13 +186,11 @@ function computeNumericGranularities(values: number[], type: 'number' | 'currenc
   return options.length > 1 ? options : []
 }
 
-function computeDateGranularities(values: number[]): GranularityOption[] {
-  if (values.length < 2) return DATE_GRANULARITIES
-  const min = Math.min(...values)
-  const max = Math.max(...values)
+// Fast O(N) single-pass date granularity computation avoiding Math.min/max spread and array allocations
+function computeDateGranularities(min: number, max: number, count: number): GranularityOption[] {
+  if (count < 2) return DATE_GRANULARITIES
   const spanMs = max - min
 
-  const HOUR = 3600_000
   const DAY = 86400_000
   const MONTH = 30 * DAY
   const YEAR = 365 * DAY
@@ -211,15 +207,33 @@ function computeGranularityOptions(data: DatatableData): Map<string, Granularity
   const result = new Map<string, GranularityOption[]>()
   for (const col of data.columns) {
     if (col.type === 'date') {
-      const timestamps = data.rows
-        .map((r) => new Date(r[col.key] as string | number).getTime())
-        .filter((t) => !isNaN(t))
-      result.set(col.key, computeDateGranularities(timestamps))
+      let count = 0
+      let min = Infinity
+      let max = -Infinity
+      for (let i = 0; i < data.rows.length; i++) {
+        const val = data.rows[i]![col.key]
+        const t = new Date(val as string | number).getTime()
+        if (!isNaN(t)) {
+          count++
+          if (t < min) min = t
+          if (t > max) max = t
+        }
+      }
+      result.set(col.key, computeDateGranularities(min, max, count))
     } else if (col.type === 'number' || col.type === 'currency' || col.type === 'percent') {
-      const nums = data.rows
-        .map((r) => typeof r[col.key] === 'number' ? r[col.key] as number : Number(r[col.key]))
-        .filter((n) => !isNaN(n))
-      const opts = computeNumericGranularities(nums, col.type)
+      let count = 0
+      let min = Infinity
+      let max = -Infinity
+      for (let i = 0; i < data.rows.length; i++) {
+        const val = data.rows[i]![col.key]
+        const n = typeof val === 'number' ? val : Number(val)
+        if (!isNaN(n)) {
+          count++
+          if (n < min) min = n
+          if (n > max) max = n
+        }
+      }
+      const opts = computeNumericGranularities(min, max, count, col.type)
       if (opts.length > 0) result.set(col.key, opts)
     }
     // text, badge, boolean → no entry → no sub-menu
@@ -378,21 +392,20 @@ export function MarkdownDatatableBlock({ code, className }: MarkdownDatatableBlo
 
   const processedRows = React.useMemo(() => {
     if (!parsed) return []
-    let rows = [...parsed.rows]
-    // Sort
-    if (sortKey && sortDir) {
-      rows.sort((a, b) => {
-        const av = a[sortKey]
-        const bv = b[sortKey]
-        if (av === bv) return 0
-        if (av === null || av === undefined) return 1
-        if (bv === null || bv === undefined) return -1
-        const cmp = typeof av === 'number' && typeof bv === 'number'
-          ? av - bv
-          : String(av).localeCompare(String(bv))
-        return sortDir === 'asc' ? cmp : -cmp
-      })
-    }
+    // Fast path: return original rows array if no active sort to avoid array allocation
+    if (!sortKey || !sortDir) return parsed.rows
+    const rows = [...parsed.rows]
+    rows.sort((a, b) => {
+      const av = a[sortKey]
+      const bv = b[sortKey]
+      if (av === bv) return 0
+      if (av === null || av === undefined) return 1
+      if (bv === null || bv === undefined) return -1
+      const cmp = typeof av === 'number' && typeof bv === 'number'
+        ? av - bv
+        : String(av).localeCompare(String(bv))
+      return sortDir === 'asc' ? cmp : -cmp
+    })
     return rows
   }, [parsed, sortKey, sortDir])
 
