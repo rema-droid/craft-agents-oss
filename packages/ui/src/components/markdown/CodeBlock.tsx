@@ -185,9 +185,10 @@ export function CodeBlock({ code, language = 'text', className, mode = 'full', f
           {resolvedLang !== 'text' ? resolvedLang : 'plain text'}
         </span>
         <button
+          type="button"
           onClick={handleCopy}
-          className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-foreground"
-          aria-label="Copy code"
+          className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100 focus:outline-none focus-visible:ring-1 focus-visible:ring-ring rounded-[4px] p-0.5 transition-opacity text-muted-foreground hover:text-foreground"
+          aria-label={copied ? 'Copied code' : 'Copy code'}
         >
           {copied ? (
             <svg className="w-4 h-4 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
