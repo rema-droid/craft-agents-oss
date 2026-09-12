@@ -33,7 +33,7 @@ import {
 } from '../annotations/island-motion'
 import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
-import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
+import { getDiffStats, getUnifiedDiffStats, countLines } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
 import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
 import { extractAnnotationSelectedText } from './follow-up-helpers'
@@ -162,6 +162,14 @@ function computeEditWriteDiffStats(
     const newString = (toolInput.new_string as string) ?? ''
     if (!oldString && !newString) return null
 
+    // Fast-path: When old_string or new_string is empty, skip heavy diff computation
+    if (!oldString) {
+      return { additions: countLines(newString), deletions: 0 }
+    }
+    if (!newString) {
+      return { additions: 0, deletions: countLines(oldString) }
+    }
+
     const oldFile: FileContents = { name: 'file', contents: oldString, lang: 'text' }
     const newFile: FileContents = { name: 'file', contents: newString, lang: 'text' }
     const fileDiff = parseDiffFromFile(oldFile, newFile)
@@ -172,11 +180,9 @@ function computeEditWriteDiffStats(
     const content = (toolInput.content as string) ?? ''
     if (!content) return null
 
-    // For Write, everything is an addition (new file content)
-    const oldFile: FileContents = { name: 'file', contents: '', lang: 'text' }
-    const newFile: FileContents = { name: 'file', contents: content, lang: 'text' }
-    const fileDiff = parseDiffFromFile(oldFile, newFile)
-    return getDiffStats(fileDiff)
+    // For Write, everything is an addition (new file content).
+    // Fast path bypasses heavy parseDiffFromFile algorithm.
+    return { additions: countLines(content), deletions: 0 }
   }
 
   return null

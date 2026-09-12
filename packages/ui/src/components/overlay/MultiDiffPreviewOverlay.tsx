@@ -17,7 +17,7 @@ import * as React from 'react'
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import { PencilLine, FilePlus, X } from 'lucide-react'
 import { parseDiffFromFile, parsePatchFiles, type FileContents } from '@pierre/diffs'
-import { ShikiDiffViewer, getDiffStats } from '../code-viewer/ShikiDiffViewer'
+import { ShikiDiffViewer, getDiffStats, countLines } from '../code-viewer/ShikiDiffViewer'
 import { UnifiedDiffViewer, getUnifiedDiffStats } from '../code-viewer/UnifiedDiffViewer'
 import { DiffViewerControls } from '../code-viewer/DiffViewerControls'
 import { LANGUAGE_MAP } from '../code-viewer/language-map'
@@ -128,6 +128,17 @@ function computeChangeStats(change: FileChange): { additions: number; deletions:
   }
 
   // Handle Claude Code format: original/modified strings
+  // Fast-path: When original or modified string is empty, skip heavy diff parsing
+  if (!change.original && !change.modified) {
+    return { additions: 0, deletions: 0 }
+  }
+  if (!change.original) {
+    return { additions: countLines(change.modified), deletions: 0 }
+  }
+  if (!change.modified) {
+    return { additions: 0, deletions: countLines(change.original) }
+  }
+
   const ext = change.filePath.split('.').pop()?.toLowerCase() || ''
   const lang = LANGUAGE_MAP[ext] || 'text'
   const oldFile: FileContents = { name: change.filePath, contents: change.original, lang: lang as any }
