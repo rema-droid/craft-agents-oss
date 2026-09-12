@@ -15,6 +15,19 @@ const VITE_DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL
  * - Windows 10 1809+ (build 17763+): Acrylic effect
  * - Older versions: No transparency
  */
+/**
+ * Validate external URL protocols before passing to shell.openExternal
+ * to prevent execution of dangerous custom protocols, local files, or scripts.
+ */
+export function isSafeExternalUrl(urlStr: string): boolean {
+  try {
+    const parsed = new URL(urlStr)
+    return ['http:', 'https:', 'mailto:', 'craftdocs:', 'craftagents:'].includes(parsed.protocol)
+  } catch {
+    return false
+  }
+}
+
 function getWindowsBackgroundMaterial(): 'mica' | 'acrylic' | undefined {
   if (process.platform !== 'win32') return undefined
 
@@ -176,9 +189,13 @@ export class WindowManager {
       window.show()
     })
 
-    // Open external links in default browser
+    // Open external links in default browser (enforce safe protocol validation)
     window.webContents.setWindowOpenHandler((details) => {
-      shell.openExternal(details.url)
+      if (isSafeExternalUrl(details.url)) {
+        shell.openExternal(details.url)
+      } else {
+        windowLog.warn('[window-manager] Refusing to open unsafe external URL:', details.url)
+      }
       return { action: 'deny' }
     })
 
@@ -190,7 +207,11 @@ export class WindowManager {
 
       if (!isInternalUrl) {
         event.preventDefault()
-        shell.openExternal(url)
+        if (isSafeExternalUrl(url)) {
+          shell.openExternal(url)
+        } else {
+          windowLog.warn('[window-manager] Refusing to navigate to unsafe external URL:', url)
+        }
       }
     })
 
