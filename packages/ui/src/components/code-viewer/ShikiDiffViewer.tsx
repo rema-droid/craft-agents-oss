@@ -65,6 +65,20 @@ export interface ShikiDiffViewerProps {
  * Calculate addition/deletion stats from a FileDiffMetadata
  * Useful for displaying change counts in headers
  */
+/**
+ * Fast O(N) allocation-free line count helper.
+ * Counts lines without split/slice array allocations.
+ */
+export function countLines(str: string): number {
+  if (!str) return 0
+  let count = 0
+  for (let i = 0; i < str.length; i++) {
+    if (str.charCodeAt(i) === 10) count++
+  }
+  if (str.charCodeAt(str.length - 1) !== 10) count++
+  return count
+}
+
 export function getDiffStats(fileDiff: FileDiffMetadata): { additions: number; deletions: number } {
   let additions = 0
   let deletions = 0
