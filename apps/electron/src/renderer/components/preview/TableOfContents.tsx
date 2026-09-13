@@ -54,23 +54,29 @@ export function TableOfContents({
   onHeadingClick,
   className,
 }: TableOfContentsProps) {
-  // Extract headings with line numbers from markdown content
-  const headings = useMemo(() => {
+  // Extract headings with line numbers from markdown content and track minLevel in single pass
+  const { headings, minLevel } = useMemo(() => {
     const lines = content.split('\n')
     const extracted: TocHeading[] = []
+    let min = Infinity
 
     lines.forEach((line, index) => {
       const match = line.match(/^(#{1,6})\s+(.+)$/)
       if (match) {
+        const level = match[1].length
+        if (level < min) min = level
         extracted.push({
           text: stripMarkdown(match[2]),
-          level: match[1].length,
+          level,
           line: index + 1, // Monaco uses 1-based line numbers
         })
       }
     })
 
-    return extracted
+    return {
+      headings: extracted,
+      minLevel: min === Infinity ? 1 : min,
+    }
   }, [content])
 
   // Find active heading based on cursor position
@@ -98,9 +104,6 @@ export function TableOfContents({
       </div>
     )
   }
-
-  // Calculate indent based on heading level (relative to minimum level)
-  const minLevel = Math.min(...headings.map((h) => h.level))
 
   return (
     <ScrollArea className={cn('h-full', className)}>
