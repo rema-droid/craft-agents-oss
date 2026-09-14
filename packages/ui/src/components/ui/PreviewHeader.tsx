@@ -80,8 +80,14 @@ export function PreviewHeaderBadge({
   if (onClick) {
     return (
       <button
+        type="button"
         onClick={onClick}
-        className={cn(baseClasses, 'min-w-0 cursor-pointer group')}
+        aria-label={title || label}
+        className={cn(
+          baseClasses,
+          'min-w-0 cursor-pointer group',
+          'focus:outline-none focus-visible:ring-1 focus-visible:ring-ring'
+        )}
         title={title || label}
       >
         {Icon && <Icon className="w-3.5 h-3.5 shrink-0" />}
@@ -150,7 +156,9 @@ export function PreviewHeader({
         {rightActions}
         {onClose && (
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close preview"
             className={cn(
               'p-1.5 rounded-[6px] bg-background shadow-minimal cursor-pointer',
               'opacity-70 hover:opacity-100 transition-opacity',
