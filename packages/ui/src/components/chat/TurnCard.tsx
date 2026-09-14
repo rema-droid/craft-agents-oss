@@ -35,7 +35,23 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../tooltip'
 import { parseDiffFromFile, type FileContents } from '@pierre/diffs'
 import { getDiffStats, getUnifiedDiffStats } from '../code-viewer'
 import { TurnCardActionsMenu } from './TurnCardActionsMenu'
-import { computeLastChildSet, groupActivitiesByParent, isActivityGroup, formatDuration, formatTokens, deriveTurnPhase, shouldShowThinkingIndicator, type ActivityGroup, type AssistantTurn } from './turn-utils'
+import {
+  computeLastChildSet,
+  groupActivitiesByParent,
+  isActivityGroup,
+  formatDuration,
+  formatTokens,
+  deriveTurnPhase,
+  shouldShowThinkingIndicator,
+  stripMarkdown,
+  countWords,
+  stripSessionFolderPath,
+  formatToolInput,
+  type ActivityGroup,
+  type AssistantTurn,
+} from './turn-utils'
+
+export { stripMarkdown, countWords, stripSessionFolderPath, formatToolInput }
 import { extractAnnotationSelectedText } from './follow-up-helpers'
 import {
   formatAnnotationFollowUpTooltipText,
@@ -90,36 +106,6 @@ import {
 // Utilities
 // ============================================================================
 
-/**
- * Simple markdown stripping for preview text.
- * Removes markdown syntax to show plain text preview.
- * Code block content is preserved as plain text.
- */
-function stripMarkdown(text: string): string {
-  return text
-    // Extract content from fenced code blocks (remove ``` and optional language)
-    .replace(/```(?:\w+)?\n?([\s\S]*?)```/g, '$1')
-    // Extract content from inline code
-    .replace(/`([^`]+)`/g, '$1')
-    // Remove headers
-    .replace(/^#{1,6}\s+/gm, '')
-    // Remove bold/italic
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
-    .replace(/_([^_]+)_/g, '$1')
-    // Remove links
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    // Remove images
-    .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
-    // Remove blockquotes
-    .replace(/^>\s+/gm, '')
-    // Remove horizontal rules
-    .replace(/^---+$/gm, '')
-    // Collapse whitespace
-    .replace(/\s+/g, ' ')
-    .trim()
-}
 
 /**
  * Compute diff stats for Edit/Write tool inputs.
@@ -395,10 +381,6 @@ type BufferReason =
   | 'high_word_count'
   | 'buffering'
 
-/** Count words in text */
-function countWords(text: string): number {
-  return text.trim().split(/\s+/).filter(w => w.length > 0).length
-}
 
 /** Detect code blocks (fenced) */
 function hasCodeBlock(text: string): boolean {
@@ -528,79 +510,6 @@ function getToolDisplayName(name: string): string {
   return displayNames[stripped] || stripped
 }
 
-/**
- * Strip session/workspace folder paths from file paths for cleaner display.
- * Only strips paths that match the current session folder path.
- * Example: /path/to/sessions/260121-foo/plans/file.md → plans/file.md
- */
-function stripSessionFolderPath(filePath: string, sessionFolderPath?: string): string {
-  if (!sessionFolderPath) return filePath
-
-  // Get workspace path (parent of sessions folder)
-  // sessionFolderPath: /path/workspaces/{uuid}/sessions/{sessionId}
-  const workspacePath = normalizePath(sessionFolderPath).replace(/\/sessions\/[^/]+$/, '')
-
-  // Try session folder first (more specific)
-  if (pathStartsWith(filePath, sessionFolderPath)) {
-    return stripPathPrefix(filePath, sessionFolderPath)
-  }
-
-  // Then try workspace folder
-  if (pathStartsWith(filePath, workspacePath)) {
-    return stripPathPrefix(filePath, workspacePath)
-  }
-
-  return filePath
-}
-
-/** Format tool input as a concise summary - CSS truncate handles overflow */
-function formatToolInput(
-  input?: Record<string, unknown>,
-  toolName?: string,
-  sessionFolderPath?: string
-): string {
-  if (!input || Object.keys(input).length === 0) return ''
-
-  // For call_llm: model shown as badge, prompt duplicates intent
-  if (toolName === 'mcp__session__call_llm') return ''
-
-  const parts: string[] = []
-
-  // For Edit/Write tools, only show file_path (skip old_string, new_string, replace_all, content)
-  const isEditOrWrite = toolName === 'Edit' || toolName === 'Write'
-
-  // Handle Codex format: { changes: Array<{ path, kind, diff }> }
-  // Extract path from first change if present
-  if (isEditOrWrite && input.changes && Array.isArray(input.changes)) {
-    const firstChange = input.changes[0] as { path?: string } | undefined
-    if (firstChange?.path) {
-      const pathStr = stripSessionFolderPath(firstChange.path, sessionFolderPath)
-      parts.push(pathStr)
-    }
-    return parts.join(' ')
-  }
-
-  for (const [key, value] of Object.entries(input)) {
-    // Skip meta fields and description (shown separately)
-    if (key === '_intent' || key === 'description' || value === undefined || value === null) continue
-
-    // For Edit/Write tools, only include file_path
-    if (isEditOrWrite && key !== 'file_path') continue
-
-    let valStr = typeof value === 'string'
-      ? value.replace(/\s+/g, ' ').trim()
-      : JSON.stringify(value)
-
-    // Strip session/workspace paths from file_path for Edit/Write tools
-    if (isEditOrWrite && key === 'file_path' && typeof value === 'string') {
-      valStr = stripSessionFolderPath(valStr, sessionFolderPath)
-    }
-
-    parts.push(valStr)
-    if (parts.length >= 2) break // Max 2 values
-  }
-  return parts.join(' ')
-}
 
 /**
  * Extract the action portion from an LLM-provided displayName by stripping
