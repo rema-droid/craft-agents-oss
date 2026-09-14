@@ -11,13 +11,17 @@ import { storedToMessage } from '@craft-agent/core'
 
 export { storedToMessage }
 import type { ActivityItem, ActivityStatus, ActivityType, ResponseContent, TodoItem } from './TurnCard'
+import {
+  stripMarkdown,
+  countWords,
+  stripSessionFolderPath,
+  hasProperties,
+  formatToolInput,
+} from './turn-card-helpers'
 
-// Re-export ActivityItem for consumers
+// Re-export ActivityItem and helpers for consumers
 export type { ActivityItem }
-
-// ============================================================================
-// Helpers
-// ============================================================================
+export { stripMarkdown, countWords, stripSessionFolderPath, hasProperties, formatToolInput }
 
 /**
  * Strip error wrapper tags and prefixes from tool error messages.
