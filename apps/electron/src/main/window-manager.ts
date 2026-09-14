@@ -9,6 +9,28 @@ import type { SavedWindow } from './window-state'
 // Vite dev server URL for hot reload
 const VITE_DEV_SERVER_URL = process.env.VITE_DEV_SERVER_URL
 
+const ALLOWED_EXTERNAL_PROTOCOLS = new Set([
+  'http:',
+  'https:',
+  'mailto:',
+  'craftdocs:',
+  'craftagents:',
+])
+
+/**
+ * Validates external URLs before opening via shell.openExternal.
+ * Restricts protocols to http, https, mailto, craftdocs, and craftagents to prevent
+ * arbitrary code or command execution via OS protocol handlers (e.g. file:, javascript:, vbscript:).
+ */
+export function isSafeExternalUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url)
+    return ALLOWED_EXTERNAL_PROTOCOLS.has(parsed.protocol)
+  } catch {
+    return false
+  }
+}
+
 /**
  * Get the appropriate background material for Windows transparency effects
  * - Windows 11 (build 22000+): Mica effect
@@ -176,13 +198,17 @@ export class WindowManager {
       window.show()
     })
 
-    // Open external links in default browser
+    // Open external links in default browser (validated against allowed URL schemes)
     window.webContents.setWindowOpenHandler((details) => {
-      shell.openExternal(details.url)
+      if (isSafeExternalUrl(details.url)) {
+        shell.openExternal(details.url)
+      } else {
+        windowLog.warn('[SECURITY] Blocked opening external URL with untrusted protocol:', details.url)
+      }
       return { action: 'deny' }
     })
 
-    // Handle external navigation attempts from renderer WebContents
+    // Handle external navigation attempts from renderer WebContents (validated against allowed URL schemes)
     window.webContents.on('will-navigate', (event, url) => {
       // Allow navigation within the app (file:// in prod, localhost dev server)
       const isInternalUrl = url.startsWith('file://') ||
@@ -190,7 +216,11 @@ export class WindowManager {
 
       if (!isInternalUrl) {
         event.preventDefault()
-        shell.openExternal(url)
+        if (isSafeExternalUrl(url)) {
+          shell.openExternal(url)
+        } else {
+          windowLog.warn('[SECURITY] Blocked navigation to external URL with untrusted protocol:', url)
+        }
       }
     })
 
